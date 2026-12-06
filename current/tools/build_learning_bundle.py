@@ -193,7 +193,7 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
   source(pm,manuscript,'manuscript')
  source(part_path,public,'reader-materials')
  add('part-sources.json',strict(part_path).encode('utf-8'),'source-mapping')
- for name in ('TUTOR.md','automatic-run.md','automatic-environment.md'):
+ for name in ('TUTOR.md','automatic-run.md','automatic-environment.md','automatic-results.md'):
   tutor_path=safe_path(public,'current/tutor/'+name)
   source(tutor_path,public,'reader-materials')
   add('guidance/'+name,strict(tutor_path).encode('utf-8'),'learning-guidance','text/markdown; charset=utf-8')
@@ -225,6 +225,22 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
   source(public_file,public,'reader-materials')
   source(manuscript_file,manuscript,'manuscript')
  source(prep_registry,manuscript,'manuscript')
+ preparation_path=safe_path(public,'current/tutor/automatic-preparation.json')
+ preparation=read(preparation_path)
+ seen=set()
+ for item in preparation:
+  chapter=item['chapter']
+  contract=json.loads(payload[f'chapters/{chapter}/contract.json'][0])
+  if set(item)!={'chapter','step','title','url','action','check'} or not all(isinstance(v,str) and v.strip() for v in item.values()):
+   raise ValueError('Invalid automatic preparation item')
+  if not any(row['id']==item['step'] and row['kind']=='reader' for row in contract['automatic_steps']):
+   raise ValueError('Automatic preparation must reference a reader step')
+  key=(chapter,item['step'],item['title'])
+  if key in seen or not re.fullmatch(r'https://[A-Za-z0-9.-]+/[^?#]*',item['url']):
+   raise ValueError('Invalid automatic preparation link or identity')
+  seen.add(key)
+ source(preparation_path,public,'reader-materials')
+ add('guidance/automatic-preparation.json',canonical(preparation)+b'\n','learning-guidance')
  finale=safe_path(public,f'current/chapters/part-05-finale')
  fg=read(finale/'prompt-guide.json');fm=safe_path(manuscript,fg['manuscript'])
  if sha(fm.read_bytes())!=fg['manuscript_sha256']:raise ValueError('Finale manuscript revision mismatch')

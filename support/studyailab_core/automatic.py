@@ -1,13 +1,16 @@
 """Local cursor and reports for an explicit, host-driven book run."""
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from hashlib import sha256
+from ipaddress import ip_address
+from urllib.parse import quote, urlsplit
 import os
 import platform
 import stat
 import subprocess
 import tempfile
 
-from .core import Invalid, Project, digest, parse_json, read_file, read_json, require, safe_path as checked_path
+from .core import Invalid, Project, parse_json, read_file, read_json, require, safe_path as checked_path
 
 STATE = ".studyailab/automatic.json"
 REPORTS = ".studyailab/automatic-reports"
@@ -16,6 +19,8 @@ ENVIRONMENT = ".studyailab/environment.json"
 PROJECTS = ("movie-report", "apartment-explorer", "ai-stock-briefing", "ai-shorts-maker")
 FIRST_LOOKUP = {"text": "1장 시작해.", "source": "https://www.studyailab.com/dev/01#P01-01"}
 OFFICIAL_MCP = {"name": "studyailab", "url": "https://mcp.studyailab.com", "scope": "user"}
+PREREQUISITES = "guidance/automatic-preparation.json"
+APARTMENT_CHECKS = {"page", "search", "trades"}
 
 
 def safe_path(root, name, allow_state=False):
@@ -54,6 +59,62 @@ def line(value, limit):
             and bool(value.strip()) and all(char.isprintable() for char in value),
             "Expected a short redacted line")
     return value.strip()
+
+
+def service_result(value):
+    require(isinstance(value, dict) and set(value) <= {"kind", "url", "checks", "restart"},
+            "Invalid service result")
+    kind = value["kind"]
+    url = line(value["url"], 1000)
+    require(not any(char.isspace() or char in "<>\\()" for char in url), "Invalid service URL")
+    address = urlsplit(url)
+    require(address.hostname and not address.username and address.password is None
+            and not address.query and not address.fragment and "?" not in url and "#" not in url,
+            "Use a redacted service URL")
+    require(address.port is None or address.port > 0, "Invalid service port")
+    host = address.hostname.lower()
+    loopback = host in {"localhost", "127.0.0.1", "::1"}
+    if kind == "local":
+        require(loopback and address.scheme in {"http", "https"}, "Use the verified loopback URL")
+    else:
+        require(kind == "deployed" and address.scheme == "https" and not loopback and "." in host,
+                "Use the verified public HTTPS URL")
+        try:
+            literal_address = ip_address(host)
+        except ValueError:
+            require(not host.endswith((".localhost", ".local", ".internal")), "Use a public hostname")
+        else:
+            require(literal_address.is_global, "Use a public address")
+    checks = value.get("checks")
+    require(isinstance(checks, list) and len(checks) <= 10, "List the observed browser checks")
+    checks = [line(check, 80) for check in checks]
+    require(len(set(checks)) == len(checks) and (not checks or "page" in checks),
+            "Missing browser page check")
+    result = {"kind": kind, "url": url, "checks": checks}
+    if kind == "local":
+        result["restart"] = line(value.get("restart"), 1000)
+    else:
+        require("restart" not in value, "Restart command applies to local services")
+    return result
+
+
+def output_digest(root, name):
+    path = safe_path(root, name)
+    require(path.is_file(), "Missing output file")
+    checksum = sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            checksum.update(block)
+    return checksum.hexdigest()
+
+
+def observed_services(records):
+    latest = {}
+    for row in records:
+        service = row.get("service")
+        if service:
+            latest[service["kind"]] = row
+    return latest
 
 
 def inspect_environment(root, apply=False):
@@ -134,6 +195,8 @@ class Automatic:
         require([chapter for part in self.parts for chapter in part] == self.chapters,
                 "Invalid PART boundaries")
         self.steps = {}
+        self.preparation = (parse_json(bundle.payload(PREREQUISITES))
+                            if PREREQUISITES in getattr(bundle, "files", {}) else [])
         for chapter in self.chapters:
             contract = bundle.chapter(chapter)
             steps = contract.get("automatic_steps")
@@ -201,18 +264,31 @@ class Automatic:
         if last_files:
             for path, expected in last_files.items():
                 try:
-                    actual = digest(read_file(self.root, path, limit=128 * 1024 * 1024))
+                    actual = output_digest(self.root, path)
                 except (Invalid, OSError):
                     actual = None
                 if actual != expected:
                     changed.append(path)
+        ready = self.preparation_for(state)
         return {"status": (latest["status"] if pending and latest and latest["status"] in {"failed", "waiting"}
                            else "ready" if pending else "scope_finished"),
                 "mode": state["mode"], "end": state["end"], "pending": pending, "next_chapter": chapter,
                 "recheck_outputs": changed,
                 "last_receipt": latest,
+                "reader_preparation": ready,
                 "reports": [f"{REPORTS}/{cid}.md" for cid in sorted({row["chapter"] for row in state["history"]})],
                 "outcomes": state["outcomes"]}
+
+    def preparation_for(self, state):
+        chapter = state["chapter"]
+        if chapter is None or chapter > state["end"]:
+            return []
+        next_steps = {step["id"] for step in self.steps[chapter][state["index"]:]}
+        return [{**item, "needed_now": item["chapter"] == chapter
+                 and item["step"] == self.steps[chapter][state["index"]]["id"]}
+                for item in self.preparation
+                if chapter <= item["chapter"] <= state["end"]
+                and (item["chapter"] != chapter or item["step"] in next_steps)]
 
     def status(self):
         return self.describe(self.load())
@@ -246,11 +322,14 @@ class Automatic:
         return self.describe(state)
 
     def record(self, chapter, step_id, workspace, receipt):
-        require(isinstance(receipt, dict) and set(receipt) <= {"status", "summary", "runs", "outputs"},
+        require(isinstance(receipt, dict) and set(receipt) <= {"status", "summary", "runs", "outputs", "service"},
                 "Use a redacted receipt")
         status = receipt["status"]
         require(status in {"confirmed", "waiting", "failed", "skipped", "reading-only"}, "Unknown step status")
         summary = line(receipt["summary"], 500)
+        service = service_result(receipt["service"]) if "service" in receipt else None
+        require(not service or status != "confirmed" or "page" in service["checks"],
+                "A confirmed service requires an observed browser page")
         runs = receipt.get("runs", [])
         require(isinstance(runs, list) and len(runs) <= 20, "Invalid command list")
         for run in runs:
@@ -264,7 +343,7 @@ class Automatic:
         fingerprints = {}
         for path in outputs:
             relative_path = f"{directory.name}/{path}"
-            fingerprints[relative_path] = digest(read_file(self.root, relative_path, limit=128 * 1024 * 1024))
+            fingerprints[relative_path] = output_digest(self.root, relative_path)
         with self.lock():
             require(inspect_environment(self.root)["status"] != "pending", "Complete the recorded environment preparation first")
             state = self.load()
@@ -274,8 +353,14 @@ class Automatic:
             require(step_id == step["id"], "The receipt is not for the pending step")
             require(status != "skipped" or step["kind"] == "conditional", "Only a conditional step can be skipped")
             require(status != "reading-only" or chapter == "17", "Reading-only is available in chapter 17")
-            state["history"].append({"chapter": chapter, "step": step_id, "status": status,
-                                     "summary": summary, "runs": runs, "outputs": fingerprints, "at": now()})
+            entry = {"chapter": chapter, "step": step_id, "status": status,
+                     "summary": summary, "runs": runs, "outputs": fingerprints, "at": now()}
+            if service:
+                entry["service"] = {**service, "at": entry["at"]}
+            if self.preparation and chapter == "08" and step["kind"] == "close" and status == "confirmed":
+                require(service and service["kind"] == "deployed" and APARTMENT_CHECKS.issubset(service["checks"]),
+                        "Confirm search and trades at the deployed address before closing chapter 8")
+            state["history"].append(entry)
             if status in {"confirmed", "skipped", "reading-only"}:
                 if step["kind"] == "close" or status == "reading-only":
                     state["outcomes"][chapter] = status
@@ -305,8 +390,14 @@ class Automatic:
             outcome = labels[outcomes[chapter]] if chapter in outcomes else f"진행 중 · {labels[records[-1]['status']]}"
             rows = [f"# {int(chapter)}장 자동 진행 보고서", "", f"작업 폴더: `{directory}`",
                     f"상태: {outcome}", "", "기록은 자동 진행에 넘긴 단계부터 포함합니다.", ""]
+            primary = self.result_links(records, chapter)
+            if primary:
+                rows += ["## 결과물 열기", "", *primary, ""]
             for row in records:
                 rows += [f"## {row['step']} · {labels[row['status']]}", "", row["summary"], ""]
+                if service := row.get("service"):
+                    checks = ", ".join(service["checks"]) or "확인 없음"
+                    rows.append(f"- 웹 확인 기록: {service['url']} · {checks} · {service['at']}")
                 for run in row["runs"]:
                     rows.append(f"- 명령: {run['command']} (종료 코드 {run['exit_code']})")
                 for path, value in row["outputs"].items():
@@ -314,8 +405,56 @@ class Automatic:
                 rows.append("")
             write_report(self.root, f"{REPORTS}/{chapter}.md", "\n".join(rows))
             index.append(f"- [{int(chapter)}장](./{chapter}.md) · {outcome}")
+            index.extend(f"  {item}" for item in primary)
         pending = state["chapter"]
         if pending and pending <= state["end"]:
             step = self.steps[pending][state["index"]]["id"]
             index += ["", f"다시 시작할 곳: {int(pending)}장 `{step}`"]
         write_report(self.root, f"{REPORTS}/README.md", "\n".join(index) + "\n")
+
+    def result_links(self, records, chapter):
+        links = []
+        services = observed_services(records)
+        public = services.get("deployed")
+        public_verified = bool(public and public["status"] == "confirmed" and
+                               (chapter != "08" or APARTMENT_CHECKS.issubset(public["service"]["checks"])))
+        check_names = {"page": "화면 열기", "search": "검색 결과", "trades": "거래 내역"}
+        for kind in ("deployed", "local"):
+            if kind not in services:
+                continue
+            row = services[kind]
+            service = row["service"]
+            checks = " · ".join(check_names.get(check, check) for check in service["checks"]) or "확인 없음"
+            title = "아파트 찾기" if chapter == "08" else "서비스"
+            if kind == "deployed":
+                if public_verified:
+                    links.append(f"- [{title} 웹 열기]({service['url']}) · 배포 확인")
+                else:
+                    links.append(f"- 배포 확인 대기 · {service['url']}")
+            elif row["status"] == "confirmed":
+                description = "로컬 실행 확인"
+                if chapter == "08" and not public_verified:
+                    description = ("로컬 검색 확인 · 배포 확인 대기" if "search" in service["checks"]
+                                   else "로컬 화면 확인 · 배포 확인 대기")
+                links.append(f"- [{title} 로컬에서 열기]({service['url']}) · {description}")
+            else:
+                links.append(f"- 로컬 실행 확인 대기 · {service['url']}")
+            links.append(f"- 브라우저에서 확인한 동작: {checks} · 마지막 확인 {service['at']}")
+            if kind == "local":
+                links.append(f"- 다시 켜는 명령: {service['restart']}")
+
+        files = {}
+        for row in reversed(records):
+            for path, expected in row["outputs"].items():
+                files.setdefault(path, expected)
+        priority = (".xlsx", ".mp4", ".mov", ".apk", ".aab", ".pdf")
+        for path in sorted(files, key=lambda name: not name.lower().endswith(priority))[:3]:
+            try:
+                actual = output_digest(self.root, path)
+            except (Invalid, OSError):
+                actual = None
+            if actual == files[path]:
+                links.append(f"- [{path}](../../{quote(path)})")
+            else:
+                links.append(f"- `{path}` · 파일이 바뀌었거나 없어 재확인 필요")
+        return links

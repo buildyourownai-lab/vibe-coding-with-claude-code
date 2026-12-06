@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from studyailab_core.automatic import Automatic, FIRST_LOOKUP, OFFICIAL_MCP, inspect_environment
+from studyailab_core.automatic import Automatic, FIRST_LOOKUP, OFFICIAL_MCP, PREREQUISITES, inspect_environment, service_result
 from studyailab_core.core import Invalid
 
 
@@ -20,6 +20,8 @@ class FixtureBundle:
                          "chapter_ids": [f"{n:02}" for n in range(1, 21)]}
 
     def payload(self, path):
+        if path == PREREQUISITES:
+            return json.dumps(self.files[path]).encode()
         if path != "part-sources.json":
             raise AssertionError(path)
         return json.dumps({"parts": [{"chapters": list(range(start, end + 1))}
@@ -130,6 +132,73 @@ class AutomaticTests(unittest.TestCase):
         self.record("waiting")
         output.write_text("after")
         self.assertEqual(self.auto.status()["recheck_outputs"], ["movie-report/result.txt"])
+
+    def test_preparation_previews_stay_within_scope_and_only_flag_current_step(self):
+        self.bundle.files = {PREREQUISITES: [
+            {"chapter": "08", "step": "R08-01"},
+            {"chapter": "09", "step": "R09-01"},
+        ]}
+        self.auto = Automatic(self.bundle, self.root)
+        state = self.auto.start("08", "part")
+        self.assertEqual(state["reader_preparation"], [
+            {"chapter": "08", "step": "R08-01", "needed_now": False},
+        ])
+        state = self.record()
+        self.assertTrue(state["reader_preparation"][0]["needed_now"])
+        self.assertEqual(self.record()["reader_preparation"], [])
+
+    def test_result_links_keep_primary_output_and_mark_stale_outputs(self):
+        self.auto.start("02", "chapter")
+        report = self.root / "movie-report/result.xlsx"
+        helper = self.root / "movie-report/test.py"
+        report.write_text("reported")
+        helper.write_text("helper")
+        self.record(outputs=["result.xlsx"])
+        self.record(outputs=["test.py"])
+        path = self.root / ".studyailab/automatic-reports/README.md"
+        self.assertIn("[movie-report/result.xlsx]", path.read_text(encoding="utf-8"))
+        report.write_text("changed")
+        helper.unlink()
+        self.record("waiting")
+        body = path.read_text(encoding="utf-8")
+        self.assertIn("result.xlsx` · 파일이 바뀌었거나 없어 재확인 필요", body)
+        self.assertIn("test.py` · 파일이 바뀌었거나 없어 재확인 필요", body)
+        self.assertNotIn("[movie-report/result.xlsx]", body)
+
+    def test_chapter_8_requires_fresh_deployed_browser_checks_on_close(self):
+        self.bundle.files = {PREREQUISITES: [{"chapter": "08", "step": "R08-01"}]}
+        self.auto = Automatic(self.bundle, self.root)
+        self.auto.start("08", "chapter")
+        local = {"kind": "local", "url": "http://127.0.0.1:8000",
+                 "checks": ["page", "search"], "restart": "python app.py"}
+        deployed = {"kind": "deployed", "url": "https://older.example.org",
+                    "checks": ["page", "search", "trades"]}
+        newer = {**deployed, "url": "https://newer.example.org", "checks": []}
+        self.record(service=local)
+        self.record(service=deployed)
+        self.record("skipped")
+        self.record("failed", service=newer)
+        index = self.root / ".studyailab/automatic-reports/README.md"
+        body = index.read_text(encoding="utf-8")
+        self.assertIn("로컬 검색 확인 · 배포 확인 대기", body)
+        self.assertIn("python app.py", body)
+        self.assertNotIn(deployed["url"], body)
+        self.assertIn(newer["url"], body)
+        for incomplete in ({}, {"service": local}, {"service": {**newer, "checks": ["page"]}}):
+            with self.assertRaises(Invalid):
+                self.record(**incomplete)
+        state = self.record(service={**newer, "checks": deployed["checks"]})
+        self.assertEqual(state["outcomes"], {"08": "confirmed"})
+        body = index.read_text(encoding="utf-8")
+        self.assertIn(f"]({newer['url']})", body)
+        self.assertIn(f"]({local['url']})", body)
+
+    def test_deployed_service_url_rejects_credentials_query_fragment_and_private_ip(self):
+        for url in ("https://user:pass@example.org", "https://example.org?a=1",
+                    "https://example.org#details", "https://192.168.0.1",
+                    "http://example.org"):
+            with self.subTest(url=url), self.assertRaises(Invalid):
+                service_result({"kind": "deployed", "url": url, "checks": ["page"]})
 
     def test_reading_only_and_book_final_stop(self):
         self.auto.start("17", "book")
