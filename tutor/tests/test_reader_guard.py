@@ -87,6 +87,20 @@ class ReaderWording(unittest.TestCase):
                      'MCP를 다시 등록하거나 다른 MCP를 사용하지'):
             self.assertIn(term, guide)
 
+    def test_project_boundary_start_requires_a_prepared_folder_not_an_open_tab(self):
+        boundaries = (
+            (TUTOR / 'chapters/ch06', 'P06-01', 'apartment-explorer'),
+            (TUTOR / 'chapters/ch09', 'P09-01', 'ai-stock-briefing'),
+            (ROOT / 'current/tutor/chapters/ch18', 'P16-01', 'ai-shorts-maker'),
+        )
+        for path, prompt_id, project in boundaries:
+            with self.subTest(chapter=path.name):
+                data = json.loads((path / 'prompt-guide.json').read_text(encoding='utf-8'))
+                start = next(entry for entry in data['entries'] if entry['id'] == prompt_id)
+                self.assertIn(f'{project} 폴더가 있는지 확인', start['before'])
+                self.assertNotIn('열려 있', start['before'])
+                self.assertIn('다음 입력에서 실제 경로를 확인', start['after'])
+
     def test_setup_guide_uses_one_product_and_preserves_unverified_boundaries(self):
         text = (TUTOR / 'SETUP.md').read_text(encoding='utf-8')
         for boundary in ('https://mcp.studyailab.com', '/dev/tutor#connect',

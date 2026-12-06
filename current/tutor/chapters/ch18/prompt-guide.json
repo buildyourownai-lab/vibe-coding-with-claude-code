@@ -13,7 +13,7 @@
       "target": "coding-assistant",
       "kind": "tutor",
       "when": "시작 전 확인 단계에서 앞 단계의 실제 결과를 확인한 뒤",
-      "before": "준비편에서 만든 ai-shorts-maker가 Code 탭에 열려 있는지 확인합니다.",
+      "before": "준비편의 상위 실습 폴더 아래에 ai-shorts-maker 폴더가 있는지 확인합니다.",
       "after": "작업 폴더를 먼저 확인합니다. 옮겼다면 다음 입력에서 실제 경로를 확인한 뒤 장의 첫 행동 하나를 안내합니다.",
       "objective_ids": []
     },
