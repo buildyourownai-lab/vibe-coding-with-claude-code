@@ -32,10 +32,12 @@ def package(directory, output):
     bundle = Bundle(source / "manifest.json")
     m = bundle.manifest
     require(m.get("support_files_included") is True, "Bundled support is required")
+    required = REQUIRED_SUPPORT | ({"support/studyailab_core/automatic.py"}
+                                  if "automatic-run" in m.get("capabilities", []) else set())
     require(all(name in bundle.files and bundle.files[name]["role"] == "support-code"
-                for name in REQUIRED_SUPPORT), "Incomplete support files")
+                for name in required), "Incomplete support files")
     require({name for name, entry in bundle.files.items() if entry["role"] == "support-code"}
-            == REQUIRED_SUPPORT, "Unexpected support code")
+            == required, "Unexpected support code")
     destination = Path(output).absolute()
     require(destination.suffix == ".zip", "Output must be a zip file")
     # Resolve system aliases such as macOS /tmp, then reject user-selected leaf links.

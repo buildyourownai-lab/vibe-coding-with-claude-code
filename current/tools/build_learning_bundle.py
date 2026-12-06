@@ -37,6 +37,53 @@ def prompts(text,kind="prompt"):
   blocks.append(value);i+=1
  return blocks
 
+def automatic_steps(chapter, manuscript, entries, settings):
+ """Order steps by published anchors and insert the reader tasks between them."""
+ # Guides can group Code prompts and browser questions differently from the book.
+ by_id={entry['id']:entry for entry in entries}
+ anchors=re.findall(r'https://www\.studyailab\.com/dev/'+chapter+r'#([A-Z0-9-]+)\)',manuscript)
+ ordered=[item for item in anchors if item in by_id]
+ if len(ordered)!=len(by_id) or set(ordered)!=set(by_id):
+  raise ValueError(f'{chapter}: automatic steps must have unique manuscript anchors')
+ if not ordered or by_id[ordered[0]]['kind']!='tutor':
+  raise ValueError(f'{chapter}: missing chapter start')
+ remaining=ordered[1:]
+ before=settings.get('before',{})
+ instructions=settings.get('instructions',{})
+ conditional=set(settings.get('conditional',[]))
+ close=settings.get('close')
+ if close is None and remaining and by_id[remaining[-1]]['kind']=='tutor':
+  close=remaining[-1]
+ if not (set(before)|set(instructions)|conditional)<=set(remaining):
+  raise ValueError(f'{chapter}: unknown automatic step reference')
+ if close is not None and (not remaining or close!=remaining[-1] or close in conditional):
+  raise ValueError(f'{chapter}: close must be the final required step')
+ result=[]
+ for prompt_id in remaining:
+  for step_id,instruction in before.get(prompt_id,[]):
+   if not re.fullmatch(r'R'+chapter+r'-[0-9]{2}',step_id) or not isinstance(instruction,str) or not instruction.strip():
+    raise ValueError(f'{chapter}: invalid reader step')
+   result.append({'id':step_id,'kind':'reader','instruction':instruction})
+  entry=by_id[prompt_id]
+  if prompt_id==close:kind='close'
+  elif prompt_id in conditional or entry['kind']=='conditional':kind='conditional'
+  elif entry['target']!='coding-assistant':kind='reader'
+  elif entry['kind']=='main':kind='prompt'
+  else:raise ValueError(f'{chapter}: unexpected intermediate tutor step {prompt_id}')
+  step={'id':prompt_id,'kind':kind}
+  instruction=instructions.get(prompt_id)
+  if instruction is not None:
+   if not isinstance(instruction,str) or not instruction.strip():
+    raise ValueError(f'{chapter}: invalid automatic step instruction')
+   step['instruction']=instruction
+  elif kind=='reader':
+   step['instruction']=entry['when']
+  result.append(step)
+ if close is None:result.append({'id':f'END-{chapter}','kind':'close'})
+ if len({step['id'] for step in result})!=len(result):
+  raise ValueError(f'{chapter}: duplicate automatic step ID')
+ return result
+
 def build(public,manuscript,output,include_support=False,legacy_revision=None):
  legacy_revision=legacy_revision or read(safe_path(public,"current/migration-manifest.json"))["unchanged_chapters_01_12"]["fixed_revision"]
  if not re.fullmatch(r"[0-9a-f]{40}",legacy_revision):raise ValueError("A fixed legacy Git commit is required")
@@ -59,6 +106,11 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
   not isinstance(intro,str) or not intro.strip() or '\n' in intro for intro in starts.values()
  ):raise ValueError('Each chapter needs a one-line start introduction')
  source(starts_path,public,'reader-materials')
+ automatic_path=safe_path(public,'current/tutor/automatic-steps.json')
+ automatic=read(automatic_path)
+ if not isinstance(automatic,dict) or set(automatic)!=set(starts):
+  raise ValueError('Every chapter needs automatic step settings')
+ source(automatic_path,public,'reader-materials')
  for n in range(1,21):
   cid=f'{n:02}';folder=safe_path(public,(f'tutor/chapters/ch{cid}' if n <= 12 else f'current/tutor/chapters/ch{cid}'))
   if n <= 12:
@@ -77,6 +129,9 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
   expected=sum(e.get('source')=='prompts.md' for e in guide['entries'])
   if len(blocks)!=expected or len(service_blocks)!=sum(e.get('source')=='service-questions.md' for e in guide['entries']):raise ValueError(f'{cid}: guide coverage mismatch')
   prefix=f'chapters/{cid}';contract=copy.deepcopy(original);contract['book_id']='develop';contract['chapter_id']=cid;contract.pop('edition_id',None);contract.pop('book_edition',None);contract['prompt_guide']=copy.deepcopy(guide)
+  chapter_source=safe_path(manuscript,original['manuscript'])
+  contract['automatic_steps']=automatic_steps(cid,strict(chapter_source),guide['entries'],automatic[cid])
+  add(f'{prefix}/automatic-steps.json',canonical({'chapter_id':cid,'project':original['project'],'automatic_steps':contract['automatic_steps']})+b'\n','learning-guidance')
   for filename in ('chapter.json','prompt-guide.json','prompts.md','hints.md','verification.md','tutor.md'):
    if n <= 12:
     raw=legacy(f'tutor/chapters/ch{cid}/{filename}');inputs.append({'repository':'reader-materials-fixed-legacy','fixed_revision':legacy_revision,'path':f'tutor/chapters/ch{cid}/{filename}','byte_sha256':sha(raw),'byte_length':len(raw)})
@@ -90,8 +145,8 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
   service_ids.update(original['required_services'])
   contract['service_cards']=[{'service_id':sid,'path':f'services/{sid}.json'} for sid in original['required_services']]
   contract['reference_registry']='source-registry.json'
-  if ms is not None:source(ms,manuscript,'manuscript')
-  else:contract['legacy_manuscript_provenance']={'sha256':original['manuscript_sha256'],'current_manuscript_revalidated':False,'execution_evidence_inherited':False}
+  source(chapter_source,manuscript,'manuscript')
+  if ms is None:contract['legacy_manuscript_provenance']={'sha256':original['manuscript_sha256'],'current_manuscript_revalidated':False,'execution_evidence_inherited':False}
   # Retain source contract in full. Host-facing contract references each hint step.
   add(f'{prefix}/source-contract.json',canonical(original)+b'\n','source-contract')
   for topic in contract['hint_topics']:
@@ -130,15 +185,18 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
  part_path=safe_path(public,f'current/part-sources.json')
  part_map=read(part_path)
  if [p['part'] for p in part_map['parts']]!=list(range(1,6)):raise ValueError('PART source mapping mismatch')
+ if [chapter for part in part_map['parts'] for chapter in part['chapters']]!=list(range(1,21)):
+  raise ValueError('PART chapters must cover the book in order')
  for part in part_map['parts']:
   pm=safe_path(manuscript,part['manuscript'])
   if sha(pm.read_bytes())!=part['manuscript_sha256']:raise ValueError('PART manuscript revision mismatch')
   source(pm,manuscript,'manuscript')
  source(part_path,public,'reader-materials')
  add('part-sources.json',strict(part_path).encode('utf-8'),'source-mapping')
- tutor_path=safe_path(public,'current/tutor/TUTOR.md')
- source(tutor_path,public,'reader-materials')
- add('guidance/TUTOR.md',strict(tutor_path).encode('utf-8'),'learning-guidance','text/markdown; charset=utf-8')
+ for name in ('TUTOR.md','automatic-run.md'):
+  tutor_path=safe_path(public,'current/tutor/'+name)
+  source(tutor_path,public,'reader-materials')
+  add('guidance/'+name,strict(tutor_path).encode('utf-8'),'learning-guidance','text/markdown; charset=utf-8')
  prep_registry=safe_path(manuscript,'design/prompt-identifiers.json')
  prep_records={item['id']:item for item in read(prep_registry)['entries'] if item.get('book')=='develop' and item['id'].startswith('P-PREP-')}
  for public_path, manuscript_path, identifiers in (
@@ -185,13 +243,13 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
  add('source-registry.json',strict(registry_path).encode('utf-8'),'reference-registry')
  if include_support:
   support=safe_path(public,'support')
-  required={'studyailab.py','host-instructions.md','studyailab_core/__init__.py','studyailab_core/core.py'}
+  required={'studyailab.py','host-instructions.md','studyailab_core/__init__.py','studyailab_core/core.py','studyailab_core/automatic.py'}
   for name in sorted(required):
    path=safe_path(support,name);raw=strict(path).encode('utf-8');source(path,public,'reader-materials')
    add('support/'+name,raw,'support-code','text/x-python; charset=utf-8' if name.endswith('.py') else 'text/markdown; charset=utf-8')
  # Revision derives from bytes, independent of timestamps and output path.
  files=[{'path':p,'byte_length':len(v[0]),'byte_sha256':sha(v[0]),'role':v[1],'media_type':v[2]} for p,v in sorted(payload.items())]
- manifest={'schema_version':1,'book_id':'develop','supported_engine_schema':[1],'required_support_version':'1.0.0','chapter_ids':chapters,'capabilities':['materials','chapter-contract','hints','local-evidence-support'],'legacy_reader_materials_fixed_revision':legacy_revision,'execution_evidence_inherited':False,'source_git_revisions':{},'fingerprint_policy':{'id':'explicit-file-list-v1','method':'explicit-inspected-inputs','excluded_directories':['.studyailab','.git','node_modules','.venv','venv','__pycache__'],'forbidden_names':['.env','.env.local','.env.production','.env.production.local'],'require_nonempty':True},'provenance':sorted(inputs,key=lambda x:(x['repository'],x['path'])),'files':files,'counts':{'chapters':len(chapters),'prompts':count,'objectives':goals}}
+ manifest={'schema_version':1,'book_id':'develop','supported_engine_schema':[1],'required_support_version':'1.0.0','chapter_ids':chapters,'capabilities':['materials','chapter-contract','hints','local-evidence-support','automatic-run'],'legacy_reader_materials_fixed_revision':legacy_revision,'execution_evidence_inherited':False,'source_git_revisions':{},'fingerprint_policy':{'id':'explicit-file-list-v1','method':'explicit-inspected-inputs','excluded_directories':['.studyailab','.git','node_modules','.venv','venv','__pycache__'],'forbidden_names':['.env','.env.local','.env.production','.env.production.local'],'require_nonempty':True},'provenance':sorted(inputs,key=lambda x:(x['repository'],x['path'])),'files':files,'counts':{'chapters':len(chapters),'prompts':count,'objectives':goals}}
  for label,root in [('reader-materials',public),('manuscript',manuscript)]:
   manifest['source_git_revisions'][label]=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
  manifest['source_worktree_dirty']={label:bool(subprocess.check_output(['git','status','--porcelain'],cwd=root,text=True).strip()) for label,root in [('reader-materials',public),('manuscript',manuscript)]}

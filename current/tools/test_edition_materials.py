@@ -6,6 +6,31 @@ PUBLIC=EDITION.parents[1]
 spec=importlib.util.spec_from_file_location('edition_builder',Path(__file__).with_name('build_learning_bundle.py'))
 builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 class EditionTests(unittest.TestCase):
+ def test_automatic_steps_follow_book_order_and_keep_a_reader_gate(self):
+  entries=[
+   {'id':'P22-01','kind':'tutor','target':'coding-assistant'},
+   {'id':'P22-02','kind':'main','target':'coding-assistant'},
+   {'id':'P22-09','kind':'tutor','target':'coding-assistant'},
+   {'id':'C22-01','kind':'main','target':'service-chat','when':'실제 대화창에서 확인'},
+  ]
+  book_order='\n'.join(f'[요청](https://www.studyailab.com/dev/14#{step})'
+                       for step in ('P22-01','P22-02','C22-01','P22-09'))
+  settings={'before':{'P22-02':[['R14-01','필요한 결과를 확인합니다.']]}}
+  result=builder.automatic_steps('14',book_order,entries,settings)
+  self.assertEqual([(step['id'],step['kind']) for step in result],
+                   [('R14-01','reader'),('P22-02','prompt'),('C22-01','reader'),('P22-09','close')])
+  self.assertEqual(result[2]['instruction'],'실제 대화창에서 확인')
+  with self.assertRaisesRegex(ValueError,'unique manuscript anchors'):
+   builder.automatic_steps('14',book_order.replace('#C22-01','#P22-02'),entries,settings)
+
+ def test_automatic_steps_keep_permission_and_repair_optional(self):
+  settings=json.loads((EDITION/'tutor/automatic-steps.json').read_text(encoding='utf-8'))
+  self.assertEqual(set(settings),{f'{chapter:02d}' for chapter in range(1,21)})
+  self.assertIn('P02-05',settings['02']['conditional'])
+  self.assertIn('C17-04',settings['19']['conditional'])
+  self.assertEqual(settings['20']['close'],'P18-11')
+  self.assertIn('R20-07',[step[0] for step in settings['20']['before']['P18-11']])
+
  def test_mapping_is_bijective_and_excludes_old_comment_lessons(self):
   m=json.loads((EDITION/'migration-manifest.json').read_text());rows=m['chapter_rows']
   self.assertEqual([(r['legacy_chapter'],r['display_chapter']) for r in rows],[(21,13),(22,14),(13,15),(14,16),(15,17),(16,18),(17,19),(18,20)])

@@ -28,7 +28,8 @@ def verify_chunks(metadata_path, chunk_paths):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["doctor", "inspect", "prompt", "hint", "progress", "record", "verify-bundle", "verify-chunks"])
+    parser.add_argument("command", choices=["doctor", "inspect", "prompt", "hint", "progress", "record",
+                                           "verify-bundle", "verify-chunks", "auto-start", "auto-status", "auto-record"])
     parser.add_argument("--bundle", help="Pinned manifest.json path (required except verify-chunks)")
     parser.add_argument("--book")
     parser.add_argument("--edition", help=argparse.SUPPRESS)
@@ -36,6 +37,9 @@ def main(argv=None):
     parser.add_argument("--chunks", nargs="+", help="verify-chunks: saved raw chunk response files, in index order")
     parser.add_argument("--chapter")
     parser.add_argument("--project")
+    parser.add_argument("--workspace", help="auto-record: current Code workspace")
+    parser.add_argument("--mode", choices=["chapter", "part", "book"], help="auto-start: where to stop")
+    parser.add_argument("--step", help="auto-start: pending step, auto-record: step just checked")
     parser.add_argument("--prompt-id")
     parser.add_argument("--topic")
     parser.add_argument("--level", type=int, default=1)
@@ -57,7 +61,20 @@ def main(argv=None):
         bundle = Bundle(args.bundle, args.book, args.edition)
         result = {"support_version": VERSION, "book_id": bundle.manifest["book_id"],
                   "bundle_sha256": bundle.manifest["bundle_sha256"]}
-        if args.command in {"verify-bundle", "doctor"}:
+        if args.command.startswith("auto-"):
+            from studyailab_core.automatic import Automatic
+            require(args.project, "Automatic mode needs the practice root")
+            automatic = Automatic(bundle, args.project)
+            if args.command == "auto-start":
+                result["data"] = automatic.start(args.chapter, args.mode, args.step)
+            elif args.command == "auto-status":
+                result["data"] = automatic.status()
+            else:
+                require(args.workspace and args.chapter and args.step and args.evidence,
+                        "Record needs a workspace, chapter, step and receipt")
+                receipt = read_json(automatic.root, args.evidence, allow_state=True)
+                result["data"] = automatic.record(args.chapter, args.step, args.workspace, receipt)
+        elif args.command in {"verify-bundle", "doctor"}:
             if args.command == "doctor" and args.project:
                 Project(args.project).state()
             result.update({"status": "verified_bundle", "chapter_count": len(bundle.contracts),
