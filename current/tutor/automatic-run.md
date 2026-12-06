@@ -34,6 +34,6 @@ Python을 아직 준비하지 않았다면 1장 공개 목록과 정본 요청�
 
 - 시작·범위 변경은 `python3 support/studyailab.py auto-start --bundle <manifest> --project <실습 상위 폴더> --chapter NN --mode chapter|part|book`을 사용합니다. 처음 자동으로 넘긴 위치가 있고 실제 선행 결과를 확인했다면 `--step <다음 단계 ID>`를 사용합니다. 부분적으로 실행한 단계는 같은 ID에서 남은 동작부터 합니다.
 - 다시 시작할 때는 `python3 support/studyailab.py auto-status --bundle <manifest> --project <실습 상위 폴더>`로 대기 단계와 바뀌거나 없어진 결과물을 확인한 뒤 현재 작업 상태와 대조합니다.
-- 해당 단계의 결과는 실습 상위 폴더 아래에 비밀값을 가린 JSON으로 적고 `python3 support/studyailab.py auto-record --bundle <manifest> --project <실습 상위 폴더> --workspace <실제 Code 작업 폴더> --chapter NN --step <대기 중인 ID> --evidence <상위 폴더 기준 상대 경로>`로 남깁니다. 증거의 필드는 실제 관찰 결과인 `status`, `summary`와 필요한 경우 `runs`의 `command`·`exit_code`, `outputs`의 현재 작업 폴더 기준 상대 파일 경로입니다. `waiting`·`failed`는 같은 위치를 남기고, `skipped`는 실제 조건이 없는 선택 단계에 씁니다. 17장 읽기 예외는 독자가 읽었다고 확인한 뒤 `reading-only`로 기록합니다.
+- 해당 단계의 결과는 실습 상위 폴더 아래에 비밀값을 가린 JSON으로 적고 `python3 support/studyailab.py auto-record --bundle <manifest> --project <실습 상위 폴더> --workspace <실제 Code 작업 폴더> --chapter NN --step <대기 중인 ID> --evidence <상위 폴더 기준 상대 경로>`로 남깁니다. 증거의 필드는 실제 관찰 결과인 `status`, `summary`와 필요한 경우 `runs`의 `command`·`exit_code`, `outputs`의 현재 작업 폴더 기준 상대 파일 경로입니다. `waiting`·`failed`는 같은 위치를 남기고, `skipped`는 실제 조건이 없는 선택 단계에 씁니다. 17장 P15-02에서 Mac을 쓸 수 없으면 책의 기준을 독자가 읽었다고 확인한 뒤 `reading-only`로 기록합니다.
 
 실습 상위 폴더의 `.studyailab/automatic-reports/`에서 장 번호별 보고서를 열 수 있습니다. `README.md`에는 장별 보고서 링크와 다시 시작할 위치가 나옵니다.

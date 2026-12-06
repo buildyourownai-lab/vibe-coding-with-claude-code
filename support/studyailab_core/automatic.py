@@ -352,7 +352,8 @@ class Automatic:
             step = self.steps[chapter][state["index"]]
             require(step_id == step["id"], "The receipt is not for the pending step")
             require(status != "skipped" or step["kind"] == "conditional", "Only a conditional step can be skipped")
-            require(status != "reading-only" or chapter == "17", "Reading-only is available in chapter 17")
+            require(status != "reading-only" or (chapter == "17" and step_id == "P15-02"),
+                    "Reading-only is available at chapter 17 step P15-02")
             entry = {"chapter": chapter, "step": step_id, "status": status,
                      "summary": summary, "runs": runs, "outputs": fingerprints, "at": now()}
             if service:

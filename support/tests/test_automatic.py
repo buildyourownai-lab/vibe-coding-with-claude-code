@@ -33,6 +33,7 @@ class FixtureBundle:
                    else "ai-stock-briefing" if n <= 17 else "ai-shorts-maker")
         return {"project": project, "automatic_steps": [
             {"id": f"P{chapter}-01", "kind": "prompt"},
+            {"id": "P15-02", "kind": "prompt"} if n == 17 else
             {"id": f"R{chapter}-01", "kind": "reader", "instruction": "Check evidence"},
             {"id": f"P{chapter}-02", "kind": "conditional"},
             {"id": f"END-{chapter}", "kind": "close"},
@@ -202,6 +203,9 @@ class AutomaticTests(unittest.TestCase):
 
     def test_reading_only_and_book_final_stop(self):
         self.auto.start("17", "book")
+        with self.assertRaises(Invalid):
+            self.record("reading-only")
+        self.record()
         state = self.record("reading-only")
         self.assertEqual(state["outcomes"]["17"], "reading-only")
         self.assertEqual(state["pending"]["chapter"], "18")
