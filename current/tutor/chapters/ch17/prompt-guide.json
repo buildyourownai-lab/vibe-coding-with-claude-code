@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 17,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "5918b271d20c8fd02c9b1a3ed3d8e831286b5766d1428edf4b3de9a1ea4f93e6",
+  "manuscript_sha256": "33a64c8246802601dc8fb9bca0edcd66dec967692900013c9d260f0f6dceb7d5",
   "entries": [
     {
       "id": "P15-01",
@@ -100,7 +100,7 @@
       "source": "prompts.md",
       "block_index": 7,
       "sha256": "400b9315e4ea6ea1f91227b5efcee4ada25d61ffd82f6f3ce92916c96923fd4b",
-      "title": "Simulator와 실물 iPhone은 다릅니다",
+      "title": "두 앱의 기본 종목을 바꿉니다 · 선택",
       "target": "coding-assistant",
       "kind": "conditional",
       "when": "독자가 기본 동네 또는 종목을 바꾸고 싶을 때만",

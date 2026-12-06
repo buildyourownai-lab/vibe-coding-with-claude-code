@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 16,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "e8cc7da3b60867f10e06ddcbf73101cd5054e61d284b7c7cbfdfd953429038e0",
+  "manuscript_sha256": "01131cf5ba279990dc134931d5d102becee53c6fe94c11d8c052fbeb073e5133",
   "entries": [
     {
       "id": "P14-01",
@@ -130,7 +130,7 @@
       "source": "prompts.md",
       "block_index": 9,
       "sha256": "d0ed590ae818c94e0c31b2a8ab2483408a17f06791f0a4c02c960a8130a193d8",
-      "title": "앱에 Secret과 불필요한 권한이 없는지 확인합니다",
+      "title": "Android 앱 작업을 Git에 기록합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "정상 Android 상태 Git 기록",
