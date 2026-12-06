@@ -15,17 +15,26 @@ class EditionTests(unittest.TestCase):
   ]
   book_order='\n'.join(f'[요청](https://www.studyailab.com/dev/14#{step})'
                        for step in ('P22-01','P22-02','C22-01','P22-09'))
-  settings={'before':{'P22-02':[['R14-01','필요한 결과를 확인합니다.']]}}
+  settings={'before':{'P22-02':[['R14-01','필요한 결과를 확인합니다.']]},
+            'instructions':{'P22-09':'완료 기준을 확인합니다.'},'result_review':'챗봇 화면과 확인 결과를 보여줍니다.'}
   result=builder.automatic_steps('14',book_order,entries,settings)
   self.assertEqual([(step['id'],step['kind']) for step in result],
                    [('R14-01','reader'),('P22-02','prompt'),('C22-01','reader'),('P22-09','close')])
   self.assertEqual(result[2]['instruction'],'실제 대화창에서 확인')
+  self.assertEqual(result[-1]['instruction'],'완료 기준을 확인합니다. 챗봇 화면과 확인 결과를 보여줍니다.')
   with self.assertRaisesRegex(ValueError,'unique manuscript anchors'):
    builder.automatic_steps('14',book_order.replace('#C22-01','#P22-02'),entries,settings)
 
  def test_automatic_steps_keep_permission_and_repair_optional(self):
   settings=json.loads((EDITION/'tutor/automatic-steps.json').read_text(encoding='utf-8'))
   self.assertEqual(set(settings),{f'{chapter:02d}' for chapter in range(1,21)})
+  for chapter in settings.values():
+   self.assertTrue(chapter['result_review'].strip())
+  step_id,instruction=settings['01']['before']['P01-05'][0]
+  self.assertEqual(step_id,'R01-01')
+  self.assertIn('movie-report-2024.xlsx',instruction)
+  self.assertLess(instruction.index('직접 엽니다'),instruction.index('확인받습니다'))
+
   self.assertIn('P02-05',settings['02']['conditional'])
   self.assertIn('C17-04',settings['19']['conditional'])
   self.assertEqual(settings['20']['close'],'P18-11')

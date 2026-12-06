@@ -417,11 +417,18 @@ class Automatic:
             outcome = labels[outcomes[chapter]] if chapter in outcomes else f"진행 중 · {labels[records[-1]['status']]}"
             rows = [f"# {int(chapter)}장 자동 실행 보고서", "", f"작업 폴더: `{directory}`",
                     f"상태: {outcome}", "", "기록은 자동 진행에 넘긴 단계부터 포함합니다.", ""]
+            final_step = self.steps[chapter][-1]
+            result = next((row for row in reversed(records)
+                           if row["step"] == final_step["id"] or row["status"] == "reading-only"), None)
+            if result:
+                rows += ["## 만든 것과 확인 상태", "", result["summary"], ""]
             primary = self.result_links(records, chapter, summaries[chapter], actual)
             if primary:
                 rows += ["## 결과물 열기", "", *primary, ""]
             for row in records:
-                rows += [f"## {row['step']} · {labels[row['status']]}", "", row["summary"], ""]
+                rows += [f"## {row['step']} · {labels[row['status']]}", ""]
+                if row is not result:
+                    rows += [row["summary"], ""]
                 if service := row.get("service"):
                     checks = ", ".join(service["checks"]) or "확인 없음"
                     rows.append(f"- 웹 확인 기록: {service['url']} · {checks} · {service['at']}")

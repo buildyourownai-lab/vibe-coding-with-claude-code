@@ -59,6 +59,9 @@ def automatic_steps(chapter, manuscript, entries, settings):
  if close is not None and (not remaining or close!=remaining[-1] or close in conditional):
   raise ValueError(f'{chapter}: close must be the final required step')
  result=[]
+ review=settings.get('result_review')
+ if review is not None and (not isinstance(review,str) or not review.strip()):
+  raise ValueError(f'{chapter}: invalid result review')
  for prompt_id in remaining:
   for step_id,instruction in before.get(prompt_id,[]):
    if not re.fullmatch(r'R'+chapter+r'-[0-9]{2}',step_id) or not isinstance(instruction,str) or not instruction.strip():
@@ -80,6 +83,9 @@ def automatic_steps(chapter, manuscript, entries, settings):
    step['instruction']=entry['when']
   result.append(step)
  if close is None:result.append({'id':f'END-{chapter}','kind':'close'})
+ if review:
+  final=result[-1]
+  final['instruction']=' '.join(filter(None,(final.get('instruction'),review)))
  if len({step['id'] for step in result})!=len(result):
   raise ValueError(f'{chapter}: duplicate automatic step ID')
  return result

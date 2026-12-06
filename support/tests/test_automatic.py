@@ -68,6 +68,8 @@ class AutomaticTests(unittest.TestCase):
         self.assertEqual(self.auto.status()["status"], "scope_finished")
         report = (self.root / ".studyailab/automatic-reports/02.md").read_text()
         self.assertIn("R02-01", report)
+        self.assertIn("## 만든 것과 확인 상태\n\nObserved result", report)
+        self.assertLess(report.index("## 만든 것과 확인 상태"), report.index("## R02-01"))
         self.assertNotIn("P02-01", report)
 
     def test_same_midchapter_position_stops_at_part_and_can_extend_into_book(self):
