@@ -22,7 +22,7 @@ Claude는 현재 폴더와 이미 만든 파일, 실제 실행 결과를 확인�
 
 ## 사람이 준비하는 항목과 결과물
 
-`guidance/automatic-preparation.json`에서 요청 범위에 남은 사람 확인 항목을 찾아 앞서 알립니다. 장 번호·공식 링크·할 일·확인 기준을 짧게 보여줍니다. 미래 단계의 준비는 미리 볼 수 있는 안내입니다. 막히는 지점에 도달하면 실제 상태를 확인하고 부족한 항목만 요청합니다. `auto-status`와 `auto-start`의 `reader_preparation`에서 현재 단계는 `needed_now`로 구분합니다.
+`guidance/automatic-preparation.json`에서 요청 범위에 남은 사람 확인 항목을 찾아 첫 실행 안내에 보여줍니다. 장 번호·공식 링크·할 일·확인 기준을 짧게 보여줍니다. 미래 단계의 준비는 미리 볼 수 있는 안내입니다. 막히는 지점에 도달하면 실제 상태를 확인하고 부족한 항목만 요청합니다. 열어야 할 공식 화면을 알려주고 인증값은 대화로 받지 않습니다. `auto-status`와 `auto-start`의 `reader_preparation`에서 현재 단계는 `needed_now`로 구분합니다.
 
 `guidance/automatic-results.md`에 따라 장이 끝날 때 결과를 여는 위치를 먼저 안내합니다. 8장의 배포 검색과 거래 내역 화면은 종료 단계에서 직접 관찰합니다.
 
