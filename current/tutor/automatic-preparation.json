@@ -1,12 +1,12 @@
 [
-  {"chapter":"05","step":"R05-02","title":"GitHub 로그인","url":"https://github.com/login","action":"비공개 실습 저장소를 관리할 계정으로 로그인합니다.","check":"5장에서 실제 계정과 저장소 연결을 확인합니다."},
-  {"chapter":"06","step":"R06-01","title":"아파트 실거래가 API","url":"https://www.data.go.kr/","action":"국토교통부 아파트 매매 실거래가 자료를 찾아 활용신청합니다.","check":"안내한 로컬 설정에 직접 입력한 뒤 실제 거래 조회를 확인합니다."},
-  {"chapter":"06","step":"R06-01","title":"Kakao Local API","url":"https://developers.kakao.com/console/app","action":"Kakao Developers의 실습 앱에서 로컬 API에 사용할 REST API 키를 확인합니다.","check":"안내한 로컬 설정에 직접 입력한 뒤 실제 위치 조회를 확인합니다."},
-  {"chapter":"08","step":"R08-02","title":"Cloudflare 로그인","url":"https://dash.cloudflare.com/","action":"배포에 사용할 계정으로 로그인합니다. Worker와 저장소 연결은 8장 안내에서 확인합니다.","check":"배포한 주소에서 실제 검색 결과와 거래 내역을 확인합니다."},
-  {"chapter":"09","step":"R09-01","title":"금융위원회 API","url":"https://www.data.go.kr/","action":"9장에 표시된 금융위원회 API 세 가지를 각각 찾아 활용신청합니다.","check":"안내한 서버 전용 설정 위치에 입력하고 실제 조회를 확인합니다."},
-  {"chapter":"10","step":"R10-01","title":"OpenDART 발급","url":"https://opendart.fss.or.kr/","action":"OpenDART에서 로그인한 뒤 인증키를 신청하거나 발급받은 키를 확인합니다.","check":"안내한 로컬 입력 위치를 사용하고 실제 공시 조회를 확인합니다."},
-  {"chapter":"11","step":"R11-01","title":"Gemini 사용 준비","url":"https://aistudio.google.com/apikey","action":"Google AI Studio에서 책이 사용하는 모델 접근 조건을 확인하고 키를 준비합니다.","check":"안내한 서버 입력 위치에 넣고 실제 응답과 모델을 확인합니다."},
-  {"chapter":"12","step":"R12-01","title":"Supabase 로그인","url":"https://supabase.com/dashboard","action":"실습에 사용할 계정으로 로그인합니다. 새 프로젝트의 요금제와 지역은 해당 단계에서 확인합니다.","check":"책의 설정 위치에 연결 정보를 직접 넣고 실제 연결을 확인합니다."},
-  {"chapter":"12","step":"R12-02","title":"Upstash 로그인","url":"https://console.upstash.com/","action":"실습에 사용할 계정으로 로그인합니다. 새 Redis의 요금제와 지역은 해당 단계에서 확인합니다.","check":"책의 설정 위치에 연결 정보를 직접 넣고 캐시 동작을 확인합니다."},
+  {"chapter":"05","step":"R05-02","title":"GitHub 로그인","url":"https://github.com/login","action":"비공개 실습 저장소를 관리할 계정으로 로그인합니다.","check":"5장에서 사용할 계정으로 GitHub에 로그인되어 있는지 확인합니다."},
+  {"chapter":"06","step":"R06-01","title":"아파트 실거래가 API","url":"https://www.data.go.kr/","action":"국토교통부 아파트 매매 실거래가 자료를 찾아 활용신청합니다.","check":"해당 API의 활용신청 상태와 사용할 인증키가 있는지 확인합니다."},
+  {"chapter":"06","step":"R06-01","title":"Kakao Local API","url":"https://developers.kakao.com/console/app","action":"Kakao Developers의 실습 앱에서 로컬 API에 사용할 REST API 키를 확인합니다.","check":"실습 앱에서 Kakao Local API에 사용할 REST API 키가 있는지 확인합니다."},
+  {"chapter":"08","step":"R08-02","title":"Cloudflare 로그인","url":"https://dash.cloudflare.com/","action":"배포에 사용할 계정으로 로그인합니다. Worker와 저장소 연결은 8장 안내에서 확인합니다.","check":"책에서 지정한 Worker와 비공개 GitHub 저장소가 실제로 연결됐는지 확인합니다."},
+  {"chapter":"09","step":"R09-01","title":"금융위원회 API","url":"https://www.data.go.kr/","action":"9장에 표시된 금융위원회 API 세 가지를 각각 찾아 활용신청합니다.","check":"금융위원회 API 세 가지 각각의 활용신청 상태를 확인합니다."},
+  {"chapter":"10","step":"R10-01","title":"OpenDART 발급","url":"https://opendart.fss.or.kr/","action":"OpenDART에서 로그인한 뒤 인증키를 신청하거나 발급받은 키를 확인합니다.","check":"OpenDART에서 인증키를 발급받았는지 확인합니다."},
+  {"chapter":"11","step":"R11-01","title":"Gemini 사용 준비","url":"https://aistudio.google.com/apikey","action":"Google AI Studio에서 책이 사용하는 모델 접근 조건을 확인하고 키를 준비합니다.","check":"사용할 모델과 한도를 확인하고 필요한 키가 지정한 로컬 위치에 입력됐는지 확인합니다."},
+  {"chapter":"12","step":"R12-01","title":"Supabase 로그인","url":"https://supabase.com/dashboard","action":"실습에 사용할 계정으로 로그인합니다. 새 프로젝트의 요금제와 지역은 해당 단계에서 확인합니다.","check":"선택한 플랜·지역과 지정한 로컬 위치의 Database 연결값을 확인합니다."},
+  {"chapter":"12","step":"R12-02","title":"Upstash 로그인","url":"https://console.upstash.com/","action":"실습에 사용할 계정으로 로그인합니다. 새 Redis의 요금제와 지역은 해당 단계에서 확인합니다.","check":"선택한 플랜·비용과 지정한 로컬 위치의 REST 연결값을 확인합니다."},
   {"chapter":"19","step":"R19-01","title":"Google Flow 로그인","url":"https://flow.google.com/","action":"실제로 영상 제작에 쓸 계정으로 로그인하고 이용 가능 여부를 확인합니다.","check":"지정한 Flow 프로젝트에 접근할 수 있는지 확인합니다."}
 ]
