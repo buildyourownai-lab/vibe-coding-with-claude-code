@@ -26,20 +26,20 @@
 Claude Desktop에서 Code 탭을 열고 내 컴퓨터의 폴더를 작업 폴더로 선택하려고 해. 지금 화면에 이렇게 나오는데 다음에 무엇을 눌러야 하는지 알려줘.
 ~~~
 
-## 실습 폴더 4개를 만들고 Study AI Lab MCP를 등록합니다
+## 실습 폴더 4개를 준비하고 첫 작업 폴더로 이동합니다
 
 ~~~prompt
-현재 실습 폴더 아래에 movie-report, apartment-explorer, ai-stock-briefing, ai-shorts-maker를 준비해줘. MCP 등록 이름은 studyailab, 주소는 https://mcp.studyailab.com 이야.
+현재 Code에서 연 폴더는 개발책의 상위 실습 폴더야. 실제 절대 경로와 폴더 이름을 먼저 확인해줘. 로컬 폴더가 아니거나 이름 앞뒤에 공백이 있으면 폴더 생성과 MCP 등록 전에 이유와 다음 행동 하나를 알려줘.
 
-실습 폴더의 전체 경로, 만들 폴더와 이미 있는 폴더, 서버 주소, 적용 범위(이 컴퓨터에서 내 사용자 계정으로 여는 Claude Code 프로젝트)를 짧게 보여주고 승인을 기다려줘. 같은 이름에 다른 주소가 등록돼 있으면 변경하지 말고 주소 차이만 알려줘.
+이 폴더 아래에 movie-report, apartment-explorer, ai-stock-briefing, ai-shorts-maker를 준비해줘. MCP 이름은 studyailab, 주소는 https://mcp.studyailab.com 이야. 만들 폴더와 이미 있는 폴더, MCP 이름·주소·적용 범위(사용자 범위), 이동할 movie-report의 전체 경로를 보여주고 승인을 기다려줘.
 
-승인 후 없는 폴더만 만들고 HTTP 사용자 범위(--scope user)로 등록해줘. 같은 이름과 주소의 사용자 범위 등록은 재사용하고 기존 파일과 설정은 보존해. 네트워크 자료 조회나 Git 확인은 하지 마.
+승인 후 없는 폴더만 만들고 studyailab을 HTTP 사용자 범위(--scope user)로 등록해줘. 같은 이름과 주소의 사용자 범위 등록은 재사용해. 같은 이름에 다른 주소나 범위 충돌이 있으면 기존 설정을 보존하고 다음 행동 하나를 알려줘. 등록 확인은 studyailab만 하고 Git이나 다른 MCP는 확인하지 마.
 
-실습 폴더 4개와 각 폴더에서 보이는 등록 내역을 확인해줘. 성공하면 “설정 확인”과 “4단계에서 movie-report를 새 Code 대화로 여세요”를 짧게 알려줘. 일부만 완료됐으면 완료 항목, 안 된 항목, 다음 행동 하나를 알려줘. 개인 파일·진도·인증값을 원격으로 보내지 마.
+폴더 4개와 studyailab 등록을 확인하면 “설정 확인”이라고 알려줘. Claude Code의 세션 이동 기능으로 같은 대화의 기본 작업 폴더를 앞에서 확인한 movie-report의 절대 경로로 옮겨줘. 이동은 요청 상태만 보고하고, 기능이 없거나 실패하면 전체 경로와 수동으로 여는 방법을 알려줘. 이번 턴에는 자료 조회나 실습을 하지 마. 개인 파일·진도·인증값은 원격으로 보내지 마.
 ~~~
 
 ## 1장 자료 조회 확인
 
 ~~~prompt
-movie-report 폴더에서 Study AI Lab MCP의 get_development_prompt를 사용해줘. 장 주소(chapter_url)는 studyailab.com/dev/01, 요청문 번호(prompt_id)는 P01-01이야. 실제 반환된 전문과 출처를 보여주고 둘 다 확인되면 “준비 완료”라고 답해줘. 실패하면 다음 행동 하나만 알려줘. 실습은 하지 마.
+현재 Code 세션의 기본 작업 폴더가 준비편에서 만든 movie-report인지 먼저 확인해줘. 맞으면 studyailab의 get_development_prompt로 조회해줘. 장 주소(chapter_url)는 studyailab.com/dev/01, 요청문 번호(prompt_id)는 P01-01이야. 실제 반환된 전문과 출처를 보여주고 둘 다 확인되면 “준비 완료”라고 답해줘. 폴더가 다르거나 조회에 실패하면 다음 행동 하나만 알려줘. 실습은 하지 마.
 ~~~

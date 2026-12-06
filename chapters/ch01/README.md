@@ -2,7 +2,7 @@
 
 ## 이 장을 시작할 때
 
-[준비편](https://www.studyailab.com/dev/start)에서 만든 `movie-report`를 Claude Desktop의 Code 탭에서 엽니다. 입력창에 **“1장 시작해.”**를 보내면 튜터가 현재 장과 작업 폴더를 확인하고 다음 행동을 하나씩 안내합니다.
+[준비편](https://www.studyailab.com/dev/start)에서 `movie-report`로 전환하고 **준비 완료**를 확인한 대화에 **“1장 시작해.”**를 보냅니다. 튜터가 실제 작업 폴더와 다음 행동을 확인합니다. 앱에서 폴더를 바꿀 수 없다면 준비편 안내에 따라 `movie-report`를 직접 엽니다.
 
 요청문·힌트 조회는 실행이나 완료 확인과 다릅니다. 실제 작업과 진도는 내 컴퓨터에서 확인하며, 필요한 [로컬 지원 파일](https://www.studyailab.com/dev/tutor#support-files)의 명령 옵션은 AI가 처리합니다. 아래 기존 검증 기록은 새 MCP 경로의 장별 전체 재현 완료를 뜻하지 않습니다.
 

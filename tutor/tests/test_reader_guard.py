@@ -40,12 +40,13 @@ class ReaderWording(unittest.TestCase):
         prompt = prep_prompts()[4]
         for project in ('movie-report', 'apartment-explorer', 'ai-stock-briefing', 'ai-shorts-maker'):
             self.assertIn(project, prompt)
-        for safeguard in ('MCP 등록 이름은 studyailab', 'https://mcp.studyailab.com',
-                          '이 컴퓨터에서 내 사용자 계정으로 여는 Claude Code 프로젝트', '승인을 기다려줘',
+        for safeguard in ('MCP 이름은 studyailab', 'https://mcp.studyailab.com',
+                          '이동할 movie-report의 전체 경로', '승인을 기다려줘',
                           '승인 후 없는 폴더만', 'HTTP 사용자 범위(--scope user)',
-                          '사용자 범위 등록은 재사용', '기존 파일과 설정은 보존',
-                          '각 폴더에서 보이는 등록 내역을 확인', '설정 확인',
-                          '안 된 항목, 다음 행동 하나', '개인 파일·진도·인증값을 원격으로 보내지'):
+                          '사용자 범위 등록은 재사용', '기존 설정을 보존',
+                          '등록 확인은 studyailab만 하고 Git이나 다른 MCP는 확인하지 마',
+                          '폴더 4개와 studyailab 등록을 확인', '설정 확인',
+                          '개인 파일·진도·인증값은 원격으로 보내지'):
             self.assertIn(safeguard, prompt)
 
     def test_local_support_checks_integrity_and_requires_approval(self):
@@ -58,9 +59,9 @@ class ReaderWording(unittest.TestCase):
     def test_missing_python_does_not_reinstall_or_block_public_lookup(self):
         connect, support = prep_prompts()[4], local_check_prompt()
         setup_guide = (TUTOR / 'SETUP.md').read_text(encoding='utf-8')
-        self.assertIn('네트워크 자료 조회나 Git 확인은 하지 마', connect)
+        self.assertIn('이번 턴에는 자료 조회나 실습을 하지 마', connect)
         self.assertIn('조회에는 Python이 필요하지 않습니다', setup_guide)
-        self.assertIn('movie-report의 새 대화', setup_guide)
+        self.assertIn('이동 요청에 대한 답변이 끝나면 같은 Code 대화', setup_guide)
         self.assertIn('/dev/start#P-PREP-09', setup_guide)
         self.assertIn('둘 다 읽었을 때만 **준비 완료**', setup_guide)
         self.assertIn('P01-01 전문과 출처', setup_guide)
@@ -72,6 +73,19 @@ class ReaderWording(unittest.TestCase):
         for item in ('get_development_prompt', 'chapter_url', 'studyailab.com/dev/01',
                      'prompt_id', 'P01-01', '실제 반환된 전문과 출처', '준비 완료', '실습은 하지 마'):
             self.assertIn(item, lookup)
+        self.assertLess(lookup.index('기본 작업 폴더'), lookup.index('get_development_prompt'))
+        self.assertIn('폴더가 다르거나 조회에 실패하면 다음 행동 하나만', lookup)
+
+    def test_same_session_switch_requires_next_turn_confirmation_and_has_a_fallback(self):
+        connect = prep_prompts()[4]
+        for term in ('세션 이동 기능', 'movie-report의 절대 경로', '이동은 요청 상태만 보고',
+                     '기능이 없거나 실패하면 전체 경로와 수동으로 여는 방법'):
+            self.assertIn(term, connect)
+        guide = (ROOT / 'current/tutor/TUTOR.md').read_text(encoding='utf-8')
+        for term in ('같은 대화의 다음 메시지', '“계속”', '실제 작업 폴더를 다시 확인',
+                     '셸에서 `cd`', '같은 대화에서 전환할 수 없다면',
+                     'MCP를 다시 등록하거나 다른 MCP를 사용하지'):
+            self.assertIn(term, guide)
 
     def test_setup_guide_uses_one_product_and_preserves_unverified_boundaries(self):
         text = (TUTOR / 'SETUP.md').read_text(encoding='utf-8')
@@ -82,8 +96,8 @@ class ReaderWording(unittest.TestCase):
             self.assertIn(boundary, text)
         self.assertNotIn('install_tutor.py', text)
         self.assertNotIn('claude --permission-mode', text)
-        self.assertIn('Claude Desktop Code 탭의 실제 지원·Windows 동작', text)
-        self.assertIn('완료를 뜻하지 않습니다', text)
+        self.assertIn('macOS의 Claude Desktop Code에서 같은 세션의 폴더 전환', text)
+        self.assertIn('Windows에서의 자동 전환 및 수동 경로는 별도 확인 범위', text)
 
     def test_installed_skill_never_tells_readers_unconfirmed(self):
         skill = ins.content('claude')

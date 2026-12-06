@@ -5,7 +5,7 @@
   "number": 1,
   "title": "1장. 영화 흥행 기록으로 첫 Excel 보고서를 만들어봅니다",
   "manuscript": "book/04-chapter-01.md",
-  "manuscript_sha256": "fcc02524f8900ba35f920fcc311a7909618721b4756aba7179e7c62712b30995",
+  "manuscript_sha256": "6759353c129ff581bd73452a6f5301f4c5ca50ed5f2c1b55f117883105c42d71",
   "outcome": "공식 영화 흥행 자료로 만든 Excel 보고서를 열어 요청한 구성을 확인합니다.",
   "project": "movie-report",
   "start_state": "준비편에서 준비 완료를 확인한 movie-report의 Code 대화에서 시작합니다. 영화 보고서는 아직 없습니다.",

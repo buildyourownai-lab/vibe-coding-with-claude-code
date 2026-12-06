@@ -5,7 +5,7 @@
   "number": 3,
   "title": "3장. 문제가 생기면, 고치기 전에 원인부터 찾습니다",
   "manuscript": "book/06-chapter-03.md",
-  "manuscript_sha256": "46b15a64395c6e5bbd92e9cb1476752f0d174ac84cd1c67132c39404c551872c",
+  "manuscript_sha256": "6d2a1a26d9014a98c4d37fcda605a3a73bc7f6de7df2672431b67bdf7e7d08a9",
   "outcome": "의도적으로 만든 오류를 재현하고 근거로 원인을 찾아 고칩니다.",
   "project": "movie-report",
   "start_state": "2장의 기준 자료·보고서·Test가 정상인 상태입니다.",

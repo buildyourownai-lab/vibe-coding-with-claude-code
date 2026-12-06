@@ -4,7 +4,7 @@
   "number": 14,
   "title": "14장. 기획한 챗봇을 내 주식서비스에 구현합니다",
   "manuscript": "book/19-chapter-14.md",
-  "manuscript_sha256": "01b37548988d6d0c22935df48a18d6330a1ea0604a3804edb383bf80d0329e07",
+  "manuscript_sha256": "a8afce02f4676dccf7e23f82e5674da39bbe34fec512984d8a1d7ed81eefb9f5",
   "project": "ai-stock-briefing",
   "required_services": [
     "data-go-kr",

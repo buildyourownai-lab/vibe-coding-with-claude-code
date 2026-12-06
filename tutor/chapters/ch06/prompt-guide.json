@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 6,
   "project": "apartment-explorer",
-  "manuscript_sha256": "e90a362c22cb332ee25f11508473d61311b564e0cdf22fdbc9400b02da099f8c",
+  "manuscript_sha256": "fdf482783325aa1d163265d8530f735c535ef6f7fe652a98291b8e4f56ea9a6f",
   "entries": [
     {
       "id": "P06-01",
@@ -14,7 +14,7 @@
       "kind": "tutor",
       "when": "6장을 처음 시작하거나 현재 장의 시작 조건을 확인해 달라고 요청할 때",
       "before": "준비편에서 만든 apartment-explorer가 Code 탭에 열려 있는지 확인합니다.",
-      "after": "목표·현재 프로젝트·선행 상태·첫 행동 하나를 확인합니다. 시작 안내만으로 구현·설치·프로젝트 교체를 하지 않습니다.",
+      "after": "작업 폴더를 먼저 확인합니다. 옮겼다면 다음 입력에서 실제 경로를 확인한 뒤 장의 첫 행동 하나를 안내합니다.",
       "objective_ids": []
     },
     {
@@ -26,7 +26,7 @@
       "target": "coding-assistant",
       "kind": "main",
       "when": "새 프로젝트 시작 시 적용할 공통 Git 준비 원칙을 추가할 때",
-      "before": "준비편에서 만든 apartment-explorer가 새 Code 대화에 열려 있는지 확인합니다. 기존 공통 지침을 읽습니다.",
+      "before": "준비편에서 만든 apartment-explorer가 실제 Code 작업 폴더인지 확인합니다. 기존 공통 지침을 읽습니다.",
       "after": "명시적으로 새 프로젝트 준비를 요청한 경우에만 Git·비공개 저장소를 준비하는 원칙을 확인합니다. 책 실습 폴더를 열거나 완료를 확인할 때 이 준비를 먼저 시작하지 않습니다.",
       "objective_ids": [
         "ch06-g01"

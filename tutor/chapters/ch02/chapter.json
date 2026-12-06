@@ -5,7 +5,7 @@
   "number": 2,
   "title": "2장. Claude가 제대로 만들었는지 확인합니다",
   "manuscript": "book/05-chapter-02.md",
-  "manuscript_sha256": "80f9545881a0c36a18a9921a90b9abefab487d2a12277cf3d7f0aedebcaf5669",
+  "manuscript_sha256": "d16a954ef83fe9950149eb13e4a0c463d19e15d453d5cfb14b2873caba5c3fbb",
   "outcome": "공식 기준 자료와 보고서를 대조하고 반복 확인할 Test를 만듭니다.",
   "project": "movie-report",
   "start_state": "1장의 생성 코드와 열어본 Excel 보고서가 있습니다.",
