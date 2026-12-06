@@ -165,8 +165,10 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
  source(fm,manuscript,'manuscript')
  for sid in sorted(service_ids):
   if not re.fullmatch(r'[A-Za-z0-9_-]+',sid):raise ValueError('Unsafe service ID')
+  current_card=safe_path(public,f'current/tutor/services/{sid}.json')
+  service_folder='current/tutor/services' if current_card.is_file() else 'tutor/services'
   for suffix in ('.json','.md'):
-   path=safe_path(public,f'tutor/services/{sid}{suffix}')
+   path=safe_path(public,f'{service_folder}/{sid}{suffix}')
    if not path.exists():
     if suffix=='.json':raise ValueError('Required service card missing')
     continue

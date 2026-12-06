@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 8,
   "project": "apartment-explorer",
-  "manuscript_sha256": "02ae929a8915d27e32d2bc3d8489b12e4a96c1ca825dba0f3a4a62212ec48b8b",
+  "manuscript_sha256": "ebc82a59341ae66ebefa48169835b46098a3ae58fcf93dcb6720f443bb5f7a42",
   "entries": [
     {
       "id": "P08-01",
@@ -72,7 +72,7 @@
       "title": "이제 인터넷에 공개합니다",
       "target": "coding-assistant",
       "kind": "main",
-      "when": "로컬 검사를 마친 웹 프로젝트를 Cloudflare Workers 연결 전에 GitHub로 보낼 때",
+      "when": "로컬 검사를 마친 웹 프로젝트의 Cloudflare Workers 배포 구성을 준비할 때",
       "before": "apartment-explorer의 학습 단계·검색 규칙·현재 Next.js 구조와 비공개 저장소를 확인합니다.",
       "after": "OpenNext·Wrangler 설정, 서비스 바인딩이 필요한 검색 경계, 관련 Test·Cloudflare 빌드를 확인합니다. 실제 배포·GitHub 전송은 하지 않습니다.",
       "objective_ids": [
@@ -104,8 +104,8 @@
       "target": "coding-assistant",
       "kind": "main",
       "when": "첫 공개 검색을 확인한 뒤 작은 안내 문구 변경으로 재배포를 연습할 때",
-      "before": "독자가 환경변수 입력 후 Deploy하여 Ready와 공개 주소를 확인했는지 봅니다. Settings→Functions→Function Region에서 Seoul을 선택하고 실제 주소의 검색·0건·오류를 확인합니다.",
-      "after": "검색 규칙 보존·Test·GitHub 전송을 확인하고 새 배포 Ready와 공개 주소의 수정 문구·Region 적용을 확인합니다.",
+      "before": "첫 Cloudflare Workers 빌드·배포에 성공했고 독자가 공개 HTTPS 주소에서 실제 검색·0건·오류 구분을 확인했는지 봅니다. 자동 배포가 설정된 Git 브랜치를 확인합니다.",
+      "after": "검색 규칙 보존·Test·GitHub 전송과 Cloudflare 빌드·배포 결과를 확인합니다. 새 공개 HTTPS 주소에서 수정 문구와 실제 검색을 다시 확인합니다.",
       "objective_ids": [
         "ch08-g05",
         "ch08-g06"

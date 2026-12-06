@@ -4,7 +4,7 @@
   "number": 17,
   "title": "17장. 같은 서비스를 iPhone 앱으로 만듭니다",
   "manuscript": "book/23-chapter-17.md",
-  "manuscript_sha256": "801b073e6e206b9fb022c3e1b2a9ca421ceeeb54ca66c5cfc5db1480f92e845e",
+  "manuscript_sha256": "5918b271d20c8fd02c9b1a3ed3d8e831286b5766d1428edf4b3de9a1ea4f93e6",
   "outcome": "같은 핵심 기능을 iPhone Simulator에서 확인합니다.",
   "project": "ai-stock-briefing",
   "start_state": "공통 앱 계획과 기존 서버가 있으며 Mac 실행 환경을 준비합니다.",
@@ -135,7 +135,7 @@
     }
   ],
   "completion_rule": "All required objectives have accepted, current evidence; intentional failures use explicit expected_outcome; never auto-edit to pass.",
-  "handoff": "17장까지의 주식 프로젝트는 보존합니다. 18장을 시작할 때 준비편의 ai-shorts-maker를 확인하고, 지원되는 Code 앱에서는 같은 대화의 폴더를 전환합니다.",
+  "handoff": "17장까지의 주식 프로젝트는 보존합니다. 18장을 시작할 때 준비편의 ai-shorts-maker를 확인하고, 지원되는 Code 앱에서는 같은 대화의 폴더를 전환합니다. Mac이 없다면 확인 기준을 읽고 iPhone 실행을 미확인으로 남긴 채 18장으로 넘어갑니다.",
   "intentional_failure_policy": "Mac이 없어 읽기만 한 경우를 실행 완료로 세지 않습니다. Android 완료와 iPhone 실행 검증은 별개입니다.",
   "reference_binding": "../../source-registry.json#/chapters/ch17",
   "start_finish_policy": "Continue own project; START/FINISH only for comparison or explicitly selected restart. No future feature preload.",
@@ -148,7 +148,7 @@
         "읽기 학습과 Simulator 실행을 나눕니다.",
         "현재 가능한 환경과 실제 실행이 필요한 항목을 표시합니다."
       ],
-      "solution": "설명은 계속 읽을 수 있으나 iPhone 실행은 환경 대기로 남깁니다. 다른 OS에서 성공했다고 꾸미지 않습니다."
+      "solution": "확인 기준을 읽고 iPhone 실행을 환경 대기로 남긴 뒤 18장으로 넘어갑니다. Mac이 준비됐을 때 Simulator 실습을 다시 진행합니다."
     },
     {
       "id": "H15-02",
@@ -177,7 +177,8 @@
   "next_chapter_conditions": [
     "이번 장 필수 목표를 정해진 근거로 확인",
     "사용한 코드·환경·기준판을 식별",
-    "남은 미확인이나 환경 제약을 다음 장의 준비 완료로 숨기지 않음"
+    "남은 미확인이나 환경 제약을 다음 장의 준비 완료로 숨기지 않음",
+    "Mac이 없다면 17장의 확인 기준을 읽고 iPhone 실행은 미확인으로 남긴 채 18장으로 넘어갑니다."
   ],
   "design_reference_policy": {
     "preserve_existing_design": true,

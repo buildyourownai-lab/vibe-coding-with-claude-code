@@ -1,0 +1,12 @@
+{
+  "id": "youtube",
+  "name": "YouTube Studio 오디오 보관함",
+  "official_entry": "https://www.youtube.com/audiolibrary",
+  "purpose": "20장에서 사용할 음악·효과음을 선택하고 출처·사용 조건을 확인합니다. 게시를 선택하면 독자가 준비한 파일로 YouTube Studio에서 직접 등록합니다.",
+  "procedure": "독자가 YouTube Studio의 오디오 보관함에서 음악·효과음을 미리 듣고 내려받습니다. 실제 파일과 원래 항목·조회일·라이선스·출처 표기 조건을 연결합니다. 완성 영상과 게시 자료가 이 장의 목표입니다. YouTube Data API, API 키, OAuth 설정, 자동 게시·댓글은 이 실습에 필요하지 않습니다.",
+  "checked_live_in_this_delivery": false,
+  "cost_policy": "현재 계정 화면과 공식 자료에서 제공 조건을 확인합니다.",
+  "secret_policy": "로그인이나 인증은 공식 서비스 화면에서 독자가 직접 진행합니다.",
+  "success_check": "실제 파일을 재생해보고 음악·효과음 기록과 사용 조건이 일치하는지 확인합니다. 영상 게시 여부는 따로 확인합니다.",
+  "failure_check": "항목이 안 보이면 Studio의 오디오 보관함과 현재 계정 상태를 확인합니다. 같은 제목을 찾을 수 없으면 조건을 확인할 수 있는 다른 음원을 선택합니다."
+}

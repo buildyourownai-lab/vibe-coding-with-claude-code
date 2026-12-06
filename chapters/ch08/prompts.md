@@ -100,7 +100,7 @@ lockfile, 빌드·배포 스크립트를 준비해줘. Git 연동에서 사용�
 로그인·권한·비용처럼 내가 확인해야 할 항목과 남은 검증을 알려줘.
 ~~~
 
-## P08-06 · Vercel에도 Secret을 등록합니다
+## P08-06 · Cloudflare Workers에도 Secret을 등록합니다
 
 ~~~prompt
 Cloudflare Workers에 등록할 환경변수와 Secret 이름을 현재 코드에서 확인해줘.

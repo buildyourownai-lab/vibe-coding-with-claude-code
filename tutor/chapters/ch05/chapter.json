@@ -5,7 +5,7 @@
   "number": 5,
   "title": "5장. 잘되던 때로 돌아갈 곳을 만들어둡니다",
   "manuscript": "book/08-chapter-05.md",
-  "manuscript_sha256": "0698de037854dacca15f3e7c56cf24ce5a5e48f1dfece18a2d2dd452e716687e",
+  "manuscript_sha256": "e049a07ef2c2cc59abde4cc230b13de1f4c75931cba352a66b7723a9a49d4c76",
   "outcome": "최근 변경을 되돌리고 검증한 상태를 Git과 GitHub에 보관합니다.",
   "project": "movie-report",
   "start_state": "4장의 규칙과 정상 보고서·Test가 있습니다.",
@@ -138,7 +138,7 @@
     }
   ],
   "completion_rule": "All required objectives have accepted, current evidence; intentional failures use explicit expected_outcome; never auto-edit to pass.",
-  "handoff": "6장으로 현재 프로젝트와 확인한 기록을 이어감",
+  "handoff": "movie-report와 확인한 기록을 보존한 뒤 “6장 시작해”를 보내고 준비편에서 만든 apartment-explorer 폴더로 이동합니다.",
   "intentional_failure_policy": "코드 복구는 이미 생성한 Excel까지 되돌리는 것이 아닐 수 있습니다. 현재 기록·생성 파일·원격으로 보낸 파일·공통 지침의 범위를 나누어 확인합니다.",
   "reference_binding": "../../source-registry.json#/chapters/ch05",
   "start_finish_policy": "Continue own project; START/FINISH only for comparison or explicitly selected restart. No future feature preload.",

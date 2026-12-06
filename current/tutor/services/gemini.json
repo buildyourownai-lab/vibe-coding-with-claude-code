@@ -1,0 +1,12 @@
+{
+  "id": "gemini",
+  "name": "Google AI Studio / Gemini API",
+  "official_entry": "https://ai.google.dev/gemini-api/docs",
+  "purpose": "11장 브리핑과 14장 웹 챗봇의 Gemini API, 20장 영상 음성 생성에 사용합니다.",
+  "procedure": "11·14장의 API 실습은 현재 코드가 읽는 키·모델·SDK와 지원 기능을 공식 안내에서 확인합니다. 20장은 브라우저 Google AI Studio에서 현재 사용 가능한 음성 생성 조건과 Charon으로 짧은 샘플을 실제로 확인합니다. 음성 실습에서 API 키를 요구하거나 다른 서비스로 임의 전환하지 않습니다.",
+  "checked_live_in_this_delivery": false,
+  "cost_policy": "현재 공식 플랜과 계정에서 모델 제공량과 과금 조건을 확인합니다. 구독과 API 과금을 각각 확인합니다.",
+  "secret_policy": "실제 API 키는 독자가 안전한 서버 입력 위치에 직접 입력합니다. 대화·Git·로그·공개 자료에는 값을 남기지 않습니다.",
+  "success_check": "11·14장은 실제 API 응답과 근거가 표시되는지 확인합니다. 20장은 승인한 샘플을 듣고 실제 WAV와 사용 조건을 보관합니다.",
+  "failure_check": "현재 계정의 지원 기능, 입력, 모델 제공량과 실제 응답을 확인합니다. 모델 교체나 비용 확대는 독자 요청 범위에서만 합니다."
+}
