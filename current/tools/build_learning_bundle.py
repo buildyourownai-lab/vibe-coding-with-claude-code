@@ -53,6 +53,12 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
  def source(path,base,label):
   path=safe_path(base,path.relative_to(base))
   raw=path.read_bytes();inputs.append({'repository':label,'path':path.relative_to(base).as_posix(),'byte_sha256':sha(raw),'byte_length':len(raw)})
+ starts_path=safe_path(public,"current/tutor/chapter-starts.json")
+ starts=read(starts_path)
+ if set(starts)!={f'{n:02}' for n in range(1,21)} or any(
+  not isinstance(intro,str) or not intro.strip() or '\n' in intro for intro in starts.values()
+ ):raise ValueError('Each chapter needs a one-line start introduction')
+ source(starts_path,public,'reader-materials')
  for n in range(1,21):
   cid=f'{n:02}';folder=safe_path(public,(f'tutor/chapters/ch{cid}' if n <= 12 else f'current/tutor/chapters/ch{cid}'))
   if n <= 12:
@@ -75,6 +81,7 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
    if n <= 12:
     raw=legacy(f'tutor/chapters/ch{cid}/{filename}');inputs.append({'repository':'reader-materials-fixed-legacy','fixed_revision':legacy_revision,'path':f'tutor/chapters/ch{cid}/{filename}','byte_sha256':sha(raw),'byte_length':len(raw)})
    else:source(folder/filename,public,'reader-materials')
+  contract['start_intro']=starts[cid]
   contract['learning_guidance']=[]
   for filename in ('tutor.md','hints.md','verification.md'):
    raw=legacy(f'tutor/chapters/ch{cid}/{filename}') if n <= 12 else strict(safe_path(folder,filename)).encode('utf-8');path=f'{prefix}/guidance/{filename}'
