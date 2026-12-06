@@ -502,29 +502,18 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
-    "fixed_revision": "8cafedaf1edb645ad34160ad16c656c097c3527d",
+    "fixed_revision": "71d8a4e2ed8e4f54bba7596709f3ac9fe9a88f51",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "fb9c4eca59d64c8688ce6ae9c761401bb768dd97",
+    "previous_fixed_revision": "8cafedaf1edb645ad34160ad16c656c097c3527d",
     "authorized_delta_chapters": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
+      1
     ],
     "initial_legacy_provenance_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
-    "revision_reason": "Align chapters 1–5, 6 and 9 prompts and tutor evidence with the revised manuscript. Update manuscript provenance through chapter 12 for the common reader navigation edits. Preserve prompt IDs and chapter teaching stages."
+    "revision_reason": "Pin the chapter 1 prompt and handoff that preserve the actual KOBIS response for the chapter 2 baseline. Preserve all existing prompt IDs."
   },
   "part_source_mapping": "part-sources.json"
 }
