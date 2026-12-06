@@ -108,6 +108,15 @@ def output_digest(root, name):
     return checksum.hexdigest()
 
 
+def summary_files(records):
+    files = {}
+    for row in reversed(records):
+        for path, expected in row["outputs"].items():
+            files.setdefault(path, expected)
+    priority = (".xlsx", ".mp4", ".mov", ".apk", ".aab", ".pdf")
+    return {path: files[path] for path in sorted(files, key=lambda name: not name.lower().endswith(priority))[:3]}
+
+
 def observed_services(records):
     latest = {}
     for row in records:
@@ -250,7 +259,7 @@ class Automatic:
             return self.chapters[-1]
         return next(part[-1] for part in self.parts if chapter in part)
 
-    def describe(self, state):
+    def describe(self, state, changed=()):
         if state is None:
             return {"status": "not_started"}
         chapter = state["chapter"]
@@ -259,21 +268,11 @@ class Automatic:
             pending = {"chapter": chapter, "project": self.bundle.chapter(chapter)["project"],
                        **self.steps[chapter][state["index"]]}
         latest = state["history"][-1] if state["history"] else None
-        changed = []
-        last_files = next((row["outputs"] for row in reversed(state["history"]) if row["outputs"]), {})
-        if last_files:
-            for path, expected in last_files.items():
-                try:
-                    actual = output_digest(self.root, path)
-                except (Invalid, OSError):
-                    actual = None
-                if actual != expected:
-                    changed.append(path)
         ready = self.preparation_for(state)
         return {"status": (latest["status"] if pending and latest and latest["status"] in {"failed", "waiting"}
                            else "ready" if pending else "scope_finished"),
                 "mode": state["mode"], "end": state["end"], "pending": pending, "next_chapter": chapter,
-                "recheck_outputs": changed,
+                "recheck_outputs": list(changed),
                 "last_receipt": latest,
                 "reader_preparation": ready,
                 "reports": [f"{REPORTS}/{cid}.md" for cid in sorted({row["chapter"] for row in state["history"]})],
@@ -291,7 +290,11 @@ class Automatic:
                 and (item["chapter"] != chapter or item["step"] in next_steps)]
 
     def status(self):
-        return self.describe(self.load())
+        if self.load() is None:
+            return self.describe(None)
+        with self.lock():
+            state = self.load()
+            return self.describe(state, self.reports(state))
 
     def start(self, chapter, mode, step=None):
         require(chapter in self.chapters and mode in MODES, "Invalid starting chapter or scope")
@@ -318,8 +321,7 @@ class Automatic:
                 require(index is not None, "Unknown starting step")
                 state["index"] = index
             state.update(mode=mode, end=end)
-            self.save(state)
-        return self.describe(state)
+            return self.save(state)
 
     def record(self, chapter, step_id, workspace, receipt):
         require(isinstance(receipt, dict) and set(receipt) <= {"status", "summary", "runs", "outputs", "service"},
@@ -370,12 +372,11 @@ class Automatic:
                     state["index"] = 0
                 else:
                     state["index"] += 1
-            self.save(state)
-        return self.describe(state)
+            return self.save(state)
 
     def save(self, state):
         self.project.atomic_write(STATE, state)
-        self.reports(state)
+        return self.describe(state, self.reports(state))
 
     def reports(self, state):
         outcomes = state["outcomes"]
@@ -384,14 +385,28 @@ class Automatic:
             index.append("- [실습 환경 준비](./preparation.md)")
         labels = {"confirmed": "확인", "waiting": "대기", "failed": "실패", "skipped": "조건에 해당하지 않음",
                   "reading-only": "읽기 완료 · iPhone 실행 미확인"}
-        chapters = sorted({row["chapter"] for row in state["history"]})
-        for chapter in chapters:
+        by_chapter = {}
+        for row in state["history"]:
+            by_chapter.setdefault(row["chapter"], []).append(row)
+        summaries = {chapter: summary_files(records) for chapter, records in by_chapter.items()}
+        latest_outputs = next((row["outputs"] for row in reversed(state["history"]) if row["outputs"]), {})
+        actual = {}
+        changed = {}
+        for outputs in [latest_outputs, *summaries.values()]:
+            for path, expected in outputs.items():
+                if path not in actual:
+                    try:
+                        actual[path] = output_digest(self.root, path)
+                    except (Invalid, OSError):
+                        actual[path] = None
+                if actual[path] != expected:
+                    changed[path] = None
+        for chapter, records in sorted(by_chapter.items()):
             directory = self.bundle.chapter(chapter)["project"]
-            records = [row for row in state["history"] if row["chapter"] == chapter]
             outcome = labels[outcomes[chapter]] if chapter in outcomes else f"진행 중 · {labels[records[-1]['status']]}"
             rows = [f"# {int(chapter)}장 자동 진행 보고서", "", f"작업 폴더: `{directory}`",
                     f"상태: {outcome}", "", "기록은 자동 진행에 넘긴 단계부터 포함합니다.", ""]
-            primary = self.result_links(records, chapter)
+            primary = self.result_links(records, chapter, summaries[chapter], actual)
             if primary:
                 rows += ["## 결과물 열기", "", *primary, ""]
             for row in records:
@@ -412,8 +427,9 @@ class Automatic:
             step = self.steps[pending][state["index"]]["id"]
             index += ["", f"다시 시작할 곳: {int(pending)}장 `{step}`"]
         write_report(self.root, f"{REPORTS}/README.md", "\n".join(index) + "\n")
+        return changed
 
-    def result_links(self, records, chapter):
+    def result_links(self, records, chapter, expected_files, actual_files):
         links = []
         services = observed_services(records)
         public = services.get("deployed")
@@ -444,17 +460,8 @@ class Automatic:
             if kind == "local":
                 links.append(f"- 다시 켜는 명령: {service['restart']}")
 
-        files = {}
-        for row in reversed(records):
-            for path, expected in row["outputs"].items():
-                files.setdefault(path, expected)
-        priority = (".xlsx", ".mp4", ".mov", ".apk", ".aab", ".pdf")
-        for path in sorted(files, key=lambda name: not name.lower().endswith(priority))[:3]:
-            try:
-                actual = output_digest(self.root, path)
-            except (Invalid, OSError):
-                actual = None
-            if actual == files[path]:
+        for path, expected in expected_files.items():
+            if actual_files[path] == expected:
                 links.append(f"- [{path}](../../{quote(path)})")
             else:
                 links.append(f"- `{path}` · 파일이 바뀌었거나 없어 재확인 필요")

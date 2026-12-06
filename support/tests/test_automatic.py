@@ -160,11 +160,23 @@ class AutomaticTests(unittest.TestCase):
         self.assertIn("[movie-report/result.xlsx]", path.read_text(encoding="utf-8"))
         report.write_text("changed")
         helper.unlink()
-        self.record("waiting")
+        self.assertCountEqual(self.auto.status()["recheck_outputs"],
+                              ["movie-report/result.xlsx", "movie-report/test.py"])
         body = path.read_text(encoding="utf-8")
         self.assertIn("result.xlsx` · 파일이 바뀌었거나 없어 재확인 필요", body)
         self.assertIn("test.py` · 파일이 바뀌었거나 없어 재확인 필요", body)
         self.assertNotIn("[movie-report/result.xlsx]", body)
+
+    def test_reused_result_path_is_checked_against_each_chapter_receipt(self):
+        self.auto.start("02", "part", "END-02")
+        report = self.root / "movie-report/result.xlsx"
+        report.write_text("chapter two")
+        self.record(outputs=["result.xlsx"])
+        report.write_text("chapter three")
+        self.record(outputs=["result.xlsx"])
+        reports = self.root / ".studyailab/automatic-reports"
+        self.assertIn("재확인 필요", (reports / "02.md").read_text(encoding="utf-8"))
+        self.assertIn("[movie-report/result.xlsx]", (reports / "03.md").read_text(encoding="utf-8"))
 
     def test_chapter_8_requires_fresh_deployed_browser_checks_on_close(self):
         self.bundle.files = {PREREQUISITES: [{"chapter": "08", "step": "R08-01"}]}
