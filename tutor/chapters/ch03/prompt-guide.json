@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 3,
   "project": "movie-report",
-  "manuscript_sha256": "2a33e1075c552bbdabac3fc900ae474a83d3b4042b7ad276bdce8cbfd28c58d1",
+  "manuscript_sha256": "46b15a64395c6e5bbd92e9cb1476752f0d174ac84cd1c67132c39404c551872c",
   "entries": [
     {
       "id": "P03-01",
@@ -21,13 +21,13 @@
       "id": "P03-02",
       "source": "prompts.md",
       "block_index": 2,
-      "sha256": "4d10648c6cd341eeb237d9a099626aac3732a88156343ba7b8d1b04b02b04e59",
+      "sha256": "0a2d4e14461ebc6f48bee0ff0366300463ea33f649d43a893d4b4836f72da01e",
       "title": "정상 보고서에 오류 하나를 만듭니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "정상 보고서에 의도적 합계 오류를 넣는 학습을 시작할 때",
       "before": "2장의 기준 자료·상세 데이터·기존 Test와 정상 실행 결과를 확인합니다. 이미 오류를 관찰한 상태라면 다시 만들지 않습니다.",
-      "after": "20위 누락으로 합계 검사가 실패하고 기준 자료·상세 데이터가 보존됐는지 확인한 뒤 멈춥니다. 이 FAIL은 기대한 학습 결과입니다.",
+      "after": "20위 한 편 누락으로 요약 합계 검사만 기대대로 실패하고 TOP 20 상세 비교는 통과하는지 확인한 뒤 멈춥니다. 기준 자료·상세 데이터·Test는 보존하고 자동으로 복구하지 않습니다.",
       "objective_ids": [
         "ch03-g01",
         "ch03-g02"

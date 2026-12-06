@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 1,
   "project": "movie-report",
-  "manuscript_sha256": "c5af2f6d53e324fcdcadf3915d14698a44e8f15741481fd3df5ae321b2cc265c",
+  "manuscript_sha256": "addefbccddb8e3a3db70304b05e69329d39d6aaf37758f337374fd088e20b40d",
   "entries": [
     {
       "id": "P01-01",
@@ -27,7 +27,7 @@
       "kind": "main",
       "when": "movie-report에서 Python과 openpyxl 환경을 준비할 때",
       "before": "준비편에서 만든 movie-report가 Code 탭에 열려 있는지 확인합니다.",
-      "after": "Python과 openpyxl을 실제 사용할 수 있는지 확인합니다. 보고서는 아직 만들지 않습니다.",
+      "after": "Python과 openpyxl이 실제로 실행되면 P01-04로 넘어갑니다. 로컬 지원 파일은 보고서를 만든 뒤 필요할 때 준비합니다.",
       "objective_ids": [
         "ch01-g01"
       ]
@@ -57,7 +57,7 @@
       "kind": "main",
       "when": "개발 환경 준비 후 공식 자료로 첫 Excel 보고서를 만들 때",
       "before": "movie-report 폴더와 Python·openpyxl 준비를 확인합니다. KOBIS 공식통계의 2024년 연도별 TOP 20을 쓸 단계인지 확인합니다.",
-      "after": "생성 코드와 movie-report-2024.xlsx의 실제 위치·출처를 확인합니다. 독자가 TOP 20·숫자·TOP 20 총 관객수가 포함된 핵심 요약·차트·출처를 직접 확인하도록 안내합니다.",
+      "after": "생성 코드, 보고서 파일, 시트·차트·요약·출처를 먼저 확인합니다. 독자가 요청하면 movie-report 폴더를 열고 보고서 파일은 독자가 직접 엽니다.",
       "objective_ids": [
         "ch01-g01",
         "ch01-g02",
@@ -85,20 +85,19 @@
       "id": "P01-06",
       "source": "prompts.md",
       "block_index": 6,
-      "sha256": "e1f34d31b17f39f406741070b1d300e2db9315a727ef1bac70c27f5c2c53244f",
+      "sha256": "e11ab4feb6765d7fd0c8ec4507f85e1b9412e603b69ea0185955f7306120bb35",
       "title": "이 장을 마쳤는지 확인합니다",
       "target": "coding-assistant",
       "kind": "tutor",
       "when": "1장의 실습 결과를 장별 완료 조건과 대조할 때",
-      "before": "앞 단계 실행 결과와 사람이 직접 확인할 항목을 확인합니다. 요청문을 보여주거나 실행했다고 완료로 세지 않습니다.",
-      "after": "명세의 실제 근거와 미확인을 나눠 판단합니다. 결과가 미확인이면 다음 장으로 자동 진행하지 않습니다.",
+      "before": "movie-report의 생성 코드, 보고서 파일과 시트·차트·요약·출처를 먼저 확인합니다. 완료 확인 과정에서 파일을 바꾸지 않습니다.",
+      "after": "뷰어 확인이 남았다면 파일이 정상적으로 열리고 한글과 차트가 보였는지 한 가지만 묻습니다. KOBIS 숫자 대조는 2장, Git 기록은 5장에 둡니다.",
       "objective_ids": [
         "ch01-g01",
         "ch01-g02",
         "ch01-g03",
         "ch01-g04",
-        "ch01-g05",
-        "ch01-g06"
+        "ch01-g05"
       ]
     }
   ]

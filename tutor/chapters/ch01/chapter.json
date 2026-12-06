@@ -5,7 +5,7 @@
   "number": 1,
   "title": "1장. 영화 흥행 기록으로 첫 Excel 보고서를 만들어봅니다",
   "manuscript": "book/04-chapter-01.md",
-  "manuscript_sha256": "c5af2f6d53e324fcdcadf3915d14698a44e8f15741481fd3df5ae321b2cc265c",
+  "manuscript_sha256": "addefbccddb8e3a3db70304b05e69329d39d6aaf37758f337374fd088e20b40d",
   "outcome": "공식 영화 흥행 자료로 만든 Excel 보고서를 열어 요청한 구성을 확인합니다.",
   "project": "movie-report",
   "start_state": "준비편에서 준비 완료를 확인한 movie-report의 Code 대화에서 시작합니다. 영화 보고서는 아직 없습니다.",
@@ -20,7 +20,7 @@
     "Excel 또는 호환 뷰어"
   ],
   "new_features": "보고서 생성 코드·결과 파일·출처 표기",
-  "out_of_scope": "TOP 20 숫자 전체를 검증했다고 주장하거나 2장의 Test를 미리 만들지 않습니다.",
+  "out_of_scope": "KOBIS 공식 원본의 숫자 대조와 자동 검사는 2장, Git 기록은 5장에서 합니다. 다음 대화용 로컬 지원 파일은 선택 사항입니다.",
   "objectives": [
     {
       "id": "ch01-g01",
@@ -77,25 +77,25 @@
     {
       "id": "ch01-g04",
       "title": "구성 확인",
-      "criterion": "표·요약·차트와 요청한 시트를 확인",
+      "criterion": "보고서 파일을 읽어 TOP20·차트·요약·출처 시트와 요청한 항목을 확인",
       "required": true,
       "depends_on": [
         "ch01-g03"
       ],
       "evidence_types": [
-        "human-observation"
+        "file-inspection"
       ],
       "expected_outcome": "pass",
       "scope": "artifact",
       "environment": "local-or-manual",
       "expiry_hours": null,
-      "verify_instructions": "표·요약·차트와 요청한 시트를 확인. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "생성 코드를 다시 실행하거나 보고서 파일을 바꾸지 않고 실제 파일의 시트·표·요약·차트·출처를 점검합니다.",
       "external_side_effects_authorized_by_verify": false
     },
     {
       "id": "ch01-g05",
       "title": "직접 열기",
-      "criterion": "완성 파일을 실제 뷰어에서 열고 깨짐 여부 확인",
+      "criterion": "독자가 뷰어에서 완성 파일이 정상적으로 열리고 한글과 차트가 제대로 보이는지 확인",
       "required": true,
       "depends_on": [
         "ch01-g04"
@@ -107,14 +107,14 @@
       "scope": "artifact",
       "environment": "local-or-manual",
       "expiry_hours": null,
-      "verify_instructions": "완성 파일을 실제 뷰어에서 열고 깨짐 여부 확인. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "확인 결과가 아직 없으면 “보고서가 정상적으로 열렸고 한글과 차트가 제대로 보였나요?”라고 묻습니다. 직접 확인하거나 독자가 관찰한 결과가 없으면 미확인으로 둡니다.",
       "external_side_effects_authorized_by_verify": false
     },
     {
       "id": "ch01-g06",
       "title": "확인 범위",
-      "criterion": "파일 구성 확인과 숫자 정확성 검증이 다름을 설명",
-      "required": true,
+      "criterion": "파일 구성 확인을 마친 뒤 숫자 검증은 2장에서 한다고 안내",
+      "required": false,
       "depends_on": [
         "ch01-g05"
       ],
@@ -125,7 +125,7 @@
       "scope": "artifact",
       "environment": "local-or-manual",
       "expiry_hours": null,
-      "verify_instructions": "파일 구성 확인과 숫자 정확성 검증이 다름을 설명. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "이 안내에 대한 동의나 숫자 재확인을 요구하지 않습니다.",
       "external_side_effects_authorized_by_verify": false
     }
   ],

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 5,
   "project": "movie-report",
-  "manuscript_sha256": "82d08b820302a835bdb5b7b23d27ff8063fbb2653ee2b6178f135136dba69362",
+  "manuscript_sha256": "dff27b9895396ac69f6fe1ffa7d6bbe60fb3bf00dbe8c3b71574da2b56f45259",
   "entries": [
     {
       "id": "P05-01",
@@ -51,13 +51,13 @@
       "id": "P05-04",
       "source": "prompts.md",
       "block_index": 4,
-      "sha256": "0d84c9c50fb5899dbc8ec03f0000520cc98cc80886f6b8f5ba26c8180c897555",
+      "sha256": "b44877f34109a561d930ad78ec235ddda4d345ad1fa6a2cd7a57d332081e5e29",
       "title": "잘되던 상태를 오래 남겨둡니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "복구한 정상 상태를 Git 기준으로 남길 때",
       "before": "제목이 복구된 실제 Excel과 관련 Test를 확인합니다. 프로젝트 밖 공통 지침은 이 Git 기록에 포함되지 않습니다.",
-      "after": "관련 Test와 비밀값 검사 후 기록한 커밋과 포함·제외 파일을 확인합니다.",
+      "after": "movie-report의 첫 로컬 Git 기록과 포함·제외 파일을 확인합니다. GitHub 연결·전송은 해당 책 단계에서 요청한 뒤 진행합니다.",
       "objective_ids": [
         "ch05-g02"
       ]
@@ -143,13 +143,13 @@
       "id": "P05-10",
       "source": "prompts.md",
       "block_index": 10,
-      "sha256": "c7eaa17f53bc03854c582d1d9b4c18df2c1c2424ecdda01716092c0f2f6b4763",
+      "sha256": "91ab18ae0eaf67bc93ed5da73df6d309d981abe07be386a37c6ecd26d8e66f33",
       "title": "중요한 작업이 끝나면 정상 상태를 기록하게 합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "정상 상태 기록과 작업 마무리 전송 원칙을 공통 지침에 추가할 때",
       "before": "Git 기록·선택적 복구·원격 전송을 실제로 확인했고 기존 공통 지침을 보존할 수 있는지 봅니다.",
-      "after": "검사 후 주요 정상 상태 기록과 마무리 때 전송하는 공통 원칙이 중복 없이 추가됐는지 확인합니다.",
+      "after": "검사 후 주요 정상 상태 기록과 마무리 때 전송하는 공통 원칙이 중복 없이 추가됐는지 확인합니다. 책 실습에서는 본문에서 Git 작업을 요청하는 단계에만 적용되는지 확인합니다.",
       "objective_ids": [
         "ch05-g02",
         "ch05-g05"

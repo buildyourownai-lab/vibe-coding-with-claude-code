@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 2,
   "project": "movie-report",
-  "manuscript_sha256": "b62a346f7af9be5402183f31a6ff46343a89f91161633742e45b74869a1a61ec",
+  "manuscript_sha256": "80f9545881a0c36a18a9921a90b9abefab487d2a12277cf3d7f0aedebcaf5669",
   "entries": [
     {
       "id": "P02-01",
@@ -21,13 +21,13 @@
       "id": "P02-02",
       "source": "prompts.md",
       "block_index": 2,
-      "sha256": "732efcfa2b0d8a25cca55ebcf745feaa2814af503c9246d8d72a897b61ddaf12",
+      "sha256": "71574ba18b98502035db39dbbc7aac9d148fc8bb644b3476ca2de215bcd4169a",
       "title": "이번에 사용한 기준 자료도 함께 남깁니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "공식 원본 일부를 직접 대조한 뒤 작업 당시 기준 자료를 남길 때",
-      "before": "독자가 KOBIS 공식통계에서 2024년을 선택하고 보고서의 상위·중간·마지막 순위 중 몇 편의 영화명·관객수·매출액과 출처를 직접 비교했는지 확인합니다.",
-      "after": "source/kobis-2024-source.xlsx와 출처·조회 연도를 확인합니다. 직접 대조한 범위와 보관한 자료의 범위를 구분합니다.",
+      "before": "KOBIS 공식통계에서 2024년을 선택하고 보고서의 1·10·20위 영화명·관객수·매출액을 직접 비교했는지 확인합니다.",
+      "after": "source/kobis-2024-source.xlsx가 실제로 저장됐는지 확인하고 출처·조회 연도를 대조한 뒤 P02-03을 안내합니다.",
       "objective_ids": [
         "ch02-g01",
         "ch02-g02",
@@ -38,13 +38,13 @@
       "id": "P02-03",
       "source": "prompts.md",
       "block_index": 3,
-      "sha256": "3ae3466e4f16cc2223165216a0e3603fed4ecb07f4b655b4cd0b14f741297b82",
+      "sha256": "2ca2f85ffea7ea3829fae4d4f413766a9e8f4573f245140b8c93fa33b6e4ffe2",
       "title": "반복 확인은 자동 검사에 맡깁니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "보관한 기준 자료와 보고서의 완료 조건을 자동 검사로 만들 때",
-      "before": "보고서와 기준 자료가 있고 TOP 20·필수값·출처·연도·합계라는 비교 조건을 확인했는지 봅니다.",
-      "after": "tests의 실제 실행 결과와 실패 항목을 확인합니다. 기준 자료 전체 비교를 공식 원본 전체 검증으로 부르지 않습니다.",
+      "before": "보고서와 보관한 기준 파일이 있는지 확인합니다. 기준 파일이 없으면 P02-02를 안내합니다.",
+      "after": "보고서와 기준 파일을 읽기만 하며 검사 파일을 만들어 실행합니다. 통과한 항목과 첫 실패 또는 다음 행동 하나를 안내합니다. 숫자의 임의 변경 실습은 3장에서 합니다.",
       "objective_ids": [
         "ch02-g01",
         "ch02-g02",
@@ -119,15 +119,14 @@
       "target": "coding-assistant",
       "kind": "tutor",
       "when": "2장의 실습 결과를 장별 완료 조건과 대조할 때",
-      "before": "앞 단계 실행 결과와 사람이 직접 확인할 항목을 확인합니다. 요청문을 보여주거나 실행했다고 완료로 세지 않습니다.",
-      "after": "명세의 실제 근거와 미확인을 나눠 판단합니다. 결과가 미확인이면 다음 장으로 자동 진행하지 않습니다.",
+      "before": "보고서와 보관한 기준 파일, 검사 코드와 실행 결과를 우선 확인합니다.",
+      "after": "직접 대조 범위와 자동 비교 범위를 알려줍니다. 직접 대조 결과가 빠졌다면 대조한 순위와 결과만 묻고, 그 결과가 있으면 다음 행동 하나를 안내합니다.",
       "objective_ids": [
         "ch02-g01",
         "ch02-g02",
         "ch02-g03",
         "ch02-g04",
-        "ch02-g05",
-        "ch02-g06"
+        "ch02-g05"
       ]
     }
   ]

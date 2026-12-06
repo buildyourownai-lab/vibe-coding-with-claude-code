@@ -37,10 +37,15 @@ class Runtime(unittest.TestCase):
  def test_one_record_counts_one(self):self.add();self.assertEqual(r.status(self.p,self.c)['completed'],1)
  def test_three_records_counts_three_not_four(self):
   for i in range(3):self.add(index=i)
-  q=r.status(self.p,self.c);self.assertEqual(q['completed'],3);self.assertEqual(q['progress_text'],'3/6 확인 완료')
+  q=r.status(self.p,self.c);self.assertEqual(q['completed'],3);self.assertEqual(q['progress_text'],'3/5 확인 완료')
  def test_duplicate_records_not_double_counted(self):self.add();self.add();self.assertEqual(r.status(self.p,self.c)['completed'],1)
  def test_dryrun_record_is_readonly(self):self.add(apply=False);self.assertFalse((self.p/r.STATE).exists())
- def test_all_verified_complete(self):self.all();self.assertTrue(r.status(self.p,self.c)['chapter_complete'])
+ def test_required_objectives_verified_complete_without_explanation_quiz(self):
+  for index,objective in enumerate(self.c['objectives']):
+   if objective['required']:self.add(index=index)
+  status=r.status(self.p,self.c)
+  self.assertTrue(status['chapter_complete'])
+  self.assertEqual(status['completed'],5)
  def test_invalid_evidence_kind_rejected(self):
   with self.assertRaises(ValueError):self.add(kind='live-api')
  def test_outside_artifact_rejected(self):

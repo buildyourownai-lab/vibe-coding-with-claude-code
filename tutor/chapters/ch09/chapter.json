@@ -5,7 +5,7 @@
   "number": 9,
   "title": "9장. 국내 증시와 궁금한 종목을 한눈에 봅니다",
   "manuscript": "book/14-chapter-09.md",
-  "manuscript_sha256": "099d1e42276e23ad7c3e7d09ce31ca043b491ce71d0d0e13f62828ec85080d03",
+  "manuscript_sha256": "623a293999ae3b69ba4110dcf444216b6a1e6bfe55bf788fb49385e49a9e036d",
   "outcome": "공식 시세로 시장과 종목·차트 화면을 만듭니다.",
   "project": "ai-stock-briefing",
   "start_state": "준비편에서 만든 ai-stock-briefing을 새 Code 대화에서 엽니다. 아파트 결과물은 보존합니다.",

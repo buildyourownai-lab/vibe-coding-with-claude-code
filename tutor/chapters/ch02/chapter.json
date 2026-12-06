@@ -5,7 +5,7 @@
   "number": 2,
   "title": "2장. Claude가 제대로 만들었는지 확인합니다",
   "manuscript": "book/05-chapter-02.md",
-  "manuscript_sha256": "b62a346f7af9be5402183f31a6ff46343a89f91161633742e45b74869a1a61ec",
+  "manuscript_sha256": "80f9545881a0c36a18a9921a90b9abefab487d2a12277cf3d7f0aedebcaf5669",
   "outcome": "공식 기준 자료와 보고서를 대조하고 반복 확인할 Test를 만듭니다.",
   "project": "movie-report",
   "start_state": "1장의 생성 코드와 열어본 Excel 보고서가 있습니다.",
@@ -19,7 +19,7 @@
     "테스트 도구"
   ],
   "new_features": "보관한 기준 자료·완료 조건·Test·검증 범위",
-  "out_of_scope": "일부 원본 대조와 전체 원본 검증을 혼동하거나 Test 기대값을 보고서에 맞춰 바꾸지 않습니다.",
+  "out_of_scope": "보고서와 기준 파일은 읽어서 비교합니다. 고의로 오류를 만들거나 자료를 검사 결과에 맞춰 바꾸지 않습니다. 오류 재현은 3장, Git 기록은 5장에서 합니다.",
   "objectives": [
     {
       "id": "ch02-g01",
@@ -28,6 +28,7 @@
       "required": true,
       "depends_on": [],
       "evidence_types": [
+        "file-inspection",
         "human-observation"
       ],
       "expected_outcome": "pass",
@@ -38,30 +39,12 @@
       "external_side_effects_authorized_by_verify": false
     },
     {
-      "id": "ch02-g02",
-      "title": "기준 자료",
-      "criterion": "출처와 조회 조건을 확인한 자료를 보관",
+      "id": "ch02-g03",
+      "title": "직접 대조",
+      "criterion": "공식 원본과 보고서 1·10·20위의 영화명·관객수·매출액을 직접 대조하고 범위를 남김",
       "required": true,
       "depends_on": [
         "ch02-g01"
-      ],
-      "evidence_types": [
-        "official-source"
-      ],
-      "expected_outcome": "pass",
-      "scope": "artifact",
-      "environment": "local-or-manual",
-      "expiry_hours": null,
-      "verify_instructions": "출처와 조회 조건을 확인한 자료를 보관. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
-      "external_side_effects_authorized_by_verify": false
-    },
-    {
-      "id": "ch02-g03",
-      "title": "직접 대조",
-      "criterion": "공식 원본과 선택한 항목을 대조하고 범위를 남김",
-      "required": true,
-      "depends_on": [
-        "ch02-g02"
       ],
       "evidence_types": [
         "human-observation"
@@ -70,7 +53,26 @@
       "scope": "artifact",
       "environment": "local-or-manual",
       "expiry_hours": null,
-      "verify_instructions": "공식 원본과 선택한 항목을 대조하고 범위를 남김. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "이미 독자가 직접 확인한 범위를 재사용합니다. 필요한 경우 KOBIS 공식 화면과 직접 대조한 순위와 결과만 묻습니다.",
+      "external_side_effects_authorized_by_verify": false
+    },
+    {
+      "id": "ch02-g02",
+      "title": "기준 자료",
+      "criterion": "출처·조회 조건과 보관된 기준 파일을 확인",
+      "required": true,
+      "depends_on": [
+        "ch02-g03"
+      ],
+      "evidence_types": [
+        "official-source",
+        "file-inspection"
+      ],
+      "expected_outcome": "pass",
+      "scope": "artifact",
+      "environment": "local-or-manual",
+      "expiry_hours": null,
+      "verify_instructions": "source/kobis-2024-source.xlsx 파일이 실제로 있고 공식 출처와 조회 연도 2024를 확인할 수 있는지 점검합니다. 없으면 P02-02를 안내합니다.",
       "external_side_effects_authorized_by_verify": false
     },
     {
@@ -79,7 +81,7 @@
       "criterion": "보관한 자료와 보고서를 비교하는 검사 작성",
       "required": true,
       "depends_on": [
-        "ch02-g03"
+        "ch02-g02"
       ],
       "evidence_types": [
         "file-inspection"
@@ -88,7 +90,7 @@
       "scope": "artifact",
       "environment": "local-or-manual",
       "expiry_hours": null,
-      "verify_instructions": "보관한 자료와 보고서를 비교하는 검사 작성. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "검사가 보고서와 이미 보관한 기준 파일을 읽기만 하며 요청한 항목을 반복 검사하는지 확인합니다.",
       "external_side_effects_authorized_by_verify": false
     },
     {
@@ -113,7 +115,7 @@
       "id": "ch02-g06",
       "title": "범위 설명",
       "criterion": "Test가 확인하지 않은 항목을 구분",
-      "required": true,
+      "required": false,
       "depends_on": [
         "ch02-g05"
       ],
@@ -124,7 +126,7 @@
       "scope": "artifact",
       "environment": "local-or-manual",
       "expiry_hours": null,
-      "verify_instructions": "Test가 확인하지 않은 항목을 구분. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "직접 대조 범위와 자동 비교 범위의 차이를 안내합니다. 이 안내에 대한 독자 동의를 완료 조건으로 삼지 않습니다.",
       "external_side_effects_authorized_by_verify": false
     }
   ],

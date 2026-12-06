@@ -4,12 +4,13 @@
 
 |목표|확인 기준|근거 종류|기대 결과|
 |---|---|---|---|
-|ch02-g01|비교할 연도·항목·단위·범위를 먼저 정함|human-observation|pass|
-|ch02-g02|출처와 조회 조건을 확인한 자료를 보관|official-source|pass|
+|ch02-g01|비교할 연도·항목·단위·범위를 먼저 정함|file-inspection 또는 human-observation|pass|
+|ch02-g02|출처·조회 조건과 보관된 기준 파일을 확인|official-source 또는 file-inspection|pass|
 |ch02-g03|공식 원본과 선택한 항목을 대조하고 범위를 남김|human-observation|pass|
 |ch02-g04|보관한 자료와 보고서를 비교하는 검사 작성|file-inspection|pass|
 |ch02-g05|관련 Test 실행 결과 확인|test-run|pass|
-|ch02-g06|Test가 확인하지 않은 항목을 구분|human-observation|pass|
+
+KOBIS 직접 대조 범위와 보관 기준 파일에 대한 자동 비교 범위를 나눠 안내합니다. 이 안내에 대한 답변은 2장 완료 조건이 아닙니다.
 
 ## 다시 확인할 때
 코드·실행 환경·대상·인증 설정이 바뀌었으면 관련 근거를 다시 확인합니다. 파일 해시로 감지하지 못하는 외부 정책·권한·키 변화는 사람이 알려야 합니다. 기존 기록을 덮어쓰지 않고 새 기록을 추가합니다.

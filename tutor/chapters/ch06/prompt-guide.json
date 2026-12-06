@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 6,
   "project": "apartment-explorer",
-  "manuscript_sha256": "dd23ecb4abe64316280d035ed397747261ac4ed28b5bfad05cf2248459c0fcd9",
+  "manuscript_sha256": "e90a362c22cb332ee25f11508473d61311b564e0cdf22fdbc9400b02da099f8c",
   "entries": [
     {
       "id": "P06-01",
@@ -21,13 +21,13 @@
       "id": "P06-02",
       "source": "prompts.md",
       "block_index": 2,
-      "sha256": "a1bc410ddfa42f6fc0b3bb51fa9db164689165a41ff6b7e57f468c8e07708f97",
+      "sha256": "87cd78bb16df731d0558e21004d74d66bc8d6f39c8d6ead0f40a510da5fb3217",
       "title": "새 프로젝트에서도 앞에서 정한 작업 방식은 이어집니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "새 프로젝트 시작 시 적용할 공통 Git 준비 원칙을 추가할 때",
       "before": "준비편에서 만든 apartment-explorer가 새 Code 대화에 열려 있는지 확인합니다. 기존 공통 지침을 읽습니다.",
-      "after": "새 프로젝트만 별도 Git·비공개 저장소로 연결하고 첫 정상 기록만 처음 보내는 원칙이 기존 내용과 함께 남았는지 확인합니다.",
+      "after": "명시적으로 새 프로젝트 준비를 요청한 경우에만 Git·비공개 저장소를 준비하는 원칙을 확인합니다. 책 실습 폴더를 열거나 완료를 확인할 때 이 준비를 먼저 시작하지 않습니다.",
       "objective_ids": [
         "ch06-g01"
       ]

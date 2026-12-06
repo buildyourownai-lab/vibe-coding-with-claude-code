@@ -14,7 +14,7 @@
     "new_ui_in_this_chapter": false
   },
   "title": "18장. 질문 하나로 영상 제작을 설계합니다",
-  "manuscript_sha256": "09ad4bfa6a4b351a89be361bd1929d5eb0f2b641204a20d01914a7907e62945a",
+  "manuscript_sha256": "0da587304593f011d9ca21e7b9228c484084c740a2e92802b0809fff4ac4d25c",
   "outcome": "선택한 소재의 질문·결론, 근거, 화면 설계, 자산 수와 잠정 시간을 제작 인계로 묶습니다.",
   "start_state": "준비편에서 만든 ai-shorts-maker를 새 Code 대화에서 엽니다. 영상 기획 자료는 이 폴더에 저장합니다.",
   "previously_completed_features": "앞 장의 AI 요청·확인·기록 방식. 영상 생성 완료는 선행 조건이 아닙니다.",

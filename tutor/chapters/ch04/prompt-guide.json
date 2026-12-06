@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 4,
   "project": "movie-report",
-  "manuscript_sha256": "fdf80526198f2866a38ae2c45807ee29ace1a501d0ef2f1361d5b4c7ae708420",
+  "manuscript_sha256": "e5a7640d191305c1e32b0105941cd028ed91081917581219e323416abff4a204",
   "entries": [
     {
       "id": "P04-01",
@@ -21,13 +21,13 @@
       "id": "P04-02",
       "source": "prompts.md",
       "block_index": 2,
-      "sha256": "e9dacf3df5420b0cc8536ee3293de83582cb2ec348ccce5eeb310f4c8a41a87b",
+      "sha256": "8c2258907bf6fb3f1c6845c3b11c0ac2c0a5901f93c799270f1079027d6dfdbc",
       "title": "공통 작업 원칙을 만듭니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "3장에서 사용한 문제 해결 방법을 공통 원칙과 상세 절차로 남길 때",
       "before": "3장의 최소 수정과 회귀 확인을 마쳤는지 봅니다. 기존 공통 CLAUDE.md와 상위 사용자·조직 정책을 먼저 확인합니다.",
-      "after": "공통 원칙과 movie-report/docs/debug-procedure.md의 역할을 구분하고 기존 지침 보존을 확인합니다.",
+      "after": "공통 원칙과 movie-report/docs/debug-procedure.md의 역할을 구분합니다. 책의 1~4장에 새 프로젝트 판정이나 Git 기록을 요구하지 않는 적용 범위를 확인합니다.",
       "objective_ids": [
         "ch04-g01",
         "ch04-g02",

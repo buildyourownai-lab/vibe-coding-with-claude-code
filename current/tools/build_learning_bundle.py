@@ -129,6 +129,28 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
   source(pm,manuscript,'manuscript')
  source(part_path,public,'reader-materials')
  add('part-sources.json',strict(part_path).encode('utf-8'),'source-mapping')
+ tutor_path=safe_path(public,'current/tutor/TUTOR.md')
+ source(tutor_path,public,'reader-materials')
+ add('guidance/TUTOR.md',strict(tutor_path).encode('utf-8'),'learning-guidance','text/markdown; charset=utf-8')
+ prep_registry=safe_path(manuscript,'design/prompt-identifiers.json')
+ prep_records={item['id']:item for item in read(prep_registry)['entries'] if item.get('book')=='develop' and item['id'].startswith('P-PREP-')}
+ for public_path, manuscript_path, identifiers in (
+  ('chapters/getting-started/prompts.md','book/03-getting-started.md',('P-PREP-01','P-PREP-02','P-PREP-03','P-PREP-04','P-PREP-05','P-PREP-09')),
+  ('chapters/ch01/local-check.md','book/04-chapter-01.md',('P-PREP-08',)),
+ ):
+  public_file=safe_path(public,public_path)
+  manuscript_file=safe_path(manuscript,manuscript_path)
+  canonical_blocks=prompts(strict(manuscript_file))
+  public_blocks=prompts(strict(public_file))
+  if len(public_blocks)!=len(identifiers):raise ValueError(f'{public_path}: preparation prompt coverage mismatch')
+  for identifier,body in zip(identifiers,public_blocks):
+   record=prep_records.get(identifier,{})
+   raw=body.encode('utf-8')
+   if body not in canonical_blocks or record.get('text')!=body or record.get('sha256')!=sha(raw):raise ValueError(f'{identifier}: preparation prompt mismatch')
+   add(f'preparation/prompts/{identifier}.txt',raw,'supplementary-prompt','text/plain; charset=utf-8')
+  source(public_file,public,'reader-materials')
+  source(manuscript_file,manuscript,'manuscript')
+ source(prep_registry,manuscript,'manuscript')
  finale=safe_path(public,f'current/chapters/part-05-finale')
  fg=read(finale/'prompt-guide.json');fm=safe_path(manuscript,fg['manuscript'])
  if sha(fm.read_bytes())!=fg['manuscript_sha256']:raise ValueError('Finale manuscript revision mismatch')
