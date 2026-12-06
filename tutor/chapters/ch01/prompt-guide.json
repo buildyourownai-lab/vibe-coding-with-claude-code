@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 1,
   "project": "movie-report",
-  "manuscript_sha256": "addefbccddb8e3a3db70304b05e69329d39d6aaf37758f337374fd088e20b40d",
+  "manuscript_sha256": "fcc02524f8900ba35f920fcc311a7909618721b4756aba7179e7c62712b30995",
   "entries": [
     {
       "id": "P01-01",
@@ -51,13 +51,13 @@
       "id": "P01-04",
       "source": "prompts.md",
       "block_index": 4,
-      "sha256": "b52ab0d35ca9d1c81624f8620aa0b0ce0ac0ad6cc2abca588f4e0466c27690ad",
+      "sha256": "62a8f4974f817103d00958bde39e82d59fc20b6fef81696df4085028023b7031",
       "title": "첫 번째 일을 맡깁니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "개발 환경 준비 후 공식 자료로 첫 Excel 보고서를 만들 때",
       "before": "movie-report 폴더와 Python·openpyxl 준비를 확인합니다. KOBIS 공식통계의 2024년 연도별 TOP 20을 쓸 단계인지 확인합니다.",
-      "after": "생성 코드, 보고서 파일, 시트·차트·요약·출처를 먼저 확인합니다. 독자가 요청하면 movie-report 폴더를 열고 보고서 파일은 독자가 직접 엽니다.",
+      "after": "생성 코드, 보고서 파일과 시트·차트·요약·출처를 확인합니다. 실제 사용한 KOBIS 원본, 조회 조건과 시각을 source에 보존합니다. 독자가 요청하면 movie-report 폴더를 열고 보고서 파일은 독자가 직접 엽니다.",
       "objective_ids": [
         "ch01-g01",
         "ch01-g02",
