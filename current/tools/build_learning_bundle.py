@@ -193,10 +193,19 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
   source(pm,manuscript,'manuscript')
  source(part_path,public,'reader-materials')
  add('part-sources.json',strict(part_path).encode('utf-8'),'source-mapping')
- for name in ('TUTOR.md','automatic-run.md'):
+ for name in ('TUTOR.md','automatic-run.md','automatic-environment.md'):
   tutor_path=safe_path(public,'current/tutor/'+name)
   source(tutor_path,public,'reader-materials')
   add('guidance/'+name,strict(tutor_path).encode('utf-8'),'learning-guidance','text/markdown; charset=utf-8')
+ environment_prompts=safe_path(public,'current/tutor/automatic-environment-prompts.json')
+ boot=read(environment_prompts)
+ if not isinstance(boot,dict) or set(boot)!={'prepare','book'} or any(
+  not isinstance(body,str) or not body.strip() or len(body.encode('utf-8'))>8192 for body in boot.values()
+ ):
+  raise ValueError('Environment prompts must each fit one public response')
+ source(environment_prompts,public,'reader-materials')
+ for mode,body in sorted(boot.items()):
+  add(f'preparation/automatic-environment/{mode}.txt',body.encode('utf-8'),'supplementary-prompt','text/plain; charset=utf-8')
  prep_registry=safe_path(manuscript,'design/prompt-identifiers.json')
  prep_records={item['id']:item for item in read(prep_registry)['entries'] if item.get('book')=='develop' and item['id'].startswith('P-PREP-')}
  for public_path, manuscript_path, identifiers in (

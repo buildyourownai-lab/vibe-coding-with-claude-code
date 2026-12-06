@@ -2,13 +2,31 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import os
+import platform
+import stat
+import subprocess
 import tempfile
 
-from .core import Invalid, Project, digest, parse_json, read_file, read_json, require, safe_path
+from .core import Invalid, Project, digest, parse_json, read_file, read_json, require, safe_path as checked_path
 
 STATE = ".studyailab/automatic.json"
 REPORTS = ".studyailab/automatic-reports"
 MODES = {"chapter", "part", "book"}
+ENVIRONMENT = ".studyailab/environment.json"
+PROJECTS = ("movie-report", "apartment-explorer", "ai-stock-briefing", "ai-shorts-maker")
+FIRST_LOOKUP = {"text": "1장 시작해.", "source": "https://www.studyailab.com/dev/01#P01-01"}
+OFFICIAL_MCP = {"name": "studyailab", "url": "https://mcp.studyailab.com", "scope": "user"}
+
+
+def safe_path(root, name, allow_state=False):
+    target = checked_path(root, name, allow_state)
+    for component in (target, *target.parents):
+        try:
+            attributes = getattr(component.lstat(), "st_file_attributes", 0)
+        except FileNotFoundError:
+            continue
+        require(not attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT, "Linked Windows path is unavailable")
+    return target
 
 
 def now():
@@ -36,6 +54,70 @@ def line(value, limit):
             and bool(value.strip()) and all(char.isprintable() for char in value),
             "Expected a short redacted line")
     return value.strip()
+
+
+def inspect_environment(root, apply=False):
+    """Read the native bootstrap record and optionally produce its local report."""
+    if not safe_path(root, ENVIRONMENT, True).exists():
+        require(not apply, "No environment record to report")
+        return {"status": "not_started"}
+    raw = read_file(root, ENVIRONMENT, True, limit=65536)
+    # Native Windows PowerShell writers can emit UTF-8 or UTF-16 with a BOM.
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        raw = raw.decode("utf-16").encode("utf-8")
+    state = parse_json(raw.removeprefix(b"\xef\xbb\xbf").replace(b"\r\n", b"\n"))
+    require(isinstance(state, dict) and state.get("schema_version") == 1
+            and state.get("mode") in {"prepare", "book"}
+            and state.get("platform") in {"windows", "macos", "wsl"}
+            and state.get("stage") in {"folders", "git", "mcp", "restart", "ready"},
+            "Invalid environment record")
+    architecture = line(state["architecture"], 50)
+    summary = line(state["summary"], 500)
+    steps = state.get("steps", [])
+    require(isinstance(steps, list) and len(steps) <= 50, "Invalid environment steps")
+    entries = []
+    for step in steps:
+        require(isinstance(step, dict) and step.get("status") in {"confirmed", "waiting", "failed"},
+                "Invalid environment step")
+        entry = {"name": line(step["name"], 120), "status": step["status"], "result": line(step["result"], 500)}
+        if "command" in step:
+            entry["command"] = line(step["command"], 1000)
+        entries.append(entry)
+    stage = state["stage"]
+    status = "pending"
+    git_version = None
+    if stage == "ready":
+        system = platform.system()
+        actual_platform = {"Windows": "windows", "Darwin": "macos"}.get(system)
+        if system == "Linux" and ("microsoft" in platform.release().lower() or os.environ.get("WSL_DISTRO_NAME")):
+            actual_platform = "wsl"
+        require(actual_platform == state["platform"], "Recheck environment in the current Code shell")
+        require(all(safe_path(root, folder).is_dir() for folder in PROJECTS), "Prepared project folder is missing")
+        require(state.get("lookup") == FIRST_LOOKUP and state.get("mcp") == OFFICIAL_MCP,
+                "Missing the official MCP registration and lookup observations")
+        require(line(state.get("git_version"), 150).startswith("git version "), "Missing Git version observation")
+        result = subprocess.run(["git", "--version"], cwd=root / "movie-report", capture_output=True, timeout=5)
+        require(result.returncode == 0 and result.stdout.startswith(b"git version "), "Git cannot run in this environment")
+        git_version = line(result.stdout.decode("utf-8").strip(), 150)
+        status = "ready"
+    reply = {"status": status, "mode": state["mode"], "stage": stage, "platform": state["platform"],
+             "architecture": architecture, "summary": summary}
+    if git_version:
+        reply["git_version"] = git_version
+    if apply:
+        labels = {"confirmed": "확인", "waiting": "대기", "failed": "실패"}
+        rows = ["# 실습 환경 준비 보고서", "", f"- 환경: {state['platform']} · {architecture}",
+                f"- 상태: {'준비 완료' if status == 'ready' else '준비 중'}", "", summary, ""]
+        for entry in entries:
+            rows.append(f"- {entry['name']} · {labels[entry['status']]} · {entry['result']}")
+            if "command" in entry:
+                rows.append(f"  - 명령: {entry['command']}")
+        if git_version:
+            rows += ["", f"- 다시 확인한 Git: {git_version}", f"- MCP 조회 출처: {FIRST_LOOKUP['source']}"]
+        report = f"{REPORTS}/preparation.md"
+        write_report(root, report, "\n".join(rows) + "\n")
+        reply["report"] = report
+    return reply
 
 
 class Automatic:
@@ -137,6 +219,7 @@ class Automatic:
 
     def start(self, chapter, mode, step=None):
         require(chapter in self.chapters and mode in MODES, "Invalid starting chapter or scope")
+        require(inspect_environment(self.root)["status"] != "pending", "Complete the recorded environment preparation first")
         self.parent_project(chapter)
         with self.lock():
             state = self.load()
@@ -183,6 +266,7 @@ class Automatic:
             relative_path = f"{directory.name}/{path}"
             fingerprints[relative_path] = digest(read_file(self.root, relative_path, limit=128 * 1024 * 1024))
         with self.lock():
+            require(inspect_environment(self.root)["status"] != "pending", "Complete the recorded environment preparation first")
             state = self.load()
             require(state is not None and chapter == state["chapter"] and chapter <= state["end"],
                     "Chapter is outside the active scope")
@@ -210,6 +294,8 @@ class Automatic:
     def reports(self, state):
         outcomes = state["outcomes"]
         index = ["# 자동 진행 보고서", "", f"책 판본 SHA-256: `{self.revision}`", ""]
+        if safe_path(self.root, f"{REPORTS}/preparation.md", True).is_file():
+            index.append("- [실습 환경 준비](./preparation.md)")
         labels = {"confirmed": "확인", "waiting": "대기", "failed": "실패", "skipped": "조건에 해당하지 않음",
                   "reading-only": "읽기 완료 · iPhone 실행 미확인"}
         chapters = sorted({row["chapter"] for row in state["history"]})

@@ -1,13 +1,16 @@
 """Test stop boundaries, interrupted receipts, workspaces and local reports."""
 import json
+import stat
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from studyailab_core.automatic import Automatic
+from studyailab_core.automatic import Automatic, FIRST_LOOKUP, OFFICIAL_MCP, inspect_environment
 from studyailab_core.core import Invalid
 
 
@@ -145,6 +148,64 @@ class AutomaticTests(unittest.TestCase):
         self.bundle.manifest["bundle_sha256"] = "b" * 64
         with self.assertRaises(Invalid):
             Automatic(self.bundle, self.root).status()
+
+    def write_preparation(self, stage, **values):
+        state = {"schema_version": 1, "mode": "prepare", "platform": "windows",
+                 "architecture": "x64", "stage": stage, "summary": "Prepared locally", **values}
+        path = self.root / ".studyailab/environment.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(b"\xef\xbb\xbf" + json.dumps(state, indent=2).replace("\n", "\r\n").encode())
+
+    def test_preparation_receipt_survives_native_windows_encoding_and_blocks_premature_start(self):
+        self.auto.start("01", "book")
+        self.write_preparation("restart")
+        receipt = self.root / ".studyailab/environment.json"
+        self.assertEqual(inspect_environment(self.root)["stage"], "restart")
+        receipt.write_bytes(receipt.read_bytes().decode("utf-8-sig").encode("utf-16"))
+        report = inspect_environment(self.root, apply=True)
+        self.assertEqual(report["stage"], "restart")
+        self.assertTrue((self.root / report["report"]).is_file())
+        with self.assertRaises(Invalid):
+            self.auto.start("01", "book")
+        with self.assertRaises(Invalid):
+            self.record()
+        self.assertEqual(self.auto.status()["pending"]["id"], "P01-01")
+
+    @patch("studyailab_core.automatic.platform.system", return_value="Windows")
+    @patch("studyailab_core.automatic.subprocess.run")
+    def test_ready_receipt_rechecks_git_and_requires_canonical_lookup(self, git, _system):
+        git.return_value = subprocess.CompletedProcess(["git", "--version"], 0, b"git version 2.50.1\n", b"")
+        self.write_preparation("ready", lookup=FIRST_LOOKUP, mcp=OFFICIAL_MCP, git_version="git version 2.50.1")
+        result = inspect_environment(self.root, apply=True)
+        self.assertEqual(result["status"], "ready")
+        self.assertIsNone(self.auto.status().get("pending"))
+        self.assertEqual(self.auto.start("01", "book")["end"], "20")
+        self.assertIn("실습 환경 준비", (self.root / ".studyailab/automatic-reports/README.md").read_text(encoding="utf-8"))
+        self.write_preparation("ready", lookup={**FIRST_LOOKUP, "text": "wrong"}, mcp=OFFICIAL_MCP,
+                               git_version="git version 2.50.1")
+        with self.assertRaises(Invalid):
+            inspect_environment(self.root)
+
+    @patch("studyailab_core.automatic.platform.system", return_value="Darwin")
+    def test_native_windows_receipt_cannot_resume_in_a_different_host(self, _system):
+        self.write_preparation("ready", lookup=FIRST_LOOKUP, mcp=OFFICIAL_MCP, git_version="git version 2.50.1")
+        with self.assertRaises(Invalid):
+            inspect_environment(self.root)
+
+    def test_linked_windows_preparation_directory_is_rejected(self):
+        self.write_preparation("restart")
+        directory = self.root / ".studyailab"
+        lstat = Path.lstat
+
+        def with_reparse_point(path):
+            result = lstat(path)
+            if path == directory:
+                return SimpleNamespace(st_mode=result.st_mode, st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT)
+            return result
+
+        with patch.object(Path, "lstat", with_reparse_point):
+            with self.assertRaises(Invalid):
+                inspect_environment(self.root, apply=True)
 
 
 if __name__ == "__main__":

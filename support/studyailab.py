@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline support CLI. JSON stdout; safe value-free errors; no project execution."""
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 
@@ -29,7 +30,8 @@ def verify_chunks(metadata_path, chunk_paths):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["doctor", "inspect", "prompt", "hint", "progress", "record",
-                                           "verify-bundle", "verify-chunks", "auto-start", "auto-status", "auto-record"])
+                                           "verify-bundle", "verify-chunks", "auto-start", "auto-status", "auto-record",
+                                           "auto-environment"])
     parser.add_argument("--bundle", help="Pinned manifest.json path (required except verify-chunks)")
     parser.add_argument("--book")
     parser.add_argument("--edition", help=argparse.SUPPRESS)
@@ -51,8 +53,8 @@ def main(argv=None):
     try:
         if sys.version_info < (3, 10):
             raise Invalid("Python 3.10 or newer required")
-        if (args.apply or args.rebind) and args.command != "record":
-            raise Invalid("Apply is only available for record")
+        if (args.apply and args.command not in {"record", "auto-environment"}) or (args.rebind and args.command != "record"):
+            raise Invalid("Apply or rebind is unavailable for this command")
         if args.command == "verify-chunks":
             result = verify_chunks(args.metadata, args.chunks)
             sys.stdout.buffer.write(canonical(result) + b"\n")
@@ -62,16 +64,19 @@ def main(argv=None):
         result = {"support_version": VERSION, "book_id": bundle.manifest["book_id"],
                   "bundle_sha256": bundle.manifest["bundle_sha256"]}
         if args.command.startswith("auto-"):
-            from studyailab_core.automatic import Automatic
+            from studyailab_core.automatic import Automatic, inspect_environment, safe_path
             require(args.project, "Automatic mode needs the practice root")
             automatic = Automatic(bundle, args.project)
-            if args.command == "auto-start":
+            if args.command == "auto-environment":
+                result["data"] = inspect_environment(automatic.root, args.apply)
+            elif args.command == "auto-start":
                 result["data"] = automatic.start(args.chapter, args.mode, args.step)
             elif args.command == "auto-status":
                 result["data"] = automatic.status()
             else:
                 require(args.workspace and args.chapter and args.step and args.evidence,
                         "Record needs a workspace, chapter, step and receipt")
+                safe_path(automatic.root, args.evidence, allow_state=True)
                 receipt = read_json(automatic.root, args.evidence, allow_state=True)
                 result["data"] = automatic.record(args.chapter, args.step, args.workspace, receipt)
         elif args.command in {"verify-bundle", "doctor"}:
@@ -98,7 +103,7 @@ def main(argv=None):
                     result["data"] = project.record(bundle, args.chapter, evidence, args.apply, args.rebind)
         sys.stdout.buffer.write(canonical(result) + b"\n")
         return 0
-    except (Invalid, OSError, ValueError, TypeError, KeyError, RecursionError):
+    except (Invalid, OSError, ValueError, TypeError, KeyError, RecursionError, subprocess.TimeoutExpired):
         # Do not echo supplied values, paths, file content or provider errors.
         sys.stderr.write("Study AI Lab: validation failed; check pinned files, required arguments and redacted evidence.\n")
         return 2

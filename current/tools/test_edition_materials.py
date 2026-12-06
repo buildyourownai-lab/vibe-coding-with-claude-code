@@ -31,6 +31,22 @@ class EditionTests(unittest.TestCase):
   self.assertEqual(settings['20']['close'],'P18-11')
   self.assertIn('R20-07',[step[0] for step in settings['20']['before']['P18-11']])
 
+ def test_automatic_environment_copy_is_self_contained_for_each_scope(self):
+  prompts=json.loads((EDITION/'tutor/automatic-environment-prompts.json').read_text(encoding='utf-8'))
+  self.assertEqual(set(prompts),{'prepare','book'})
+  fields=('MCP나 Python 없이','Windows 기본 셸','WSL 셸','macOS 셸',
+          'movie-report','apartment-explorer','ai-stock-briefing','ai-shorts-maker',
+          '.studyailab/environment.json','P01-01','https://mcp.studyailab.com',
+          'https://www.studyailab.com/dev/01#P01-01')
+  for mode,body in prompts.items():
+   self.assertLessEqual(len(body.encode('utf-8')),8192)
+   self.assertIn(f'모드는 {mode}',body)
+   self.assertTrue(all(field in body for field in fields))
+  self.assertIn('1장 실습이나 Python 설치를 시작하지 마',prompts['prepare'])
+  self.assertIn('20장 끝까지',prompts['book'])
+  for name in ('TUTOR.md','automatic-run.md','automatic-environment.md'):
+   self.assertLessEqual((EDITION/'tutor'/name).stat().st_size,8192,name)
+
  def test_mapping_is_bijective_and_excludes_old_comment_lessons(self):
   m=json.loads((EDITION/'migration-manifest.json').read_text());rows=m['chapter_rows']
   self.assertEqual([(r['legacy_chapter'],r['display_chapter']) for r in rows],[(21,13),(22,14),(13,15),(14,16),(15,17),(16,18),(17,19),(18,20)])
