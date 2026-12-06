@@ -18,7 +18,7 @@ Claude Desktop의 설치와 Claude Code의 이용 조건은 구분해야 합니�
 >
 > `https://claude.com/pricing`
 
-![화면 준비-1 | claude.com/pricing의 개인용 플랜 카드 --- 무료 플랜에는 없고 유료 플랜 목록에는 Includes Claude Code가 있는지 확인합니다.](../assets/getting-started/screen-prep-01-claude-plan.png)
+![화면 준비-1 | claude.com/pricing의 개인용 플랜 카드 --- 무료 플랜에는 없고 유료 플랜 목록에는 Includes Claude Code가 있는지 확인합니다.](https://www.studyailab.com/develop/guides/getting-started/screen-prep-01-claude-plan.png)
 
 Claude Code에는 사용량 한도가 있습니다. 한도에 도달하면 화면에
 안내된 재사용 시점을 확인하고 기다렸다가 작업을 이어갑니다.
@@ -52,7 +52,7 @@ Claude Code를 사용할 수 있는 요금제를 확인했다면 이제 설치�
 >
 > `https://claude.com/download`
 
-![Claude 다운로드 QR](../assets/getting-started/03-claude-download-qr.svg)
+![Claude 다운로드 QR](https://www.studyailab.com/develop/guides/getting-started/03-claude-download-qr.svg)
 
 > [!주의]
 > **QR 코드는 공식 페이지를 확인할 때 사용하세요. 실제 설치는 이 책을
@@ -63,7 +63,7 @@ Windows를 사용한다면 Windows용을, Mac을 사용한다면 macOS용을 선
 
 설치가 끝나면 Claude Desktop을 실행합니다.
 
-![화면 준비-2 | claude.com/download의 Desktop 자리 --- Windows용과 macOS용 설치 파일을 같은 자리에서 내려받을 수 있는지 확인합니다.](../assets/getting-started/screen-prep-02-claude-download.png)
+![화면 준비-2 | claude.com/download의 Desktop 자리 --- Windows용과 macOS용 설치 파일을 같은 자리에서 내려받을 수 있는지 확인합니다.](https://www.studyailab.com/develop/guides/getting-started/screen-prep-02-claude-download.png)
 
 > [!주의]
 > **책과 화면 모양이 조금 달라도 괜찮습니다**
@@ -88,7 +88,7 @@ Claude Desktop을 실행하면 로그인이 필요합니다.
 로그인이 끝나면 화면 왼쪽 위에서 **Code**를 선택합니다. 그 옆에는 일반
 대화로 이동하는 항목도 함께 보입니다.
 
-![화면 준비-3 | Claude Desktop에 로그인한 직후의 첫 화면 --- 왼쪽 위에 대화하는 자리와 Code를 고르는 자리가 있는지 확인합니다.](../assets/getting-started/screen-prep-03-claude-first-screen.png)
+![화면 준비-3 | Claude Desktop에 로그인한 직후의 첫 화면 --- 왼쪽 위에 대화하는 자리와 Code를 고르는 자리가 있는지 확인합니다.](https://www.studyailab.com/develop/guides/getting-started/screen-prep-03-claude-first-screen.png)
 
 **Code**를 눌렀을 때 유료 플랜 안내가 나오면 먼저 요금제를 준비한
 계정으로 로그인했는지 확인합니다. 계정이 맞는데 이용 가능한 플랜이
@@ -114,13 +114,13 @@ Claude Desktop을 실행하면 로그인이 필요합니다.
 >
 > `https://git-scm.com/downloads`
 
-![Git 다운로드 QR](../assets/getting-started/04-git-download-qr.svg)
+![Git 다운로드 QR](https://www.studyailab.com/develop/guides/getting-started/04-git-download-qr.svg)
 
 > [!주의]
 > **QR 코드는 공식 페이지를 확인할 때 사용하세요. 실제 설치는 이 책을
 > 실습할 컴퓨터에서 진행합니다.**
 
-![화면 준비-4 | git-scm.com/downloads로 열리는 Git 공식 설치 페이지 --- 운영체제 줄에서 자기 운영체제를 골라 내려받을 수 있는지 확인합니다.](../assets/getting-started/screen-prep-04-git-download.png)
+![화면 준비-4 | git-scm.com/downloads로 열리는 Git 공식 설치 페이지 --- 운영체제 줄에서 자기 운영체제를 골라 내려받을 수 있는지 확인합니다.](https://www.studyailab.com/develop/guides/getting-started/screen-prep-04-git-download.png)
 
 운영체제에 따라 준비 방법이 다릅니다.
 
@@ -131,3 +131,23 @@ Claude Desktop을 실행하면 로그인이 필요합니다.
 설치가 끝나면 Claude Desktop을 완전히 종료했다가 다시 열고, 같은 실습 폴더에서 P-PREP-02로 확인합니다. 프로젝트를 Git으로 처음 기록하는 작업은 5장에서 합니다.
 
 ---
+
+## 작업 폴더를 만들고 Code 탭에서 엽니다
+
+Windows에서는 파일 탐색기 주소창에 `%USERPROFILE%`을 입력하고 Enter를 누릅니다. Mac에서는 Finder에서 **이동 → 홈**을 선택합니다. 그 아래에 `dev-book-practice`처럼 원하는 이름으로 빈 폴더를 만듭니다. OneDrive나 iCloud Drive, 기존 프로젝트 저장소에 속하지 않는 위치를 사용합니다.
+
+![사용자 폴더 아래에 책의 작업 공간을 만듭니다](https://www.studyailab.com/develop/guides/getting-started/screen-prep-05-work-folder.png)
+
+Claude Desktop 왼쪽 위에서 **Code**를 선택합니다. 작업 환경이 **로컬**인지 확인하고 폴더 버튼에서 **폴더 열기…**를 눌러 방금 만든 폴더를 선택합니다.
+
+![Code 탭의 로컬 환경에서 작업 폴더를 선택합니다](https://www.studyailab.com/develop/guides/getting-started/screen-prep-06-code-work-folder.png)
+
+입력창 아래의 모드 목록에서 **수동**을 선택합니다. 이름이 달라졌다면 파일 변경이나 명령 실행 전에 사용자에게 묻는 항목을 고릅니다. 비밀번호나 추가 인증은 공식 화면에서 직접 처리합니다.
+
+![작업 내용을 확인한 뒤 허용하는 수동 모드를 선택합니다](https://www.studyailab.com/develop/guides/getting-started/screen-prep-08-manual-mode.png)
+
+이 사진들은 촬영 당시의 화면입니다. 현재 메뉴가 다르면 해당 버튼의 역할과 선택한 폴더 경로를 확인합니다.
+
+## 폴더와 Git 실행을 확인합니다
+
+[준비편 2단계](https://www.studyailab.com/dev/start#preparation-requests)에서 **P-PREP-02**를 복사해 Code 탭에 보냅니다. 폴더가 맞고 Git을 실행할 수 있으면 3단계로 갑니다. Git을 사용할 수 없으면 같은 단계의 **Git을 사용할 수 없을 때**의 안내를 적용합니다.
