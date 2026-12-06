@@ -282,11 +282,12 @@ class Automatic:
         chapter = state["chapter"]
         if chapter is None or chapter > state["end"]:
             return []
+        end = self.scope_end(chapter, "part") if state["mode"] == "book" else state["end"]
         next_steps = {step["id"] for step in self.steps[chapter][state["index"]:]}
         return [{**item, "needed_now": item["chapter"] == chapter
                  and item["step"] == self.steps[chapter][state["index"]]["id"]}
                 for item in self.preparation
-                if chapter <= item["chapter"] <= state["end"]
+                if chapter <= item["chapter"] <= end
                 and (item["chapter"] != chapter or item["step"] in next_steps)]
 
     def status(self):

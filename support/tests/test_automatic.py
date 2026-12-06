@@ -148,6 +148,20 @@ class AutomaticTests(unittest.TestCase):
         self.assertTrue(state["reader_preparation"][0]["needed_now"])
         self.assertEqual(self.record()["reader_preparation"], [])
 
+    def test_book_previews_only_the_current_part_then_the_next_part(self):
+        self.bundle.files = {PREREQUISITES: [
+            {"chapter": "06", "step": "R06-01"},
+            {"chapter": "08", "step": "R08-01"},
+            {"chapter": "09", "step": "R09-01"},
+        ]}
+        self.auto = Automatic(self.bundle, self.root)
+        state = self.auto.start("05", "book", "END-05")
+        self.assertEqual(state["reader_preparation"], [])
+        self.assertEqual([item["chapter"] for item in self.record()["reader_preparation"]], ["06", "08"])
+        self.assertEqual(self.auto.start("06", "chapter")["reader_preparation"], [
+            {"chapter": "06", "step": "R06-01", "needed_now": False},
+        ])
+
     def test_result_links_keep_primary_output_and_mark_stale_outputs(self):
         self.auto.start("02", "chapter")
         report = self.root / "movie-report/result.xlsx"
