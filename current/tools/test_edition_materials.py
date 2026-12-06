@@ -43,7 +43,8 @@ class EditionTests(unittest.TestCase):
    self.assertIn(f'모드는 {mode}',body)
    self.assertTrue(all(field in body for field in fields))
   self.assertIn('1장 실습이나 Python 설치를 시작하지 마',prompts['prepare'])
-  self.assertIn('20장 끝까지',prompts['book'])
+  self.assertIn('책 끝까지 자동 실행해줘',prompts['book'])
+  self.assertIn('마지막 실습인 20장',prompts['book'])
   for name in ('TUTOR.md','automatic-run.md','automatic-environment.md'):
    self.assertLessEqual((EDITION/'tutor'/name).stat().st_size,8192,name)
 

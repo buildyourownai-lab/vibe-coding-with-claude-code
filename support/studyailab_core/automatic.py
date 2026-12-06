@@ -252,12 +252,21 @@ class Automatic:
         require(directory.is_dir(), "Prepared project folder is missing")
         return directory
 
-    def scope_end(self, chapter, mode):
+    def scope_end(self, chapter, mode, *, end_chapter=None, end_part=None):
+        require(end_chapter is None or mode == "chapter", "Ending chapter requires chapter mode")
+        require(end_part is None or mode == "part", "Ending PART requires PART mode")
         if mode == "chapter":
-            return chapter
-        if mode == "book":
+            end = end_chapter if end_chapter is not None else chapter
+            require(end in self.chapters, "Unknown ending chapter")
+        elif mode == "book":
             return self.chapters[-1]
-        return next(part[-1] for part in self.parts if chapter in part)
+        elif end_part is None:
+            return next(part[-1] for part in self.parts if chapter in part)
+        else:
+            require(type(end_part) is int and 1 <= end_part <= len(self.parts), "Unknown ending PART")
+            end = self.parts[end_part - 1][-1]
+        require(end >= chapter, "Ending chapter precedes the current chapter")
+        return end
 
     def describe(self, state, changed=()):
         if state is None:
@@ -282,7 +291,7 @@ class Automatic:
         chapter = state["chapter"]
         if chapter is None or chapter > state["end"]:
             return []
-        end = self.scope_end(chapter, "part") if state["mode"] == "book" else state["end"]
+        end = min(self.scope_end(chapter, "part"), state["end"])
         next_steps = {step["id"] for step in self.steps[chapter][state["index"]:]}
         return [{**item, "needed_now": item["chapter"] == chapter
                  and item["step"] == self.steps[chapter][state["index"]]["id"]}
@@ -297,13 +306,13 @@ class Automatic:
             state = self.load()
             return self.describe(state, self.reports(state))
 
-    def start(self, chapter, mode, step=None):
+    def start(self, chapter, mode, step=None, *, end_chapter=None, end_part=None):
         require(chapter in self.chapters and mode in MODES, "Invalid starting chapter or scope")
+        end = self.scope_end(chapter, mode, end_chapter=end_chapter, end_part=end_part)
         require(inspect_environment(self.root)["status"] != "pending", "Complete the recorded environment preparation first")
         self.parent_project(chapter)
         with self.lock():
             state = self.load()
-            end = self.scope_end(chapter, mode)
             if state is None:
                 state = {"schema_version": 1, "bundle_sha256": self.revision, "history": [], "outcomes": {},
                          "chapter": chapter, "index": 0}
@@ -381,7 +390,8 @@ class Automatic:
 
     def reports(self, state):
         outcomes = state["outcomes"]
-        index = ["# 자동 진행 보고서", "", f"책 판본 SHA-256: `{self.revision}`", ""]
+        index = ["# 자동 실행 보고서", "", f"자동 실행 종료 지점: {int(state['end'])}장",
+                 f"책 판본 SHA-256: `{self.revision}`", ""]
         if safe_path(self.root, f"{REPORTS}/preparation.md", True).is_file():
             index.append("- [실습 환경 준비](./preparation.md)")
         labels = {"confirmed": "확인", "waiting": "대기", "failed": "실패", "skipped": "조건에 해당하지 않음",
@@ -405,7 +415,7 @@ class Automatic:
         for chapter, records in sorted(by_chapter.items()):
             directory = self.bundle.chapter(chapter)["project"]
             outcome = labels[outcomes[chapter]] if chapter in outcomes else f"진행 중 · {labels[records[-1]['status']]}"
-            rows = [f"# {int(chapter)}장 자동 진행 보고서", "", f"작업 폴더: `{directory}`",
+            rows = [f"# {int(chapter)}장 자동 실행 보고서", "", f"작업 폴더: `{directory}`",
                     f"상태: {outcome}", "", "기록은 자동 진행에 넘긴 단계부터 포함합니다.", ""]
             primary = self.result_links(records, chapter, summaries[chapter], actual)
             if primary:

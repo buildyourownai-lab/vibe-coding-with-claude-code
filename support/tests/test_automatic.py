@@ -92,6 +92,56 @@ class AutomaticTests(unittest.TestCase):
                              {"status": "confirmed", "summary": "Wrong workspace"})
         self.assertEqual(self.auto.status()["pending"]["id"], "P06-01")
 
+    def test_specified_chapter_starts_at_pending_step_and_stops_after_its_close(self):
+        state = self.auto.start("02", "chapter", "R02-01", end_chapter="04")
+        self.assertEqual((state["pending"]["id"], state["end"]), ("R02-01", "04"))
+        for _ in range(3):
+            self.finish_chapter()
+        state = Automatic(self.bundle, self.root).status()
+        self.assertEqual(list(state["outcomes"]), ["02", "03", "04"])
+        self.assertEqual(state["next_chapter"], "05")
+        self.assertIsNone(state["pending"])
+        index = (self.root / ".studyailab/automatic-reports/README.md").read_text(encoding="utf-8")
+        self.assertIn("자동 실행 종료 지점: 4장", index)
+
+    def test_specified_part_stops_at_its_last_chapter_and_rejects_later_receipts(self):
+        self.assertEqual(self.auto.start("04", "part", end_part=2)["end"], "08")
+        for _ in range(5):
+            self.finish_chapter()
+        self.assertEqual(self.auto.status()["next_chapter"], "09")
+        self.assertIsNone(self.auto.status()["pending"])
+        with self.assertRaises(Invalid):
+            self.auto.record("09", "P09-01", self.root / "ai-stock-briefing",
+                             {"status": "confirmed", "summary": "Outside selected PART"})
+
+    def test_invalid_targets_cannot_change_progress_and_retargeting_preserves_waiting_step(self):
+        self.auto.start("06", "part", "R06-01")
+        self.record("waiting")
+        before = self.auto.load()
+        for mode, options in (
+            ("chapter", {"end_chapter": "05"}),
+            ("chapter", {"end_chapter": "21"}),
+            ("chapter", {"end_part": 3}),
+            ("part", {"end_part": 1}),
+            ("part", {"end_part": 0}),
+            ("part", {"end_part": 6}),
+            ("part", {"end_part": True}),
+            ("part", {"end_chapter": "10"}),
+            ("book", {"end_chapter": "20"}),
+        ):
+            with self.subTest(mode=mode, options=options), self.assertRaises(Invalid):
+                self.auto.start("06", mode, **options)
+        with self.assertRaises(Invalid):
+            self.auto.start("07", "chapter", end_chapter="10")
+        self.assertEqual(self.auto.load(), before)
+        state = self.auto.start("06", "part", end_part=3)
+        self.assertEqual((state["status"], state["pending"]["id"], state["end"]), ("waiting", "R06-01", "14"))
+        with self.assertRaises(Invalid):
+            self.auto.start("06", "chapter", "P06-01", end_chapter="06")
+        state = self.auto.start("06", "chapter", end_chapter="06")
+        self.assertEqual((state["status"], state["pending"]["id"], state["end"]), ("waiting", "R06-01", "06"))
+        self.assertEqual(self.auto.load()["history"], before["history"])
+
     def test_accepts_verified_manual_position_after_previous_scope_ends(self):
         self.auto.start("01", "chapter")
         self.finish_chapter()
@@ -161,6 +211,19 @@ class AutomaticTests(unittest.TestCase):
         self.assertEqual(self.auto.start("06", "chapter")["reader_preparation"], [
             {"chapter": "06", "step": "R06-01", "needed_now": False},
         ])
+
+    def test_specified_targets_preview_only_current_part_up_to_selected_end(self):
+        self.bundle.files = {PREREQUISITES: [
+            {"chapter": "06", "step": "R06-01"},
+            {"chapter": "08", "step": "R08-01"},
+            {"chapter": "09", "step": "R09-01"},
+        ]}
+        self.auto = Automatic(self.bundle, self.root)
+        state = self.auto.start("05", "part", "END-05", end_part=3)
+        self.assertEqual(state["reader_preparation"], [])
+        self.assertEqual([item["chapter"] for item in self.record()["reader_preparation"]], ["06", "08"])
+        state = self.auto.start("06", "chapter", end_chapter="07")
+        self.assertEqual([item["chapter"] for item in state["reader_preparation"]], ["06"])
 
     def test_result_links_keep_primary_output_and_mark_stale_outputs(self):
         self.auto.start("02", "chapter")

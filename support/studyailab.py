@@ -41,6 +41,9 @@ def main(argv=None):
     parser.add_argument("--project")
     parser.add_argument("--workspace", help="auto-record: current Code workspace")
     parser.add_argument("--mode", choices=["chapter", "part", "book"], help="auto-start: where to stop")
+    destination = parser.add_mutually_exclusive_group()
+    destination.add_argument("--end-chapter", help="auto-start chapter mode: ending chapter number")
+    destination.add_argument("--end-part", type=int, help="auto-start PART mode: ending PART number")
     parser.add_argument("--step", help="auto-start: pending step, auto-record: step just checked")
     parser.add_argument("--prompt-id")
     parser.add_argument("--topic")
@@ -55,6 +58,8 @@ def main(argv=None):
             raise Invalid("Python 3.10 or newer required")
         if (args.apply and args.command not in {"record", "auto-environment"}) or (args.rebind and args.command != "record"):
             raise Invalid("Apply or rebind is unavailable for this command")
+        if args.command != "auto-start" and (args.end_chapter is not None or args.end_part is not None):
+            raise Invalid("An ending position requires auto-start")
         if args.command == "verify-chunks":
             result = verify_chunks(args.metadata, args.chunks)
             sys.stdout.buffer.write(canonical(result) + b"\n")
@@ -70,7 +75,13 @@ def main(argv=None):
             if args.command == "auto-environment":
                 result["data"] = inspect_environment(automatic.root, args.apply)
             elif args.command == "auto-start":
-                result["data"] = automatic.start(args.chapter, args.mode, args.step)
+                end_chapter = args.end_chapter
+                if end_chapter is not None:
+                    require(len(end_chapter) in (1, 2) and end_chapter.isascii() and end_chapter.isdecimal(),
+                            "Use an ending chapter number")
+                    end_chapter = end_chapter.zfill(2)
+                result["data"] = automatic.start(args.chapter, args.mode, args.step,
+                                                 end_chapter=end_chapter, end_part=args.end_part)
             elif args.command == "auto-status":
                 result["data"] = automatic.status()
             else:
