@@ -199,7 +199,7 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
   source(pm,manuscript,'manuscript')
  source(part_path,public,'reader-materials')
  add('part-sources.json',strict(part_path).encode('utf-8'),'source-mapping')
- for name in ('TUTOR.md','automatic-run.md','automatic-environment.md','automatic-results.md'):
+ for name in ('TUTOR.md','automatic-run.md','automatic-environment.md','automatic-results.md','local-key-entry.md'):
   tutor_path=safe_path(public,'current/tutor/'+name)
   source(tutor_path,public,'reader-materials')
   add('guidance/'+name,strict(tutor_path).encode('utf-8'),'learning-guidance','text/markdown; charset=utf-8')
