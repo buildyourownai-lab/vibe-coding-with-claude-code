@@ -33,6 +33,7 @@ class LocalKeyEntryTest(unittest.TestCase):
                 with urlopen(url, timeout=5) as response:
                     page = response.read().decode()
                     self.assertEqual(response.headers['Cache-Control'], 'no-store')
+                    self.assertEqual(response.headers['Referrer-Policy'], 'same-origin')
                 self.assertIn('name="MOLIT_SERVICE_KEY" type="password"', page)
                 self.assertNotIn('KAKAO_REST_API_KEY', page)
                 self.assertNotIn('DATA_GO_KR_SERVICE_KEY', page)
