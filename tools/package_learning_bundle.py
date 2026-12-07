@@ -34,6 +34,8 @@ def package(directory, output):
     require(m.get("support_files_included") is True, "Bundled support is required")
     required = REQUIRED_SUPPORT | ({"support/studyailab_core/automatic.py"}
                                   if "automatic-run" in m.get("capabilities", []) else set())
+    if "local-key-entry" in m.get("capabilities", []):
+        required.add("support/local-key-entry.py")
     require(all(name in bundle.files and bundle.files[name]["role"] == "support-code"
                 for name in required), "Incomplete support files")
     require({name for name, entry in bundle.files.items() if entry["role"] == "support-code"}

@@ -274,7 +274,7 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
  add('source-registry.json',strict(registry_path).encode('utf-8'),'reference-registry')
  if include_support:
   support=safe_path(public,'support')
-  required={'studyailab.py','host-instructions.md','studyailab_core/__init__.py','studyailab_core/core.py','studyailab_core/automatic.py'}
+  required={'studyailab.py','host-instructions.md','local-key-entry.py','studyailab_core/__init__.py','studyailab_core/core.py','studyailab_core/automatic.py'}
   for name in sorted(required):
    path=safe_path(support,name);raw=strict(path).encode('utf-8');source(path,public,'reader-materials')
    add('support/'+name,raw,'support-code','text/x-python; charset=utf-8' if name.endswith('.py') else 'text/markdown; charset=utf-8')
@@ -284,6 +284,7 @@ def build(public,manuscript,output,include_support=False,legacy_revision=None):
  for label,root in [('reader-materials',public),('manuscript',manuscript)]:
   manifest['source_git_revisions'][label]=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
  manifest['source_worktree_dirty']={label:bool(subprocess.check_output(['git','status','--porcelain'],cwd=root,text=True).strip()) for label,root in [('reader-materials',public),('manuscript',manuscript)]}
+ if include_support:manifest['capabilities'].append('local-key-entry')
  manifest['support_files_included']=include_support
  manifest['bundle_sha256']=sha(canonical(manifest))
  output.parent.mkdir(parents=True,exist_ok=True)
