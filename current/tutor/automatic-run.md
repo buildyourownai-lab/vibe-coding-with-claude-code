@@ -24,7 +24,7 @@ Claude는 현재 폴더와 이미 만든 파일, 실제 실행 결과를 확인�
 
 ## 사람이 준비하는 항목과 결과물
 
-`guidance/automatic-preparation.json`에서 현재 PART의 남은 준비를 선택한 종료점까지만 안내합니다. PART가 바뀌면 새 범위로 갱신합니다. 장 번호·공식 링크·할 일·확인 기준을 보여줍니다. 미래 단계 준비가 남아 있어도 가능한 작업부터 진행하고, 실제 단계에서는 누락된 항목과 공식 화면을 안내합니다. 키 입력은 `guidance/local-key-entry.md`를 따릅니다. `auto-status`와 `auto-start`의 `reader_preparation`에서 지금 필요한 단계는 `needed_now`로 표시됩니다.
+`guidance/automatic-preparation.json`에서 현재 PART의 남은 준비를 선택한 종료점까지만 안내합니다. PART가 바뀌면 새 범위로 갱신합니다. 장 번호·공식 링크·할 일·확인 기준을 보여줍니다. 미래 단계 준비가 남아 있어도 가능한 작업부터 진행하고, 실제 단계에서는 누락된 항목과 공식 화면을 안내합니다. 키가 빠지면 `guidance/local-key-entry.md`대로 Claude가 지원 파일을 받아 검증하고 입력창을 엽니다. `auto-status`와 `auto-start`의 `reader_preparation`에서 지금 필요한 단계는 `needed_now`로 표시됩니다.
 
 `guidance/automatic-results.md`에 따라 장이 끝날 때 결과를 여는 위치를 먼저 안내합니다. 8장의 배포 검색과 거래 내역 화면은 종료 단계에서 직접 관찰합니다.
 
