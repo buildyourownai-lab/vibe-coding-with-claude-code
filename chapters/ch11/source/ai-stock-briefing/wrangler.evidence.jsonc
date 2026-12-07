@@ -1,0 +1,14 @@
+{
+  "name": "book-stock-evidence",
+  "main": "cloudflare/briefing-evidence.ts",
+  "compatibility_date": "2026-11-13",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "alias": {
+    "server-only": "./node_modules/server-only/empty.js"
+  }
+}

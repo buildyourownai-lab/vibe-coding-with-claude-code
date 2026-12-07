@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 11,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "a8d0fe0fe10ea21d1c7cc8c31061a9244f7b52219731fcb6813fd1718fb1b521",
+  "manuscript_sha256": "681445fd784fe0f3822eeeb43d6e6c1379d262431c43b513df531b8b74c4f10e",
   "entries": [
     {
       "id": "P11-01",
@@ -159,13 +159,13 @@
       "id": "P11-11",
       "source": "prompts.md",
       "block_index": 11,
-      "sha256": "ab4f0e254b9a0541016344007f12d6f1ebfbbbb6cea41252fe9476dfc5a0e84a",
-      "title": "완성한 서비스를 인터넷에 공개합니다",
+      "sha256": "b3189f77867c3892e989e189160752dc051ddbacf61f86ef90d1c0a889792f41",
+      "title": "Cloudflare에 배포할 준비를 합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "Cloudflare Workers 입력 전에 변수 이름 조사",
-      "before": "현재 Next.js 기능과 환경변수 사용 위치를 확인합니다. 실제 키 값은 요구하지 않습니다.",
-      "after": "OpenNext·Wrangler 설정, 설정 이름·파일·입력 위치, 관련 Test·Cloudflare 빌드를 확인합니다. 실제 배포와 별도 Secret 스캔은 하지 않습니다.",
+      "before": "시세·공시·브리핑이 로컬에서 작동하는지 확인합니다.",
+      "after": "웹 Worker와 비공개 브리핑 근거 Worker의 연결과 각 Secret 입력 위치, 관련 Test·Cloudflare 빌드·로컬 미리보기 결과를 확인합니다.",
       "objective_ids": [
         "ch11-g06"
       ]
@@ -174,13 +174,13 @@
       "id": "P11-12",
       "source": "prompts.md",
       "block_index": 12,
-      "sha256": "e7b0f2a2663ba4307f0e261ae8e886370709f31408a394873427467de5e7e72b",
+      "sha256": "ef72aad91ff440cae534a3cefe36e9b3b77fe68ce0f8435704882e0c8a23cc35",
       "title": "실제 주소에서 처음부터 다시 확인합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "Production 전체 흐름 검증",
-      "before": "독자가 Worker Secret을 등록하고 현재 운영 HTTPS 배포가 끝났는지 확인합니다.",
-      "after": "시장부터 브리핑·근거까지 실제 브라우저 흐름과 기존 Test·lint·Cloudflare build 결과를 구분해 확인합니다.",
+      "before": "두 Worker가 승인된 대상에 배포됐고 웹 Worker에 필요한 값이 등록됐는지 확인합니다.",
+      "after": "실제 주소에서 시장부터 브리핑·근거까지 확인하고, 내부 Worker가 근거를 준비한 기록과 기존 Test·lint·Cloudflare 빌드 결과를 확인합니다.",
       "objective_ids": [
         "ch11-g07"
       ]

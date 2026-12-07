@@ -1,16 +1,9 @@
 "use server";
 
-import { getStockHistorySnapshot } from "@/lib/stock-price-api";
-import { getLatestIndexQuote } from "@/lib/market-index-api";
-import { DISCLOSURE_TYPES, getDisclosurePageByStockCode, getDisclosureTypeCounts, getRecentDisclosuresByStockCode, type DisclosureTypeCode } from "@/lib/dart-disclosure-api";
-import { formatYyyyMmDd, subtractDaysYyyyMmDd } from "@/lib/trading-date";
-import { formatBaseDateLabel } from "@/lib/format";
-import {
-  buildMarketComparison,
-  buildPriceFlow,
-  buildUnknownCaveats,
-  type BriefingFacts,
-} from "@/lib/briefing-facts";
+import { briefingEvidenceCredentials } from "@/lib/server-env";
+import { collectBriefingFacts } from "@/lib/collect-briefing-facts";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import type { BriefingFacts } from "@/lib/briefing-facts";
 import { buildEvidencePacket, briefingText, generateStockBriefing, isRetryableGeminiError, verifyStockBriefing, type EvidencePacket, type StructuredBriefing } from "@/lib/gemini-briefing-api";
 import { GEMINI_MODEL_ID } from "@/lib/gemini-config";
 import { findUnknownNumbersFromEvidence } from "@/lib/briefing-verify";
@@ -26,65 +19,35 @@ export type BriefingActionResult =
 export async function generateStockBriefingAction(
   code: string
 ): Promise<BriefingActionResult> {
-  const snapshot = await getStockHistorySnapshot(code);
-  if (!snapshot) {
+  let facts: BriefingFacts | null;
+  if (process.env.CLOUDFLARE_BRIEFING_EVIDENCE === "1") {
+    const stockCode = code.trim().toUpperCase();
+    if (!/^[0-9A-Z]{6}$/.test(stockCode)) {
+      return { error: "종목코드를 확인해 주세요.", retryable: false };
+    }
+    try {
+      const { env } = await getCloudflareContext({ async: true });
+      const binding = (env as unknown as {
+        BRIEFING_EVIDENCE: { fetch(request: Request): Promise<Response> };
+      }).BRIEFING_EVIDENCE;
+      if (!binding) throw new Error("Briefing evidence binding is missing");
+      const response = await binding.fetch(new Request(
+        `https://briefing.internal/evidence/${stockCode}`,
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(briefingEvidenceCredentials()) },
+      ));
+      if (response.status === 400) return { error: "종목코드를 확인해 주세요.", retryable: false };
+      if (response.status === 404) facts = null;
+      else if (!response.ok) throw new Error("Briefing evidence unavailable");
+      else facts = await (await response.json()) as BriefingFacts;
+    } catch {
+      return { error: "브리핑 근거를 가져오지 못했습니다. 잠시 뒤 다시 시도해 주세요.", retryable: true };
+    }
+  } else {
+    facts = await collectBriefingFacts(code);
+  }
+  if (!facts) {
     return { error: "종목 시세를 찾지 못해 브리핑을 만들 수 없습니다.", retryable: false };
   }
-
-  const endDate = formatYyyyMmDd(new Date());
-  const beginDate = subtractDaysYyyyMmDd(endDate, 365);
-
-  const representativeTypes: DisclosureTypeCode[] = ["A", "B", "I"];
-  const [kospi, kosdaq, disclosurePage, typeCounts, ...typedPages] = await Promise.all([
-    getLatestIndexQuote("코스피"),
-    getLatestIndexQuote("코스닥"),
-    getRecentDisclosuresByStockCode(code, beginDate, endDate),
-    getDisclosureTypeCounts(code, beginDate, endDate),
-    ...representativeTypes.map((disclosureType) => getDisclosurePageByStockCode(code, beginDate, endDate, 1, { disclosureType })),
-  ]);
-
-  const { item, basDt, yearly } = snapshot;
-  const stockFact = {
-    name: item.itmsNm,
-    code: item.srtnCd,
-    market: item.mrktCtg,
-    baseDate: basDt,
-    price: Number(item.clpr),
-    change: Number(item.vs),
-    changeRate: Number(item.fltRt),
-  };
-
-  const disclosureFacts = {
-    source: "금융감독원 OpenDART",
-    beginDate: disclosurePage.beginDate,
-    endDate: disclosurePage.endDate,
-    totalCount: disclosurePage.totalCount,
-    items: disclosurePage.items,
-    typeCounts,
-    representative: typedPages.flatMap((page, index) => page.items.map((item) => ({
-      ...item,
-      disclosureType: representativeTypes[index],
-      disclosureTypeLabel: DISCLOSURE_TYPES.find((type) => type.code === representativeTypes[index])!.label,
-      selectionReason: "OpenDART 공식 공시유형과 접수일 기준",
-    }))).sort((a, b) => b.receiptDate.localeCompare(a.receiptDate)).slice(0, 3),
-  };
-  const facts: BriefingFacts = {
-    generatedAt: formatBaseDateLabel(endDate),
-    stock: stockFact,
-    marketComparison: buildMarketComparison(
-      stockFact,
-      [kospi, kosdaq].map((idx) => ({
-        name: idx.idxNm,
-        baseDate: idx.basDt,
-        value: Number(idx.clpr),
-        change: Number(idx.vs),
-        changeRate: Number(idx.fltRt),
-      }))
-    ),
-    priceFlow: buildPriceFlow(stockFact, yearly.bars),
-    disclosures: disclosureFacts,
-    unknownCaveats: buildUnknownCaveats(disclosureFacts),
-  };
   const packet = buildEvidencePacket(facts);
 
   // Gemini가 만든 문단은 화면에 바로 보여주지 않는다. 먼저 (1) 우리가 주지

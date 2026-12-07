@@ -1,5 +1,5 @@
 {
-  "name": "book-stock-ch11",
+  "name": "book-stock",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-13",
   "compatibility_flags": [
@@ -16,5 +16,14 @@
   },
   "version_metadata": {
     "binding": "CF_VERSION_METADATA"
-  }
+  },
+  "vars": {
+    "CLOUDFLARE_BRIEFING_EVIDENCE": "1"
+  },
+  "services": [
+    {
+      "binding": "BRIEFING_EVIDENCE",
+      "service": "book-stock-evidence"
+    }
+  ]
 }

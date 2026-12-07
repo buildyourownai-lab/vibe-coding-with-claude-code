@@ -12,9 +12,9 @@
     "test:e2e": "playwright test",
     "verify:stock-price": "NODE_OPTIONS=--conditions=react-server tsx scripts/verify-stock-price-api.ts",
     "verify:briefing-input": "NODE_OPTIONS=--conditions=react-server tsx scripts/verify-briefing-input.ts",
-    "build:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local",
-    "preview:cloudflare": "node scripts/cloudflare/wrangler.mjs dev",
-    "deploy:cloudflare": "node scripts/cloudflare/wrangler.mjs deploy",
+    "build:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache local && node scripts/cloudflare/wrangler.mjs deploy --dry-run -c wrangler.evidence.jsonc --outdir .open-next/evidence-worker",
+    "preview:cloudflare": "node scripts/cloudflare/wrangler.mjs dev -c wrangler.jsonc -c wrangler.evidence.jsonc",
+    "deploy:cloudflare": "node scripts/cloudflare/wrangler.mjs deploy -c wrangler.evidence.jsonc && node scripts/cloudflare/wrangler.mjs deploy",
     "test:offline": "vitest run --config vitest.offline.config.mts"
   },
   "dependencies": {

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 12,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "9eb87e1e4da639e1944eeb3287b1b8ea4183012a2e4da4939b55120509bcefbd",
+  "manuscript_sha256": "785538eabe22c30d253edbf794d2ac1df1bbf09eb0e9f83fef7c4d6c088a2f10",
   "entries": [
     {
       "id": "P12-01",
@@ -21,13 +21,13 @@
       "id": "P12-02",
       "source": "prompts.md",
       "block_index": 2,
-      "sha256": "072ca7f53a53bfc0033797212e1242f03f3ede9f41fe828158c7982855eef281",
+      "sha256": "c592f6a353f2d3e28f9e14b63f9ee0f1d6867f9bd217cb156b58572b2060263d",
       "title": "Supabase Database를 준비합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "이번 장 Secret 입력창 준비",
       "before": "현재 ai-stock-briefing과 기존 인증값 보관 방식을 확인합니다.",
-      "after": "Node용 세 입력칸과 빈값 보존을 유지합니다. Workers용 URL·Secret은 별도 수동 등록하며 전송 선택을 구분합니다.",
+      "after": "Node용 세 입력칸과 빈값 보존을 확인합니다. Workers용 URL·Secret은 웹 Worker에 등록하고, 두 Worker 설정은 HTTPS를 사용합니다.",
       "objective_ids": [
         "ch12-g01",
         "ch12-g03"
@@ -144,13 +144,13 @@
       "id": "P12-10",
       "source": "prompts.md",
       "block_index": 10,
-      "sha256": "765676af2fb0ffae6535173c62da8ed73abdbcfc0dd62d8c47f1ec51abfafbe3",
+      "sha256": "80f0e3e462feb604a14ef0ae7e43afef762eb9db8e3675238c54dfc0c62a4bd9",
       "title": "이 상태를 기록하고 실제 주소에 반영합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "환경 등록 후 전송·배포 확인",
-      "before": "독자가 Worker의 네 Secret과 FSC_SNAPSHOT_TRANSPORT=rest를 등록했는지 확인합니다. 등록했어라는 원문을 사실로 추정하지 않습니다.",
-      "after": "Node PostgreSQL과 Worker HTTPS, api_cache 활성 조건·스키마, 관련 Test·Cloudflare 빌드 및 실제 배포에서 저장·브리핑 재사용을 확인합니다. 미확인·실패가 있으면 완료하지 않습니다.",
+      "before": "11장의 웹 Worker에 필요한 값이 등록됐고, 두 Worker와 연결 브랜치가 기존 승인 대상과 일치하는지 확인합니다.",
+      "after": "11장과 같은 두 Worker의 HTTPS 연결·스키마와 배포를 확인합니다. 실제 웹 주소에서 저장한 데이터와 브리핑을 재사용했는지 확인합니다.",
       "objective_ids": [
         "ch12-g06"
       ]

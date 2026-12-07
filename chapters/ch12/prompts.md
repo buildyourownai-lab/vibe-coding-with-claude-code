@@ -23,7 +23,8 @@ ai-stock-briefing 프로젝트에서 이번 장에 쓸 Secret 입력창을 실�
 Workers용 `SUPABASE_URL`, `SUPABASE_SECRET_KEY`는 이 입력창에 추가하지 말고,
 뒤에서 Cloudflare Secret으로 따로 등록할 수 있게 이름과 역할을 알려줘.
 서버 연결 방식은 비밀값이 아닌 `FSC_SNAPSHOT_TRANSPORT` 설정으로 구분하고,
-Workers에서는 `rest`, 로컬 Node에서는 기존 PostgreSQL 연결을 유지해줘.
+두 Worker의 설정 파일에는 `rest`를 지정하고, 로컬 Node에서는 기존
+PostgreSQL을 유지해줘. 두 Worker가 같은 Supabase를 사용하게 해줘.
 이미 저장한 올바른 값은 다시 요구하거나 덮어쓰지 마.
 
 브라우저의 내 컴퓨터 주소에서만 열고, 입력값은 Git에서 제외된
@@ -187,9 +188,11 @@ Cache에 저장했다가 다시 꺼낸 뒤에도 구조화된 다섯 목록과 �
 ~~~prompt
 이번 작업을 마무리하고 GitHub 저장소에도 보내줘.
 
-Cloudflare Worker에 `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `UPSTASH_REDIS_REST_URL`,
-`UPSTASH_REDIS_REST_TOKEN`을 Secret으로 등록하고,
-일반 설정 `FSC_SNAPSHOT_TRANSPORT=rest`도 준비했어.
+11장의 웹 Worker에 `SUPABASE_URL`, `SUPABASE_SECRET_KEY`,
+`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`을 Secret으로 등록했어.
+두 Worker의 설정 파일에서 `FSC_SNAPSHOT_TRANSPORT=rest`를 확인해줘.
+11장과 같은 두 Worker와 연결 브랜치를 사용해줘. GitHub 전송으로
+운영 배포가 시작되면 그 대상이 내가 승인한 것과 맞는지 확인해줘.
 로컬 Node의 PostgreSQL 연결과 Worker의 HTTPS 연결을 구분해 확인해줘.
 서버가 읽는 이름과 Database 활성 조건, 필요한 테이블이 맞는지 확인하되
 실제 값은 출력하지 마. 별도 Secret 스캔은 실행하지 마.

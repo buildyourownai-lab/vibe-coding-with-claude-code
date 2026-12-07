@@ -163,31 +163,37 @@ DART 원문 확인 경로가 유지되는지, Gemini 실패 시 기존 주가·�
 직접 사용해본 뒤 문제가 없을 때 완료했다고 알려줘.
 ~~~
 
-## P11-11 · 완성한 서비스를 인터넷에 공개합니다
+## P11-11 · Cloudflare에 배포할 준비를 합니다
 
 ~~~prompt
 현재 ai-stock-briefing을 Cloudflare Workers에서 실행할 수 있게 준비해줘.
 현재 Next.js 구조와 기존 기능을 유지하고 OpenNext·Wrangler 설정과
-의존성·lockfile·빌드 및 배포 스크립트를 맞춰줘. 정적 Pages로 바꾸지 마.
-Git 연동의 명령은 `npm run build:cloudflare`와 `npm run deploy:cloudflare`야.
-다른 프로젝트의 계정 ID·도메인·내부 Worker를 그대로 복사하지 마.
+의존성·lockfile·빌드 및 배포 스크립트를 맞춰줘. 웹 Worker는 화면과
+Gemini 브리핑을 담당하고, 시세·공시로 브리핑 근거를 준비하는 일은
+공개 주소가 없는 내부 Worker에 맡겨줘. `BRIEFING_EVIDENCE` 서비스
+바인딩으로 연결하고 로컬 Node의 기존 실행 경로는 유지해줘.
 
-금융위원회·OpenDART·Gemini 각각에 대해 실제로 읽는 환경변수 이름과
-그 이름을 읽는 파일·위치를 표로 알려줘. SDK가 자동으로 읽는 이름도 확인해줘.
-Workers 실행 중 Secret과 빌드 때 필요한 공개 설정을 구분해줘.
-.env나 인증 파일의 실제 값은 출력하지 마. 별도 Secret 스캔은 실행하지 마.
-예제와 이름이 다르더라도 바로 바꾸지 말고 현재 코드에서 쓰는 이름을 기준으로 해.
-어느 서비스인지 확정할 수 없는 이름은 추측하지 말고 따로 표시해줘.
+두 Worker의 빌드와 미리보기 명령은 각각 `npm run build:cloudflare`와
+`npm run preview:cloudflare`로 맞춰줘. `npm run deploy:cloudflare` 한
+번으로 내부 Worker를 먼저 올리고 웹 Worker를 올리게 해줘. 다른 프로젝트의
+계정 ID나 도메인을 그대로 복사하지 마.
 
-관련 Test와 Cloudflare 빌드를 확인하되 실제 배포는 아직 하지 마.
-내가 등록할 Secret과 직접 해야 할 로그인·권한 확인을 알려줘.
+금융위원회·OpenDART·Gemini 키는 웹 Worker의 Secret에서 읽어줘.
+내부 Worker에는 근거를 준비하는 데 필요한 인증 정보만 비공개 연결로
+전달해줘. 생기는 Worker 이름과 코드가 실제로 읽는 Secret 이름을 알려줘.
+실행 중 Secret과 빌드의 공개 설정을 구분해줘. 실제 비밀값은 빌드에 넣거나
+출력하지 마. 별도 Secret 스캔은 실행하지 마.
+
+관련 Test와 Cloudflare 빌드·로컬 미리보기를 확인해줘. 로그인과 실제 배포,
+GitHub 전송은 아직 하지 마. 내가 등록할 Secret과 다음에 해야 할 일을 알려줘.
 ~~~
 
 ## P11-12 · 실제 주소에서 처음부터 다시 확인합니다
 
 ~~~prompt
-Cloudflare Workers에 연결된 실제 운영 HTTPS 주소에서 지금까지 만든 전체 흐름을 실제 브라우저에서
-처음부터 실행해줘.
+웹 Worker의 실제 운영 HTTPS 주소에서 지금까지 만든 전체 흐름을 실제
+브라우저에서 처음부터 실행해줘. 웹 Worker에서 브리핑을 요청할 때 내부
+Worker가 근거를 준비하는지도 배포 기록과 Worker의 실행 기록으로 확인해줘.
 
 시장 화면 → 종목 검색 → SK하이닉스 상세 → 최근 1년 차트 → 최근 공시 →
 전체 공시 → OpenDART 공식 유형 필터 → 차트 공시 마커 → DART 원문 → AI

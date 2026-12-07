@@ -94,4 +94,8 @@ Test를 실행하려면 자기 인증키가 필요합니다.
 
 ## Cloudflare Workers (OpenNext)
 
-이 Source는 Pages가 아닌 Workers에 배포합니다. Node 로컬 개발은 기존 `npm run dev`, `npm run build`, `npm start`를 그대로 사용합니다. `npm run build:cloudflare` 후 `npm run preview:cloudflare`로 Worker를 확인하고, 본인 계정에서 `npm run deploy:cloudflare`를 실행합니다. `wrangler.jsonc`의 name은 본인 Worker 이름으로 바꾸세요. ASSETS, IMAGES, CF_VERSION_METADATA binding은 설정에 포함되어 있습니다. API 키는 코드/vars에 쓰지 말고 로컬 `.env.local`, Worker 로컬 `.dev.vars`, 운영 `wrangler secret put <이름>`에 설정합니다. 배포/로그인은 자동 검증에 포함되지 않습니다.
+웹 Worker는 화면과 Gemini를 맡고, 비공개 Worker는 브리핑 근거를 준비합니다. 11장에서 정한 두 Worker 이름을 12장에서도 그대로 사용합니다. Claude에게 웹 이름, 내부 이름, `BRIEFING_EVIDENCE`의 대상 이름을 맞춰 달라고 하세요.
+
+`npm run build:cloudflare`로 빌드하고, 두 Worker를 함께 열려면 `npm run preview:cloudflare`를 실행합니다. 첫 공개를 승인한 뒤 `npm run deploy:cloudflare`를 실행하면 내부 Worker부터 배포됩니다. 두 Worker가 배포되면 웹 Worker에 아래 값을 등록하고 공개 주소에서 브리핑을 확인합니다.
+
+금융위원회·OpenDART·Gemini 키는 웹 Worker에 한 번만 등록합니다. 내부 Worker는 웹 Worker가 전달한 값으로 자료를 조회합니다. 로컬에서는 값이 들어 있는 `.env.local`과 `.dev.vars`를 Git에 넣지 않습니다.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 8,
   "project": "apartment-explorer",
-  "manuscript_sha256": "ebc82a59341ae66ebefa48169835b46098a3ae58fcf93dcb6720f443bb5f7a42",
+  "manuscript_sha256": "436aca3e4f35e6035294ca8d042a5c5eee7c2b93b807d56da02766ded3dad623",
   "entries": [
     {
       "id": "P08-01",
@@ -68,13 +68,13 @@
       "id": "P08-05",
       "source": "prompts.md",
       "block_index": 5,
-      "sha256": "79ae8b3a8eda833012d2d8daa6b63e2e034e526485321de55b7aaacc74f330c1",
-      "title": "이제 인터넷에 공개합니다",
+      "sha256": "e0cae080807ab621a3d94ac747a1ac37e70957f04521f587ee18965cb4184f6c",
+      "title": "Cloudflare에 배포할 준비를 합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "로컬 검사를 마친 웹 프로젝트의 Cloudflare Workers 배포 구성을 준비할 때",
-      "before": "apartment-explorer의 학습 단계·검색 규칙·현재 Next.js 구조와 비공개 저장소를 확인합니다.",
-      "after": "OpenNext·Wrangler 설정, 서비스 바인딩이 필요한 검색 경계, 관련 Test·Cloudflare 빌드를 확인합니다. 실제 배포·GitHub 전송은 하지 않습니다.",
+      "before": "두 Worker 이름과 대상 저장소를 확인합니다. 이 단계는 로컬 준비까지입니다.",
+      "after": "웹 Worker와 내부 Kakao Worker의 연결, 새 설치, Test·Cloudflare 빌드와 로컬 미리보기 결과를 확인합니다. GitHub 전송과 첫 공개 배포는 다음 단계입니다.",
       "objective_ids": [
         "ch08-g04"
       ]
@@ -88,8 +88,8 @@
       "target": "coding-assistant",
       "kind": "main",
       "when": "Cloudflare Workers에 가져온 프로젝트의 환경변수 이름을 확인할 때",
-      "before": "대상 Worker와 현재 코드의 설정 이름을 확인합니다. 로컬 Secret은 자동 전송되지 않습니다.",
-      "after": "실제로 읽는 이름·사용 Worker·입력 위치를 안내하고 공개 빌드 설정과 실행 중 Secret을 구분합니다. 실제 값은 출력하지 않습니다.",
+      "before": "앞의 코드가 비밀값을 읽는 웹 Worker 이름을 확인합니다.",
+      "after": "예제는 국토교통부·Kakao 키를 웹 Worker에 등록합니다. 코드가 읽는 이름과 Cloudflare 입력 위치를 확인합니다.",
       "objective_ids": [
         "ch08-g03",
         "ch08-g04"
@@ -104,8 +104,8 @@
       "target": "coding-assistant",
       "kind": "main",
       "when": "첫 공개 검색을 확인한 뒤 작은 안내 문구 변경으로 재배포를 연습할 때",
-      "before": "첫 Cloudflare Workers 빌드·배포에 성공했고 독자가 공개 HTTPS 주소에서 실제 검색·0건·오류 구분을 확인했는지 봅니다. 자동 배포가 설정된 Git 브랜치를 확인합니다.",
-      "after": "검색 규칙 보존·Test·GitHub 전송과 Cloudflare 빌드·배포 결과를 확인합니다. 새 공개 HTTPS 주소에서 수정 문구와 실제 검색을 다시 확인합니다.",
+      "before": "첫 공개 HTTPS 주소에서 검색 결과를 직접 확인했습니다. 대상과 전송이 시작하는 배포가 승인 범위와 맞는지 확인합니다.",
+      "after": "검색 규칙 보존·Test·GitHub 전송을 확인합니다. Cloudflare의 최신 Workers 배포 상태와 공개 주소의 수정 문구를 확인합니다.",
       "objective_ids": [
         "ch08-g05",
         "ch08-g06"

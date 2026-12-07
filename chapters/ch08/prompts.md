@@ -76,7 +76,7 @@
 웹 화면에 필요한 Test와 기존 Test를 실행한 뒤 문제가 없는지 알려줘.
 ~~~
 
-## P08-05 · 이제 인터넷에 공개합니다
+## P08-05 · Cloudflare에 배포할 준비를 합니다
 
 ~~~prompt
 `apartment-explorer`를 Cloudflare Workers에 배포할 준비를 해줘.
@@ -88,16 +88,20 @@
 lockfile, 빌드·배포 스크립트를 준비해줘. Git 연동에서 사용할 명령은
 `npm run build:cloudflare`와 `npm run deploy:cloudflare`로 맞춰줘.
 
-국토교통부·Kakao 조회가 Workers의 현재 요청·실행 제한 안에서 동작하는지
-확인해줘. Kakao 조회를 내부 Worker로 나누어야 한다면 공개 주소를 만들지 말고
-서비스 바인딩으로 연결해줘. 배포 명령은 내부 Worker를 먼저 배포하고
-웹서비스를 배포하게 해줘. 로컬 Node 실행 경로는 유지해줘.
+Workers에서 웹 Worker가 국토교통부를 조회하고, Kakao 조회는 공개 주소가
+없는 내부 Worker로 나눠 서비스 바인딩으로 연결해줘. 두 API 키는 웹 Worker의
+실행 중 Secret에서 읽고, 내부 Worker에는 Kakao 인증 정보를 비공개로 전달해줘.
+Kakao 외부 호출은 Workers의 현재 요청·실행 한도에 맞춰 묶어 처리해줘.
+배포 명령은 내부 Worker를 먼저 올리고 웹 Worker를 올리게 해줘.
+로컬 Node 실행 경로와 검색 규칙은 유지해줘.
 
 설정에 다른 사람의 계정 ID나 도메인을 복사하지 말고, 내 계정과 프로젝트에
 맞춰야 할 항목을 알려줘. 실제 키 값은 출력하거나 Git에 넣지 마.
 
-관련 Test와 Cloudflare 빌드를 확인해줘. 아직 실제 배포와 GitHub 전송은 하지 마.
-로그인·권한·비용처럼 내가 확인해야 할 항목과 남은 검증을 알려줘.
+공개 npm 주소에서 새로 설치할 수 있는지, 관련 Test·Cloudflare 빌드와
+로컬 미리보기가 동작하는지 확인해줘. 실제 키는 빌드에 넣지 마.
+아직 실제 배포와 GitHub 전송은 하지 마. 로그인·권한·비용처럼 내가
+확인해야 하는 일과 검증에서 확인하지 못한 항목을 알려줘.
 ~~~
 
 ## P08-06 · Cloudflare Workers에도 Secret을 등록합니다
