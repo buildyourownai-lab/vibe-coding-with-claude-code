@@ -4,7 +4,7 @@
 
 빠진 키가 있으면 Claude가 그 자리에서 **공식 자료 준비 → 입력창 실행 → 브라우저 열기**까지 합니다. 독자는 공식 서비스에서 키를 발급받고 입력창에 넣습니다.
 
-1. 이미 열려 있는 해당 프로젝트의 입력창이나 확인된 지원 파일을 재사용합니다. 지원 파일이 없으면 Claude가 아래 공개 파일 두 개를 임시 작업 폴더에 직접 받습니다. 공개 자료 다운로드를 독자의 별도 할 일로 돌리거나 “지원 파일 받아줘”를 다시 요구하지 않습니다. 파일 크기가 헤더에 없어도 정상 다운로드와 SHA-256을 확인하면 됩니다.
+1. 이미 열려 있는 해당 프로젝트의 입력창이나 확인된 지원 파일을 재사용합니다. 지원 파일이 없으면 Claude가 아래 공개 파일 두 개를 임시 작업 폴더에 직접 받습니다. 다운로드는 macOS의 `curl -fL` 또는 Windows의 `curl.exe -fL`을 사용할 수 있습니다. 공개 자료 다운로드를 독자의 별도 할 일로 돌리거나 “지원 파일 받아줘”를 다시 요구하지 않습니다. 파일 크기가 헤더에 없어도 정상 다운로드와 SHA-256을 확인하면 됩니다.
    - ZIP: https://www.studyailab.com/downloads/studyailab/studyailab-develop-support.zip
    - 체크섬: https://www.studyailab.com/downloads/studyailab/studyailab-develop-support.zip.sha256.json
 2. 완료된 다운로드의 SHA-256을 체크섬의 `archive_sha256`과 대조합니다. 일치하면 임시 폴더에 풀고 Python 3.9 이상에서 `python3 support/local-key-entry.py --chapter 06 --workspace <현재 실습 프로젝트 절대 경로>`를 백그라운드로 실행합니다. 현재 장 번호를 쓰고 Windows에서는 실제 확인한 Python 명령을 사용합니다. 작업 폴더는 `apartment-explorer` 또는 `ai-stock-briefing` 자체입니다.
