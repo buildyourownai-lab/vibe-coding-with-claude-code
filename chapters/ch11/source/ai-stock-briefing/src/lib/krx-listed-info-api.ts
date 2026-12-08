@@ -3,7 +3,7 @@ import { fetchFscPage } from "./fsc-api";
 import { formatYyyyMmDd, findLatestTradingDate } from "./trading-date";
 
 const KRX_LISTED_INFO_ENDPOINT =
-  "https://apis.data.go.kr/1160100/service/GetKrxListedInfoService/getItemInfo";
+  "https://apis.data.go.kr/1160100/GetKrxListedInfoService_V2/getItemInfo_V2";
 
 type ListedStockItem = {
   basDt: string;

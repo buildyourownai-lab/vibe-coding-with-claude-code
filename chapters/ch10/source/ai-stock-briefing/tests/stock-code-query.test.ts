@@ -22,7 +22,7 @@ describe("종목명과 실제 영숫자 종목코드를 구분한다", () => {
     try {
       const results = await searchListedStocks(query);
       const provider = urls.find(url => url.searchParams.has("likeSrtnCd") || url.searchParams.has("likeItmsNm"));
-      expect(provider?.pathname).toBe("/1160100/service/GetKrxListedInfoService/getItemInfo");
+      expect(provider?.pathname).toBe("/1160100/GetKrxListedInfoService_V2/getItemInfo_V2");
       expect(provider?.searchParams.get(parameter)).toBe(query);
       expect(provider?.searchParams.has(parameter === "likeSrtnCd" ? "likeItmsNm" : "likeSrtnCd")).toBe(false);
       expect(results[0].code).toBe("0044K0");

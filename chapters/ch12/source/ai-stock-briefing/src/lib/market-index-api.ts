@@ -4,7 +4,7 @@ import { formatYyyyMmDd, findLatestTradingDate } from "./trading-date";
 import { withCache, CACHE_TTL_SECONDS } from "./api-cache";
 
 const MARKET_INDEX_ENDPOINT =
-  "https://apis.data.go.kr/1160100/service/GetMarketIndexInfoService/getStockMarketIndex";
+  "https://apis.data.go.kr/1160100/GetMarketIndexInfoService_V2/getStockMarketIndex_V2";
 
 export type MarketIndexItem = {
   basDt: string;

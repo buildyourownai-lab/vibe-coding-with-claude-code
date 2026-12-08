@@ -7,7 +7,7 @@ import {
 } from "./trading-date";
 
 const STOCK_PRICE_ENDPOINT =
-  "https://apis.data.go.kr/1160100/service/GetStockSecuritiesInfoService/getStockPriceInfo";
+  "https://apis.data.go.kr/1160100/GetStockSecuritiesInfoService_V2/getStockPriceInfo_V2";
 
 export type StockPriceItem = {
   basDt: string;
