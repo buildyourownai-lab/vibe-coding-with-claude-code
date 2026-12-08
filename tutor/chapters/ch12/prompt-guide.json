@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 12,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "63227949e37d447add417582ca9527a7370e7c457c60a4196ffa81f00e2f8ed4",
+  "manuscript_sha256": "d97935e3bab20752649571e67f080259d2b3b199be3feb21dfa660382c0c0aa9",
   "entries": [
     {
       "id": "P12-01",
@@ -52,13 +52,13 @@
       "id": "P12-04",
       "source": "prompts.md",
       "block_index": 4,
-      "sha256": "fc0d6189c419109752d7e835e39de2ae10be184ecc2aca043ab2f375b0d9c522",
+      "sha256": "6f507a393dc19728f41540a63429cc45c35f4ab7ef0cdf0f6ecbdbf86df9ff75",
       "title": "Database를 언제 다시 확인할지도 정합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "주식 저장·갱신 기준 구현",
       "before": "Supabase 연결 결과 확인.",
-      "after": "기준일 탐색 1시간·자료 24시간 재사용과 만료 처리",
+      "after": "기존 원본 시세 재사용과 별도로 Workers의 5분 서울 날짜별 시장 요약, 만료·날짜 전환, 공식 거래 기준일 표시와 Test에서만 쓰는 요약 우회를 확인합니다.",
       "objective_ids": [
         "ch12-g02",
         "ch12-g04"
@@ -144,13 +144,13 @@
       "id": "P12-10",
       "source": "prompts.md",
       "block_index": 10,
-      "sha256": "80f0e3e462feb604a14ef0ae7e43afef762eb9db8e3675238c54dfc0c62a4bd9",
+      "sha256": "26a769f7a37aa770ba9b5c7dde6676595d9787769f94dd4fa4bc4b0c16b6d3b3",
       "title": "이 상태를 기록하고 실제 주소에 반영합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "환경 등록 후 전송·배포 확인",
       "before": "11장의 웹 Worker에 필요한 값이 등록됐고, 두 Worker와 연결 브랜치가 기존 승인 대상과 일치하는지 확인합니다.",
-      "after": "11장과 같은 두 Worker의 HTTPS 연결·스키마와 배포를 확인합니다. 실제 웹 주소에서 저장한 데이터와 브리핑을 재사용했는지 확인합니다.",
+      "after": "운영 브라우저에 시장 지수·등락률 순위와 종목 차트·공시·브리핑이 보이는지 확인합니다. 웹 Worker와 내부 Worker 기록을 요청 ID로 연결하고 Supabase·Redis 재사용과 금융위원회·Gemini 호출 횟수를 대조합니다.",
       "objective_ids": [
         "ch12-g06"
       ]

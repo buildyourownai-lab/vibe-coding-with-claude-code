@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 9,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "8fa0476b44972e70234b20894804884c922e41fba4190f4d9710272ffd23e6c0",
+  "manuscript_sha256": "fe65cf7f06a10b37fe1623277906c0683e5c798ee4b3fba65928d00fa2513842",
   "entries": [
     {
       "id": "P09-01",
@@ -239,13 +239,13 @@
       "id": "P09-16",
       "source": "prompts.md",
       "block_index": 16,
-      "sha256": "b76c7596eaeb18880794830dc3345426ed7dde7a7acc40e22ee3c4773395f3b8",
+      "sha256": "e39ffefdba60d6b0ca57e6daf1c9223fbc40387e85d77d3e76f0bfe411ca0784",
       "title": "지금 만든 기능을 Test로 지킵니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "완성한 주식 기능의 회귀 Test와 실제 API 연결을 확인할 때",
       "before": "시장·검색·상세·차트를 직접 사용하고 기준일·출처·순위 조건·짧은 이력·색 외 표시를 확인했는지 봅니다.",
-      "after": "Test 실행과 실제 API 응답·화면 이동 근거를 나눠 확인하고 미확인은 완료로 처리하지 않습니다.",
+      "after": "시장 지수와 상승·하락률 순위, 순위 및 검색을 통한 종목 상세와 1년 차트 이동을 브라우저에서 확인합니다.",
       "objective_ids": [
         "ch09-g01",
         "ch09-g02",

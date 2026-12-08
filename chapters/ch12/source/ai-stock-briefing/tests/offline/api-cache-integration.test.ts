@@ -16,7 +16,7 @@ it("keeps default Node DDL/read/write and the 1h/24h TTL contract", async () => 
   db.mockClear(); vi.stubEnv("FSC_SNAPSHOT_TRANSPORT", ""); vi.stubEnv("SUPABASE_DATABASE_URL", "postgresql://fixture.invalid/db");
   const sql = Object.assign(vi.fn().mockResolvedValue([]), { json: (value: unknown) => value }); db.mockReturnValue(sql);
   const random = vi.spyOn(Math, "random").mockReturnValue(1);
-  expect(CACHE_TTL_SECONDS).toEqual({ latestTradingDate: 3600, confirmedMarketData: 86400 });
+  expect(CACHE_TTL_SECONDS).toEqual({ marketSummary: 300, latestTradingDate: 3600, confirmedMarketData: 86400 });
   expect(await withCache("node-key", 86400, async () => "fresh")).toBe("fresh");
   const statements = sql.mock.calls.map(call => (call[0] as TemplateStringsArray).join("?"));
   expect(statements.some(text => text.includes("create table if not exists api_cache"))).toBe(true);

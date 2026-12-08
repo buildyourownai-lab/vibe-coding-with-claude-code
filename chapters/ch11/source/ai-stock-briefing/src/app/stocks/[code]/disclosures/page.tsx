@@ -125,17 +125,17 @@ export default async function Page({
               className={styles.filingTypes}
               aria-label="공시유형으로 좁혀 보기"
             >
-              <Link className={!type ? styles.on : ""} href={href(code)}>
+              <a className={!type ? styles.on : ""} href={href(code)}>
                 전체 <b>{total.toLocaleString("ko-KR")}</b>
-              </Link>
+              </a>
               {visibleCounts.map((entry) => (
-                <Link
+                <a
                   className={entry.code === type ? styles.on : ""}
                   key={entry.code}
                   href={href(code, entry.code)}
                 >
                   {entry.label} <b>{entry.count.toLocaleString("ko-KR")}</b>
-                </Link>
+                </a>
               ))}
             </nav>
             {visibleCounts.length < DISCLOSURE_TYPES.length && (
@@ -201,7 +201,7 @@ export default async function Page({
             {pageWindow(data.pageNo, data.totalPage).length > 1 && (
               <nav className={styles.pager} aria-label="공시 목록 페이지">
                 {data.pageNo > 1 && (
-                  <Link href={href(code, type, data.pageNo - 1)}>이전</Link>
+                  <a href={href(code, type, data.pageNo - 1)}>이전</a>
                 )}
                 {pageWindow(data.pageNo, data.totalPage).map((number) =>
                   number === data.pageNo ? (
@@ -209,13 +209,13 @@ export default async function Page({
                       {number}
                     </span>
                   ) : (
-                    <Link key={number} href={href(code, type, number)}>
+                    <a key={number} href={href(code, type, number)}>
                       {number}
-                    </Link>
+                    </a>
                   ),
                 )}
                 {data.pageNo < data.totalPage && (
-                  <Link href={href(code, type, data.pageNo + 1)}>다음</Link>
+                  <a href={href(code, type, data.pageNo + 1)}>다음</a>
                 )}
               </nav>
             )}

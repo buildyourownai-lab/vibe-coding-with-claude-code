@@ -3,8 +3,11 @@ import "server-only";
 import type postgres from "postgres";
 import { getDb, toSafeDbError } from "@/lib/db";
 import { getCacheTransport, isSupabaseDatabaseConfigured } from "@/lib/server-env";
+import { countBriefingVerification } from "./briefing-verification";
 
 export const CACHE_TTL_SECONDS = {
+  // Compact Worker market summary. The payload keeps the source's trading dates.
+  marketSummary: 5 * 60,
   // 최신 거래 기준일을 찾은 결과 — 장중에는 "오늘 데이터가 아직 없다"는
   // 판단이 곧 뒤집힐 수 있어 짧게 둔다.
   latestTradingDate: 60 * 60,
@@ -111,12 +114,14 @@ export async function withCache<T>(
     if (getCacheTransport() === "postgres") await getTableReady();
     const cached = await readCache<T>(key);
     if (cached !== undefined) {
+      countBriefingVerification("snapshotHits");
       return cached;
     }
   } catch (err) {
     logCacheWarning("읽기", err);
   }
 
+  countBriefingVerification("snapshotNoHits");
   const fresh = await compute();
 
   try {

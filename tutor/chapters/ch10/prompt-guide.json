@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 10,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "1258d6847ee08a744bc7008ba66e20c33ac1a5a88de09c50e8dd7f7d3fb4daf5",
+  "manuscript_sha256": "2b4c8cbe9ab4e105cf63ff241bdfc5154ffef553fd113a7a52218656c4d487ae",
   "entries": [
     {
       "id": "P10-01",
@@ -113,13 +113,13 @@
       "id": "P10-08",
       "source": "prompts.md",
       "block_index": 8,
-      "sha256": "ab0381a1460d2829c19e9fe610643094c869ac83418ecc7d61d4117ef8776a20",
+      "sha256": "24b0332192928eec203243dfefe6e975083762e44595081d508ad2b072a69008",
       "title": "수백 건은 나눠서 살펴봅니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "최근 공시에서 전체 공시 화면으로 이동하도록 만들 때",
       "before": "최근 공시와 같은 회사·최근 1년 범위인지 확인합니다.",
-      "after": "실제 전체 목록·100건 페이지 이동·원문 새 창을 확인합니다. 다음 단계의 유형 필터가 아직 없어도 정상입니다.",
+      "after": "기본 링크로 전체 공시를 열고, 선택한 유형과 페이지 번호를 주소에 유지하는지 확인합니다.",
       "objective_ids": [
         "ch10-g03",
         "ch10-g05"
@@ -175,13 +175,13 @@
       "id": "P10-12",
       "source": "prompts.md",
       "block_index": 12,
-      "sha256": "5c242f40dea6bf67d0d7f2298b7d576901263918c1139a59d0f4b9769cc8840c",
+      "sha256": "7bdc7c22da4ac7b0b5b75b563d3bf38352b191062e1fd3fef55d401f17970a71",
       "title": "새로 붙인 공시 기능을 확인합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "추가한 공시 전체 흐름과 기존 9장 기능을 검사할 때",
       "before": "회사 매핑·최근/전체 목록·공식 유형·페이지·차트 표식·원문 연결을 확인합니다.",
-      "after": "새 Test와 기존 회귀 결과, 실제 브라우저 흐름·0건/오류 구분·키 비노출을 확인합니다.",
+      "after": "브라우저에서 상세의 전체 보기, 두 페이지 이상인 공식 공시 유형, 다음 페이지를 눌러 주소와 목록이 맞는지 확인하고 해당 주소를 직접 다시 엽니다.",
       "objective_ids": [
         "ch10-g01",
         "ch10-g02",

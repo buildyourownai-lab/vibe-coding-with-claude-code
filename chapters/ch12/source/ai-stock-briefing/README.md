@@ -117,3 +117,7 @@ Node 직접 연결에서는 Database와 Cache 연결값을 다음 이름으로 �
 금융위원회·OpenDART·Gemini 키는 웹 Worker에 한 번만 등록합니다. 내부 Worker는 웹 Worker가 전달한 값으로 자료를 조회합니다. Supabase의 HTTPS URL·Secret Key와 Upstash 값도 같은 웹 Worker에 등록합니다. 로컬에서는 값이 들어 있는 `.env.local`과 `.dev.vars`를 Git에 넣지 않습니다.
 
 Workers에서는 `FSC_SNAPSHOT_TRANSPORT=rest`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`를 서버에 설정합니다. 먼저 Supabase SQL Editor에서 `supabase/api-cache.sql`을 실행하세요. REST는 DDL을 실행하지 않습니다. 기존 `api_cache`의 cache_key/payload/expires_at/created_at, 1시간/24시간 TTL, 만료행만 삭제하는 규칙을 유지합니다. Node의 기본 postgres 경로와 `SUPABASE_DATABASE_URL`은 유지합니다. REST 설정에는 DB URL이 필요하지 않습니다. Upstash URL/Token 설정은 기존과 같습니다. secret key는 브라우저에 전달하지 마세요.
+
+웹 Worker는 첫 화면에 쓰는 시장 요약을 기존 `api_cache`에 `market-summary:v2:서울 날짜` 키로 5분간 저장합니다. 화면의 기준일은 금융위원회 응답에서 가져옵니다. `npm run test:offline`의 `market-summary.test.ts`에서 재사용, 만료, 서울 날짜 변경, `bypassSummary`를 사용한 요약 우회를 확인할 수 있습니다.
+
+브리핑을 두 번 실행할 때는 Cloudflare 대시보드에서 웹 Worker와 내부 Worker의 실시간 로그를 시작합니다. `briefing_verification`으로 좁힌 뒤 두 Worker의 `requestId`가 같은 기록을 짝지어 봅니다. 내부 Worker의 `snapshotHits`와 `fscCalls`, 웹 Worker의 `briefingHits`와 `geminiCalls`를 대조합니다. 같은 근거와 유효시간 안의 재조회에서 재사용 성공과 추가 외부 호출 여부를 각각 확인합니다.

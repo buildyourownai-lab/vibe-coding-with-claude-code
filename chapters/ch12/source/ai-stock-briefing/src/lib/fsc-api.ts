@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getDataGoKrServiceKey } from "./server-env";
+import { countBriefingVerification } from "./briefing-verification";
 
 const NORMAL_RESULT_CODES = new Set(["00", "000"]);
 
@@ -45,7 +46,11 @@ export async function fetchFscPage<T>(
 
   let response: Response;
   try {
-    response = await fetch(url, { signal: AbortSignal.timeout(45_000) });
+    countBriefingVerification("fscCalls");
+    response = await fetch(url, {
+      ...(process.env.FSC_SNAPSHOT_TRANSPORT === "rest" ? { cache: "no-store" as const } : {}),
+      signal: AbortSignal.timeout(45_000),
+    });
   } catch (error) {
     if (error instanceof DOMException && error.name === "TimeoutError") {
       throw new Error(`${label} 요청 시간이 초과되었습니다.`);

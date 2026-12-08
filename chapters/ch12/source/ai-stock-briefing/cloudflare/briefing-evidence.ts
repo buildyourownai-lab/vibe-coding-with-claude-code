@@ -1,6 +1,7 @@
 import { collectBriefingFacts } from "../src/lib/collect-briefing-facts";
 
 import { withBriefingEvidenceCredentials, type briefingEvidenceCredentials } from "../src/lib/server-env";
+import { BRIEFING_VERIFICATION_HEADER, withBriefingVerification } from "../src/lib/briefing-verification";
 
 const worker = {
   async fetch(request: Request): Promise<Response> {
@@ -12,7 +13,8 @@ const worker = {
       if (!credentials?.DATA_GO_KR_SERVICE_KEY || !credentials.OPEN_DART_API_KEY) {
         return new Response(null, { status: 502 });
       }
-      const facts = await withBriefingEvidenceCredentials(credentials, () => collectBriefingFacts(match[1]));
+      const facts = await withBriefingVerification(request.headers.get(BRIEFING_VERIFICATION_HEADER) ?? "", "evidence",
+        () => withBriefingEvidenceCredentials(credentials, () => collectBriefingFacts(match[1])));
       return facts ? Response.json(facts) : new Response(null, { status: 404 });
     } catch {
       return new Response(null, { status: 502 });

@@ -3,6 +3,7 @@ import { getGeminiApiKey } from "./server-env";
 import { GEMINI_MODEL_ID } from "./gemini-config";
 import type { BriefingFacts } from "./briefing-facts";
 import { buildFactsBlock } from "./briefing-facts-block";
+import { countBriefingVerification } from "./briefing-verification";
 
 const GEMINI_ENDPOINT_BASE =
   "https://generativelanguage.googleapis.com/v1beta/models";
@@ -158,6 +159,7 @@ async function callGemini(
   let res: Response;
   let rawText: string;
   try {
+    countBriefingVerification("geminiCalls");
     res = await fetch(`${GEMINI_ENDPOINT_BASE}/${GEMINI_MODEL_ID}:generateContent`, {
       method: "POST",
       headers: {

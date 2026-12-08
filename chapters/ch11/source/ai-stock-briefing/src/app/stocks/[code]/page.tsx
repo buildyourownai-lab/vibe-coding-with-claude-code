@@ -237,9 +237,9 @@ export default async function StockDetailPage({
             )}
 
             <p>
-              <Link className={styles.disclosureMore} href={`/stocks/${code}/disclosures`}>
+              <a className={styles.disclosureMore} href={`/stocks/${code}/disclosures`}>
                 공시 {disclosures.page.totalCount}건 전체 보기
-              </Link>
+              </a>
             </p>
           </>
         )}

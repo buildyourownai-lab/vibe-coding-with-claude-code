@@ -5,7 +5,7 @@
   "number": 9,
   "title": "9장. 국내 증시와 궁금한 종목을 한눈에 봅니다",
   "manuscript": "book/14-chapter-09.md",
-  "manuscript_sha256": "8fa0476b44972e70234b20894804884c922e41fba4190f4d9710272ffd23e6c0",
+  "manuscript_sha256": "fe65cf7f06a10b37fe1623277906c0683e5c798ee4b3fba65928d00fa2513842",
   "outcome": "공식 시세로 시장과 종목·차트 화면을 만듭니다.",
   "project": "ai-stock-briefing",
   "start_state": "준비편에서 만든 ai-stock-briefing으로 Code 작업 폴더를 확인합니다. 다르면 지원되는 앱에서 같은 대화의 폴더를 전환합니다. 아파트 결과물은 보존합니다.",
@@ -72,19 +72,20 @@
     {
       "id": "ch09-g03",
       "title": "시장 화면",
-      "criterion": "시장 정보와 상승·하락 목록 확인",
+      "criterion": "브라우저에서 시장 지수와 상승·하락률 순위가 표시되고 종목 상세로 이동하는 것을 확인",
       "required": true,
       "depends_on": [
         "ch09-g02"
       ],
       "evidence_types": [
-        "test-run"
+        "test-run",
+        "live-ui"
       ],
       "expected_outcome": "pass",
       "scope": "project-and-artifact",
       "environment": "local-or-manual",
       "expiry_hours": null,
-      "verify_instructions": "시장 정보와 상승·하락 목록 확인. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "시장 지수와 상승·하락률 순위, 순위 및 검색을 통한 종목 상세와 1년 차트 이동을 브라우저에서 확인합니다. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
       "external_side_effects_authorized_by_verify": false
     },
     {

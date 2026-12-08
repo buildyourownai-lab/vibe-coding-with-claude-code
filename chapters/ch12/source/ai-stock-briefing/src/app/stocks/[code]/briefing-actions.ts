@@ -9,6 +9,7 @@ import { GEMINI_MODEL_ID } from "@/lib/gemini-config";
 import { findUnknownNumbers } from "@/lib/briefing-verify";
 import { getCachedBriefing, setCachedBriefing } from "@/lib/briefing-cache";
 import { getGeminiRateLimitState, recordGeminiRateLimit } from "@/lib/gemini-rate-limit";
+import { briefingVerificationId, BRIEFING_VERIFICATION_HEADER, countBriefingVerification, withBriefingVerification } from "@/lib/briefing-verification";
 
 export interface RateLimitInfo {
   blockedUntil: string;
@@ -27,6 +28,13 @@ export type BriefingActionResult =
 export async function generateStockBriefingAction(
   code: string
 ): Promise<BriefingActionResult> {
+  if (process.env.CLOUDFLARE_BRIEFING_EVIDENCE === "1") {
+    return withBriefingVerification(crypto.randomUUID(), "web", () => generateBriefing(code));
+  }
+  return generateBriefing(code);
+}
+
+async function generateBriefing(code: string): Promise<BriefingActionResult> {
   let facts: BriefingFacts | null;
   if (process.env.CLOUDFLARE_BRIEFING_EVIDENCE === "1") {
     const stockCode = code.trim().toUpperCase();
@@ -39,9 +47,12 @@ export async function generateStockBriefingAction(
         BRIEFING_EVIDENCE: { fetch(request: Request): Promise<Response> };
       }).BRIEFING_EVIDENCE;
       if (!binding) throw new Error("Briefing evidence binding is missing");
+      const headers = new Headers({ "Content-Type": "application/json" });
+      const verificationId = briefingVerificationId();
+      if (verificationId) headers.set(BRIEFING_VERIFICATION_HEADER, verificationId);
       const response = await binding.fetch(new Request(
         `https://briefing.internal/evidence/${stockCode}`,
-        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(briefingEvidenceCredentials()) },
+        { method: "POST", headers, body: JSON.stringify(briefingEvidenceCredentials()) },
       ));
       if (response.status === 400) return { error: "종목코드를 확인해 주세요.", retryable: false };
       if (response.status === 404) facts = null;
@@ -60,8 +71,10 @@ export async function generateStockBriefingAction(
 
   const cached = await getCachedBriefing(code, packet);
   if (cached !== undefined) {
+    countBriefingVerification("briefingHits");
     return { facts, packet, briefing: cached, model: GEMINI_MODEL_ID, generatedAt: packet.generatedAt };
   }
+  countBriefingVerification("briefingNoHits");
 
   const activeRateLimit = await getGeminiRateLimitState();
   if (activeRateLimit) {

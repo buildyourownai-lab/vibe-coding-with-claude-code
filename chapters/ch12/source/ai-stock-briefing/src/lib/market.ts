@@ -1,6 +1,9 @@
 import "server-only";
+import { CACHE_TTL_SECONDS, withCache } from "./api-cache";
 import { getLatestStockPrices, type StockPriceItem } from "./stock-price-api";
 import { getLatestIndexQuote } from "./market-index-api";
+import { getCacheTransport } from "./server-env";
+import { formatYyyyMmDd } from "./trading-date";
 
 const MIN_TRADING_VALUE_FOR_RANKING = 1_000_000_000; // 10억원
 
@@ -74,7 +77,7 @@ function toRankedStock(item: StockPriceItem): RankedStock {
   };
 }
 
-export async function getMarketOverview(): Promise<MarketOverview> {
+async function buildMarketOverview(): Promise<MarketOverview> {
   const [stockQuotes, kospi, kosdaq] = await Promise.all([
     getLatestStockPrices(5000),
     getLatestIndexQuote("코스피"),
@@ -106,4 +109,12 @@ export async function getMarketOverview(): Promise<MarketOverview> {
     totalStockCount: stockQuotes.totalCount,
     eligibleStockCount: eligible.length,
   };
+}
+
+export async function getMarketOverview({ bypassSummary = false } = {}): Promise<MarketOverview> {
+  if (bypassSummary || getCacheTransport() !== "rest") return buildMarketOverview();
+
+  // Use Seoul date for the cache key while showing the official trading dates in the summary.
+  const day = formatYyyyMmDd(new Date());
+  return withCache(`market-summary:v2:${day}`, CACHE_TTL_SECONDS.marketSummary, buildMarketOverview);
 }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 11,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "681445fd784fe0f3822eeeb43d6e6c1379d262431c43b513df531b8b74c4f10e",
+  "manuscript_sha256": "bd2cb05d5329aade3d69ce9ac677e78f00feffde1c920cc99a83b385b4f4ae9a",
   "entries": [
     {
       "id": "P11-01",
@@ -159,13 +159,13 @@
       "id": "P11-11",
       "source": "prompts.md",
       "block_index": 11,
-      "sha256": "b3189f77867c3892e989e189160752dc051ddbacf61f86ef90d1c0a889792f41",
+      "sha256": "6d9eb8ee493afa649945188a6c52cc0b9dbcb9bb3bc91eea50c715e8a12ae76a",
       "title": "Cloudflare에 배포할 준비를 합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "Cloudflare Workers 입력 전에 변수 이름 조사",
       "before": "시세·공시·브리핑이 로컬에서 작동하는지 확인합니다.",
-      "after": "웹 Worker와 비공개 브리핑 근거 Worker의 연결과 각 Secret 입력 위치, 관련 Test·Cloudflare 빌드·로컬 미리보기 결과를 확인합니다.",
+      "after": "두 Worker의 연결과 각 Secret 입력 위치, Workers에 적용된 cache: no-store, 로컬 Node 동작 보존, 관련 Test와 Cloudflare 빌드·미리보기를 확인합니다.",
       "objective_ids": [
         "ch11-g06"
       ]
@@ -174,13 +174,13 @@
       "id": "P11-12",
       "source": "prompts.md",
       "block_index": 12,
-      "sha256": "ef72aad91ff440cae534a3cefe36e9b3b77fe68ce0f8435704882e0c8a23cc35",
+      "sha256": "1269b1e322851d3e5595294743b6de9c1ae6cfefed6fc1f5120d9f313d58a156",
       "title": "실제 주소에서 처음부터 다시 확인합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "Production 전체 흐름 검증",
       "before": "두 Worker가 승인된 대상에 배포됐고 웹 Worker에 필요한 값이 등록됐는지 확인합니다.",
-      "after": "실제 주소에서 시장부터 브리핑·근거까지 확인하고, 내부 Worker가 근거를 준비한 기록과 기존 Test·lint·Cloudflare 빌드 결과를 확인합니다.",
+      "after": "운영 HTTPS 주소에서 최초 진입과 새로고침 후 시장이 보이는지 확인합니다. 상세의 전체 보기, 두 페이지 이상인 공시 유형과 다음 페이지를 눌러 주소와 목록을 확인하고, 브리핑·근거와 두 Worker 기록을 확인합니다.",
       "objective_ids": [
         "ch11-g07"
       ]

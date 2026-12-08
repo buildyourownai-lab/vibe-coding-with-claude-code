@@ -55,7 +55,10 @@ async function fetchWithStableTransport(url: string): Promise<Response> {
   if (USE_NATIVE_FSC_HTTPS && new URL(url).hostname === FSC_HOSTNAME) {
     return nativeHttpsFetch(url);
   }
-  return fetch(url, { next: { revalidate: 600 }, signal: AbortSignal.timeout(45_000) });
+  const signal = AbortSignal.timeout(45_000);
+  return fetch(url, process.env.CLOUDFLARE_BRIEFING_EVIDENCE === "1"
+    ? { cache: "no-store", signal }
+    : { next: { revalidate: 600 }, signal });
 }
 
 function fetchFscInOrder(url: string): Promise<Response> {

@@ -4,6 +4,7 @@ export async function fetchDart(url: string | URL): Promise<Response> {
   let response: Response;
   try {
     response = await fetch(url, {
+      ...(process.env.CLOUDFLARE_BRIEFING_EVIDENCE === "1" ? { cache: "no-store" as const } : {}),
       headers: { Accept: "application/json, application/zip", "User-Agent": "BookStockBriefing/1.0" },
       redirect: "manual", signal: AbortSignal.timeout(30_000),
     });
