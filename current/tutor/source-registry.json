@@ -98,7 +98,7 @@
     },
     "ch09": {
       "project": "ai-stock-briefing",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/72a2c3ce27bbffd30e2b0b51521cb47f4183b22c/chapters/ch09/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/a9b244b3828a589ac8ad2b1a2b63ff6bdce24204/chapters/ch09/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "새 프로젝트 또는 빈 시작 상태",
@@ -106,11 +106,11 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "72a2c3ce27bbffd30e2b0b51521cb47f4183b22c"
+      "fixed_revision": "a9b244b3828a589ac8ad2b1a2b63ff6bdce24204"
     },
     "ch10": {
       "project": "ai-stock-briefing",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/72a2c3ce27bbffd30e2b0b51521cb47f4183b22c/chapters/ch10/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/a9b244b3828a589ac8ad2b1a2b63ff6bdce24204/chapters/ch10/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "같은 프로젝트의 앞 장 완료 상태 (장 번호·판본을 확인)",
@@ -118,11 +118,11 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "72a2c3ce27bbffd30e2b0b51521cb47f4183b22c"
+      "fixed_revision": "a9b244b3828a589ac8ad2b1a2b63ff6bdce24204"
     },
     "ch11": {
       "project": "ai-stock-briefing",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/72a2c3ce27bbffd30e2b0b51521cb47f4183b22c/chapters/ch11/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/a9b244b3828a589ac8ad2b1a2b63ff6bdce24204/chapters/ch11/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "같은 프로젝트의 앞 장 완료 상태 (장 번호·판본을 확인)",
@@ -130,11 +130,11 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "72a2c3ce27bbffd30e2b0b51521cb47f4183b22c"
+      "fixed_revision": "a9b244b3828a589ac8ad2b1a2b63ff6bdce24204"
     },
     "ch12": {
       "project": "ai-stock-briefing",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/72a2c3ce27bbffd30e2b0b51521cb47f4183b22c/chapters/ch12/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/a9b244b3828a589ac8ad2b1a2b63ff6bdce24204/chapters/ch12/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "11장에서 만든 같은 두 Worker와 연결 브랜치를 포함한 ai-stock-briefing 완료 상태",
@@ -142,7 +142,7 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "72a2c3ce27bbffd30e2b0b51521cb47f4183b22c"
+      "fixed_revision": "a9b244b3828a589ac8ad2b1a2b63ff6bdce24204"
     },
     "ch13": {
       "project": "ai-stock-briefing",
