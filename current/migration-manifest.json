@@ -502,20 +502,18 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
-    "fixed_revision": "9f2a52e1b7e39d05f365b0570bb4a331a053540e",
+    "fixed_revision": "f009a7e309a2a023cc627e5c1c2f7bd5a3e25ec8",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "356f08a5f5ce75179701e77de596207fc26d3a5b",
+    "previous_fixed_revision": "9f2a52e1b7e39d05f365b0570bb4a331a053540e",
     "authorized_delta_chapters": [
-      8,
-      11,
       12
     ],
     "initial_legacy_provenance_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
-    "revision_reason": "Align chapter 8 Cloudflare rollout and chapters 11–12 private briefing evidence Worker, runtime secrets, and automatic deployment guidance."
+    "revision_reason": "Align chapter 12 manuscript provenance with the current Upstash signup and Redis setup instructions."
   },
   "part_source_mapping": "part-sources.json"
 }
