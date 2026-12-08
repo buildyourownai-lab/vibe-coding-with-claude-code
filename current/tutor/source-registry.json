@@ -110,7 +110,7 @@
     },
     "ch10": {
       "project": "ai-stock-briefing",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/25e8983463a38ed21dc902c8d3d5fc4eed26f136/chapters/ch10/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/8806d85a80795ff1f8bd552237dda501ef32f660/chapters/ch10/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "같은 프로젝트의 앞 장 완료 상태 (장 번호·판본을 확인)",
@@ -118,11 +118,11 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "25e8983463a38ed21dc902c8d3d5fc4eed26f136"
+      "fixed_revision": "8806d85a80795ff1f8bd552237dda501ef32f660"
     },
     "ch11": {
       "project": "ai-stock-briefing",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/0aaac4f3ea5530703ad8f1b7be3be29f6bbedba7/chapters/ch11/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/8806d85a80795ff1f8bd552237dda501ef32f660/chapters/ch11/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "같은 프로젝트의 앞 장 완료 상태 (장 번호·판본을 확인)",
@@ -130,11 +130,11 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "0aaac4f3ea5530703ad8f1b7be3be29f6bbedba7"
+      "fixed_revision": "8806d85a80795ff1f8bd552237dda501ef32f660"
     },
     "ch12": {
       "project": "ai-stock-briefing",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/25e8983463a38ed21dc902c8d3d5fc4eed26f136/chapters/ch12/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/8806d85a80795ff1f8bd552237dda501ef32f660/chapters/ch12/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "11장에서 만든 같은 두 Worker와 연결 브랜치를 포함한 ai-stock-briefing 완료 상태",
@@ -142,7 +142,7 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "25e8983463a38ed21dc902c8d3d5fc4eed26f136"
+      "fixed_revision": "8806d85a80795ff1f8bd552237dda501ef32f660"
     },
     "ch13": {
       "project": "ai-stock-briefing",
