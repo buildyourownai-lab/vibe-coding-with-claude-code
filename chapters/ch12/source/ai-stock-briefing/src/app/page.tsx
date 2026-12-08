@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getMarketOverview } from "@/lib/market";
 import type { RankedStock } from "@/lib/market";
 import {
@@ -133,7 +132,7 @@ function RankingCard({ title, baseDate, stocks }: { title: string; baseDate: str
       <h3><span>{title}</span><small>{formatBaseDateLabel(baseDate)} 기준</small></h3>
       <div>
         {stocks.map((stock, index) => (
-          <Link className={styles.rankingRow} href={`/stocks/${stock.code}`} key={stock.code}>
+          <a className={styles.rankingRow} href={`/stocks/${stock.code}`} key={stock.code}>
             <span className={styles.rank}>{index + 1}</span>
             <span className={styles.stockIdentity}>
               <strong>{stock.name}</strong>
@@ -145,7 +144,7 @@ function RankingCard({ title, baseDate, stocks }: { title: string; baseDate: str
                 <ChangeIndicator value={stock.changeRate} visibleText={formatChangeRate(stock.changeRate)} />
               </span>
             </span>
-          </Link>
+          </a>
         ))}
       </div>
     </section>

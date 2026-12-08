@@ -54,7 +54,7 @@ export default async function SearchPage({
       ) : (
         <div className={styles.resultCard}>
           {results.map((result) => (
-            <Link className={styles.resultRow} href={`/stocks/${result.code}`} key={result.code}>
+            <a className={styles.resultRow} href={`/stocks/${result.code}`} key={result.code}>
               <span>
                 <strong>{result.name}</strong>
                 <small>{result.corpName}</small>
@@ -63,7 +63,7 @@ export default async function SearchPage({
                 <span>{result.market}</span>
                 <span>{result.code}</span>
               </span>
-            </Link>
+            </a>
           ))}
         </div>
       )}
