@@ -502,21 +502,18 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
-    "fixed_revision": "8806d85a80795ff1f8bd552237dda501ef32f660",
+    "fixed_revision": "72a2c3ce27bbffd30e2b0b51521cb47f4183b22c",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "f009a7e309a2a023cc627e5c1c2f7bd5a3e25ec8",
+    "previous_fixed_revision": "8806d85a80795ff1f8bd552237dda501ef32f660",
     "authorized_delta_chapters": [
-      9,
-      10,
-      11,
-      12
+      9
     ],
     "initial_legacy_provenance_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
-    "revision_reason": "Align stock lesson prompts, tutor verification, and reader Source with the verified browser flows and Workers settings."
+    "revision_reason": "Pin the chapter 9 navigation prompts and tutor evidence to the published reader Source."
   },
   "part_source_mapping": "part-sources.json"
 }
