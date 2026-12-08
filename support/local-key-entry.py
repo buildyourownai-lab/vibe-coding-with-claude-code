@@ -11,6 +11,7 @@ import re
 import secrets
 import stat
 import subprocess
+import sys
 import tempfile
 from urllib.parse import parse_qs
 import webbrowser
@@ -277,4 +278,5 @@ def main():
 
 
 if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
     raise SystemExit(main())

@@ -66,7 +66,7 @@ class AutomaticTests(unittest.TestCase):
         self.assertEqual(state["pending"]["id"], "R02-01")
         self.finish_chapter()
         self.assertEqual(self.auto.status()["status"], "scope_finished")
-        report = (self.root / ".studyailab/automatic-reports/02.md").read_text()
+        report = (self.root / ".studyailab/automatic-reports/02.md").read_text(encoding="utf-8")
         self.assertIn("R02-01", report)
         self.assertIn("## 만든 것과 확인 상태\n\nObserved result", report)
         self.assertLess(report.index("## 만든 것과 확인 상태"), report.index("## R02-01"))
@@ -162,7 +162,7 @@ class AutomaticTests(unittest.TestCase):
         success = subprocess.run([sys.executable, "-c", "assert True"], check=False)
         self.record(runs=[{"command": "python -c 'assert True'", "exit_code": success.returncode}])
         self.finish_chapter()
-        report = (self.root / ".studyailab/automatic-reports/02.md").read_text()
+        report = (self.root / ".studyailab/automatic-reports/02.md").read_text(encoding="utf-8")
         self.assertIn("종료 코드 1", report)
         self.assertIn("종료 코드 0", report)
 

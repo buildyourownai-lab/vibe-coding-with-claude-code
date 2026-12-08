@@ -26,7 +26,7 @@ class LocalKeyEntryTest(unittest.TestCase):
         initial = b'# preserved\nKAKAO_REST_API_KEY="synthetic-existing"\nMOLIT_SERVICE_KEY=\n'
         settings.write_bytes(initial)
         command = [sys.executable, str(SCRIPT), '--chapter', '06', '--workspace', str(self.root)]
-        with subprocess.Popen(command + ['--no-browser'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as proc:
+        with subprocess.Popen(command + ['--no-browser'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8') as proc:
             try:
                 url = proc.stdout.readline().strip()
                 self.assertTrue(url.startswith('http://127.0.0.1:'), url)
@@ -57,7 +57,7 @@ class LocalKeyEntryTest(unittest.TestCase):
             finally:
                 if proc.poll() is None:
                     proc.terminate()
-        repeat = subprocess.run(command + ['--no-browser'], capture_output=True, text=True, timeout=5)
+        repeat = subprocess.run(command + ['--no-browser'], capture_output=True, encoding='utf-8', timeout=5)
         self.assertEqual(repeat.returncode, 0)
         self.assertNotIn('http://', repeat.stdout)
         self.assertNotIn('synthetic-', repeat.stdout)
