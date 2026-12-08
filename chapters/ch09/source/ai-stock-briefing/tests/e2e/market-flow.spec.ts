@@ -59,12 +59,12 @@ test.describe("시장 화면", () => {
     page,
   }) => {
     await page.goto("/");
-    await page.getByPlaceholder("종목명 또는 종목코드로 찾기 (예: SK하이닉스, 000660)").fill("삼성전자");
+    await page.getByPlaceholder("종목명 또는 종목코드로 찾기 (예: SK하이닉스, 000660)").fill("005930");
     await page.getByRole("button", { name: "찾기" }).click();
 
     await expect(page).toHaveURL(/\/stocks\/005930$/);
     await expect(page.locator("h1")).toHaveText("삼성전자");
-    await expect(page.getByText("최근")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "최근 1년 주가 흐름" })).toBeVisible();
 
     await page.getByRole("link", { name: /시장 화면으로/ }).click();
     await expect(page).toHaveURL("/");
@@ -79,13 +79,16 @@ test.describe("시장 화면", () => {
 
     await expect(page).toHaveURL(/\/search\?q=/);
     const results = page.locator('main a[href^="/stocks/"]');
-    await expect(results.first()).toBeVisible();
-    const count = await results.count();
-    expect(count).toBeGreaterThan(1);
+    await expect(results.nth(1)).toBeVisible();
+    const selected = results.first();
+    const href = await selected.getAttribute("href");
+    const name = await selected.locator("strong").textContent();
+    expect(href).toMatch(/^\/stocks\/[0-9A-Za-z]+$/);
+    expect(name).toBeTruthy();
 
-    await results.first().click();
-    await expect(page).toHaveURL(/\/stocks\/[0-9A-Za-z]+$/);
-    await expect(page.locator("h1")).toBeVisible();
+    await selected.click();
+    await expect(page).toHaveURL(new URL(href!, page.url()).href);
+    await expect(page.locator("h1")).toHaveText(name!);
   });
 
   test("존재하지 않는 종목을 검색하면 다시 시도할 방법을 알려준다", async ({
