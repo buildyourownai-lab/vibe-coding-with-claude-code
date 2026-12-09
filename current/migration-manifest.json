@@ -502,13 +502,13 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
-    "fixed_revision": "54102faa2799d687d28ca0a41f1b7cc7a3612fc6",
+    "fixed_revision": "d22d84776621617d66e835772ff5d4558d8a331c",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "593dc57b33c349214d346da90428102bf1d3d1df",
+    "previous_fixed_revision": "54102faa2799d687d28ca0a41f1b7cc7a3612fc6",
     "authorized_delta_chapters": [
       11
     ],
