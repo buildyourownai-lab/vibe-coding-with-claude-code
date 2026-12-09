@@ -94,6 +94,8 @@ Test를 실행하려면 자기 인증키가 필요합니다.
 
 ## Cloudflare Workers (OpenNext)
 
+이 Source는 `cacheComponents`와 `partialPrefetching`을 끈 설정입니다. Cloudflare 로컬 미리보기에서 시장 지수·순위, 종목 차트·공시, 내부 Worker를 거친 브리핑의 근거·출처를 확인한 뒤 배포합니다.
+
 웹 Worker는 화면과 Gemini를 맡고, 비공개 Worker는 브리핑 근거를 준비합니다. 11장에서 정한 두 Worker 이름을 12장에서도 그대로 사용합니다. Claude에게 웹 이름, 내부 이름, `BRIEFING_EVIDENCE`의 대상 이름을 맞춰 달라고 하세요.
 
 `npm run build:cloudflare`로 빌드하고, 두 Worker를 함께 열려면 `npm run preview:cloudflare`를 실행합니다. 첫 공개를 승인한 뒤 `npm run deploy:cloudflare`를 실행하면 내부 Worker부터 배포됩니다. 두 Worker가 배포되면 웹 Worker에 아래 값을 등록하고 공개 주소에서 브리핑을 확인합니다.

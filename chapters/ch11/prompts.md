@@ -173,6 +173,10 @@ Gemini 브리핑을 담당하고, 시세·공시로 브리핑 근거를 준비�
 공개 주소가 없는 내부 Worker에 맡겨줘. `BRIEFING_EVIDENCE` 서비스
 바인딩으로 연결하고 로컬 Node의 기존 실행 경로는 유지해줘.
 
+이 실습에서는 OpenNext 호환성을 위해 `next.config.ts`에
+`cacheComponents`와 `partialPrefetching`이 켜져 있으면 두 설정을
+제거해줘. `partialPrefetching`은 `cacheComponents`에 의존해.
+
 Workers에서는 금융위원회와 OpenDART를 요청할 때 `cache: "no-store"`를
 써서 OpenNext의 읽기 전용 정적 캐시에 API 응답을 쓰지 않게 해줘.
 웹 Worker와 내부 Worker에 적용하고, 로컬 Node에서는 기존 Next.js 캐시
@@ -189,8 +193,13 @@ Workers에서는 금융위원회와 OpenDART를 요청할 때 `cache: "no-store"
 실행 중 Secret과 빌드의 공개 설정을 구분해줘. 실제 비밀값은 빌드에 넣거나
 출력하지 마. 별도 Secret 스캔은 실행하지 마.
 
-관련 Test와 Cloudflare 빌드·로컬 미리보기를 확인해줘. 로그인과 실제 배포,
-GitHub 전송은 아직 하지 마. 내가 등록할 Secret과 다음에 해야 할 일을 알려줘.
+관련 Test와 Cloudflare 빌드를 실행한 뒤 로컬 미리보기를 열어줘.
+첫 화면의 시장 지수와 등락률 순위, 종목 상세의 1년 차트와 공시, 전체 공시
+목록을 확인해줘. 브리핑 버튼을 눌러 내부 Worker를 거쳐 근거·출처가
+표시되는지 확인해줘. 화면에 오류나 로딩만 남으면 실패로 기록해줘.
+미리보기용 키가 필요하면 로컬 입력 위치를 알려주고, 자료를 확인하지
+못한 항목은 미확인으로 남겨줘. 로그인과 실제 배포, GitHub 전송은 아직
+하지 마. 내가 등록할 Secret과 다음에 해야 할 일을 알려줘.
 ~~~
 
 ## P11-12 · 실제 주소에서 처음부터 다시 확인합니다

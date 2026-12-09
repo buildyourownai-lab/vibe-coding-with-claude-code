@@ -55,7 +55,7 @@ AI 실패에도 시세·공시 원래 기능 유지
 허용 근거: test-run. 기대 결과: `pass`. 선행 목표: ch11-g04.
 
 ### ch11-g06 · 배포 연결
-실제 코드 변수명과 Cloudflare Workers 환경 대응
+실제 코드 변수명과 Cloudflare Workers 환경 대응. 미리보기에서 시장·종목·공시 자료와 내부 Worker를 거친 브리핑의 근거·출처까지 확인합니다.
 
 허용 근거: human-observation. 기대 결과: `pass`. 선행 목표: ch11-g05.
 

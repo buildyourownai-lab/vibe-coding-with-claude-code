@@ -5,7 +5,7 @@
   "number": 11,
   "title": "11장. 주가부터 공시까지, AI가 한 번에 브리핑합니다",
   "manuscript": "book/16-chapter-11.md",
-  "manuscript_sha256": "bd2cb05d5329aade3d69ce9ac677e78f00feffde1c920cc99a83b385b4f4ae9a",
+  "manuscript_sha256": "0bfc6b19304ff5c479b6ee3c7b68ff65fd492c876c3772ff15ae910832931704",
   "outcome": "확인한 사실과 근거 안에서 생성한 AI 브리핑을 검증해 공개합니다.",
   "project": "ai-stock-briefing",
   "start_state": "9~10장의 시세·차트·공시·원문 경로가 작동합니다.",
@@ -155,7 +155,7 @@
       "scope": "artifact",
       "environment": "local-or-manual",
       "expiry_hours": null,
-      "verify_instructions": "실제 코드 변수명과 Cloudflare Workers 환경 대응. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "실제 코드 변수명과 Cloudflare Workers 환경 대응. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다. P11-11에서 Cloudflare 미리보기의 시장 지수·순위, 종목 차트·공시, 내부 Worker를 거친 브리핑을 확인합니다. 빌드가 성공해도 실제 자료가 보이지 않으면 확인한 것으로 기록하지 않습니다.",
       "external_side_effects_authorized_by_verify": false
     },
     {

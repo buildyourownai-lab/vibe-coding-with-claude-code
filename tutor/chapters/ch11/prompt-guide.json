@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 11,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "bd2cb05d5329aade3d69ce9ac677e78f00feffde1c920cc99a83b385b4f4ae9a",
+  "manuscript_sha256": "0bfc6b19304ff5c479b6ee3c7b68ff65fd492c876c3772ff15ae910832931704",
   "entries": [
     {
       "id": "P11-01",
@@ -159,13 +159,13 @@
       "id": "P11-11",
       "source": "prompts.md",
       "block_index": 11,
-      "sha256": "6d9eb8ee493afa649945188a6c52cc0b9dbcb9bb3bc91eea50c715e8a12ae76a",
+      "sha256": "9aa7589eb0617b1c1966160db7f73734f9c4fe700b9c0fec8f274a4ce55861e4",
       "title": "Cloudflare에 배포할 준비를 합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "Cloudflare Workers 입력 전에 변수 이름 조사",
       "before": "시세·공시·브리핑이 로컬에서 작동하는지 확인합니다.",
-      "after": "두 Worker의 연결과 각 Secret 입력 위치, Workers에 적용된 cache: no-store, 로컬 Node 동작 보존, 관련 Test와 Cloudflare 빌드·미리보기를 확인합니다.",
+      "after": "두 설정의 제거와 두 Worker의 연결을 확인합니다. Cloudflare 로컬 미리보기에서 지수·순위, 종목 차트·공시, 내부 Worker를 거친 브리핑의 근거와 출처를 확인합니다. 키가 없어 확인하지 못한 항목은 미확인으로 기록합니다.",
       "objective_ids": [
         "ch11-g06"
       ]
