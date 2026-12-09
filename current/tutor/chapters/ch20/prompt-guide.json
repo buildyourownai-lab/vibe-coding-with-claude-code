@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 20,
   "project": "ai-shorts-maker",
-  "manuscript_sha256": "247e73a861088a7273e22f5623812fc7074f265aee4a6bae2bec53a58bee2951",
+  "manuscript_sha256": "9ecb5f54ed2c441d57c3f03c4ec2f3f23324b0136f46c3178446e2029b3f87ee",
   "entries": [
     {
       "id": "P18-01",
@@ -156,13 +156,13 @@
       "id": "P18-11",
       "source": "prompts.md",
       "block_index": 11,
-      "sha256": "29677a6de33a806a07111b333015daae277568e3da38ef2a0c9d87668cc27242",
+      "sha256": "1b8eae463747cdafcd349609dafdad31e72e46c086db6ca0dd286482c8c470f4",
       "title": "마지막에는 사람이 보고 듣습니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "마지막에는 사람이 보고 듣습니다 단계에서 앞 단계의 실제 결과를 확인한 뒤",
-      "before": "현재 프로젝트의 AI: 현재 프로젝트와 실제 입력·선택·자산을 확인한다. 유료 생성은 독자가 승인한 범위에서만 진행한다.",
-      "after": "실제 산출물·미확인·다음 인계를 구분한다. Flow 명령은 사용자가 실제 참조를 선택한 뒤 입력한다.",
+      "before": "현재 프로젝트의 완성 영상과 편집 소스, 음향·자막과 게시 준비 자료를 확인합니다. 독자가 내 영상을 보고 들은 범위를 확인합니다.",
+      "after": "내 완성 파일과 게시 준비 자료를 열고 기술 확인과 전편 시청·청취를 구분합니다. 개발 Lab의 공개 예제를 감상했다면 내 파일의 확인과 따로 기록합니다.",
       "objective_ids": [
         "develop-ch18-p5-01",
         "develop-ch18-p5-02",

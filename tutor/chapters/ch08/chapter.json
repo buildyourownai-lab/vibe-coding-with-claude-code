@@ -5,7 +5,7 @@
   "number": 8,
   "title": "8장. 누구나 사용할 수 있는 아파트 찾기 서비스를 만듭니다",
   "manuscript": "book/12-chapter-08.md",
-  "manuscript_sha256": "436aca3e4f35e6035294ca8d042a5c5eee7c2b93b807d56da02766ded3dad623",
+  "manuscript_sha256": "a9325bc734d3d960624288159f4be4467d42b381b4c90afef3db22cb4a71e83f",
   "outcome": "검색 기능을 웹 화면에 연결하고 실제 인터넷 주소에서 확인합니다.",
   "project": "apartment-explorer",
   "start_state": "7장의 검색 기능과 Test가 있으며 웹 화면은 아직 없습니다.",
@@ -138,19 +138,20 @@
     {
       "id": "ch08-g06",
       "title": "변경 재배포",
-      "criterion": "작은 변경을 검사하고 새 배포를 다시 확인",
+      "criterion": "작은 변경을 검사하고 새 공개 주소에서 검색과 거래 내역을 확인합니다. 학습 안내 링크가 있으면 도착 페이지도 확인합니다.",
       "required": true,
       "depends_on": [
         "ch08-g05"
       ],
       "evidence_types": [
-        "external-confirmation"
+        "external-confirmation",
+        "live-ui"
       ],
       "expected_outcome": "pass",
       "scope": "project-and-artifact",
       "environment": "actual-account-or-service",
       "expiry_hours": 24,
-      "verify_instructions": "작은 변경을 검사하고 새 배포를 다시 확인. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "승인한 GitHub 전송과 Cloudflare 배포, 수정 문구를 확인합니다. 공개 HTTPS 주소에서 지역을 검색해 실제 거래 내역을 열고, 학습 안내 링크가 있으면 도착 페이지를 확인합니다. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
       "external_side_effects_authorized_by_verify": false
     }
   ],

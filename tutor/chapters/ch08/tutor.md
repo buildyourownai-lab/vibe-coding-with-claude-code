@@ -55,9 +55,13 @@ Secret과 외부 API 호출이 서버에 남음
 허용 근거: live-api, live-ui. 기대 결과: `pass`. 선행 목표: ch08-g04.
 
 ### ch08-g06 · 변경 재배포
-작은 변경을 검사하고 새 배포를 다시 확인
+작은 변경을 검사하고 새 공개 주소에서 검색과 거래 내역을 확인합니다. 학습 안내 링크가 있으면 도착 페이지도 확인합니다.
 
-허용 근거: external-confirmation. 기대 결과: `pass`. 선행 목표: ch08-g05.
+허용 근거: external-confirmation, live-ui. 기대 결과: `pass`. 선행 목표: ch08-g05.
+
+승인한 GitHub 전송과 Cloudflare 배포, 수정 문구를 확인합니다. 공개 HTTPS 주소에서 지역을 검색해 실제 거래 내역을 열고, 학습 안내 링크가 있으면 도착 페이지를 확인합니다.
+
+[아파트 찾기 저자 예제](https://apartment.studyailab.com)의 하단 학습 안내는 [개발 Lab PART 2](https://www.studyailab.com/dev/part/2)로 이어집니다.
 
 ## START·FINISH를 참고할 때
 `source-registry.json`의 이 장 항목을 확인합니다. 실제 파일이 연결되지 않았다면 없는 것으로 말합니다. 원본 경로를 찾았다는 사실과 그 코드로 실습을 재현한 사실은 별개입니다. 현재 프로젝트를 계속 사용하는 것이 기본이며, 참고 파일을 독자 파일 위로 복사하지 않습니다.

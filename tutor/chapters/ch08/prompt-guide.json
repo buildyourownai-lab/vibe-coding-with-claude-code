@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 8,
   "project": "apartment-explorer",
-  "manuscript_sha256": "436aca3e4f35e6035294ca8d042a5c5eee7c2b93b807d56da02766ded3dad623",
+  "manuscript_sha256": "a9325bc734d3d960624288159f4be4467d42b381b4c90afef3db22cb4a71e83f",
   "entries": [
     {
       "id": "P08-01",
@@ -99,13 +99,13 @@
       "id": "P08-07",
       "source": "prompts.md",
       "block_index": 7,
-      "sha256": "6eef3d06db83ad33089f25a67bc0b8b56ab05abfcfa3e9c5531e9d8ade746f4d",
+      "sha256": "f5f7d301b759fbc3eeffb06671925a25e6f3364fa8ff385080a3b3b65d0a0c1a",
       "title": "GitHub에 올리면 새 버전이 자동으로 배포됩니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "첫 공개 검색을 확인한 뒤 작은 안내 문구 변경으로 재배포를 연습할 때",
       "before": "첫 공개 HTTPS 주소에서 검색 결과를 직접 확인했습니다. 대상과 전송이 시작하는 배포가 승인 범위와 맞는지 확인합니다.",
-      "after": "검색 규칙 보존·Test·GitHub 전송을 확인합니다. Cloudflare의 최신 Workers 배포 상태와 공개 주소의 수정 문구를 확인합니다.",
+      "after": "승인한 GitHub 전송과 Cloudflare 배포, 수정 문구를 확인합니다. 공개 HTTPS 주소에서 지역을 검색해 실제 거래 내역을 열고, 학습 안내 링크가 있으면 도착 페이지를 확인합니다.",
       "objective_ids": [
         "ch08-g05",
         "ch08-g06"

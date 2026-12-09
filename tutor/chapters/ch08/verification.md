@@ -9,7 +9,9 @@
 |ch08-g03|Secret과 외부 API 호출이 서버에 남음|file-inspection|pass|
 |ch08-g04|대상 저장소와 코드 변수명을 Cloudflare Workers에 대응|human-observation|pass|
 |ch08-g05|실제 주소에서 전체 검색 흐름 확인|live-api, live-ui|pass|
-|ch08-g06|작은 변경을 검사하고 새 배포를 다시 확인|external-confirmation|pass|
+|ch08-g06|작은 변경을 검사하고 새 공개 주소에서 검색과 거래 내역을 확인합니다. 학습 안내 링크가 있으면 도착 페이지도 확인합니다.|external-confirmation, live-ui|pass|
+
+승인한 GitHub 전송과 Cloudflare 배포, 수정 문구를 확인합니다. 공개 HTTPS 주소에서 지역을 검색해 실제 거래 내역을 열고, 학습 안내 링크가 있으면 도착 페이지를 확인합니다.
 
 ## 다시 확인할 때
 코드·실행 환경·대상·인증 설정이 바뀌었으면 관련 근거를 다시 확인합니다. 파일 해시로 감지하지 못하는 외부 정책·권한·키 변화는 사람이 알려야 합니다. 기존 기록을 덮어쓰지 않고 새 기록을 추가합니다.
