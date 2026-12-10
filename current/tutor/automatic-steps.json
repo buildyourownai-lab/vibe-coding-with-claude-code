@@ -108,8 +108,8 @@
   "12": {
     "result_review": "운영 주소에서 시장·차트·공시·브리핑이 표시된 화면을 보여주고, 같은 조건의 첫 조회와 재조회에 대한 호출과 재사용 기록을 비교합니다.",
     "before": {
-      "P12-03": [["R12-01", "Supabase 플랜·지역을 확인한 뒤 기존 12장 로컬 입력창을 열어 Database URL 칸을 안내합니다. 저장 후 계속을 기다립니다."]],
-      "P12-05": [["R12-02", "Upstash Console에서 가입하거나 로그인합니다. 이 실습용 Redis가 이미 있으면 그대로 쓰고, 없으면 Redis의 Create Database에서 가까운 지역을 선택합니다. Free의 월 비용과 한도를 확인해 만든 뒤, 같은 로컬 입력창에 REST URL과 쓰기 가능한 REST Token을 저장하면 계속합니다."]],
+      "P12-03": [["R12-01", "실습용 Supabase의 플랜·지역을 확인합니다. 값이 빠져 있으면 12장 로컬 입력창을 열어 Supabase Database URL 칸의 Connect → Transaction pooler와 [YOUR-PASSWORD] 교체 안내를 가리킵니다. 독자가 전체 문자열을 저장하고 계속이라고 보내면 실제 연결을 확인합니다."]],
+      "P12-05": [["R12-02", "Upstash Console에서 기존 실습용 Redis를 열거나, Free의 비용·한도를 확인하고 가까운 지역에 실습용 Database를 만듭니다. 값이 빠져 있으면 12장 로컬 입력창을 열어 REST 탭의 URL과 기본 REST Token을 넣도록 안내합니다. Read-Only Token은 끈 상태로 복사합니다."]],
       "P12-10": [["R12-03", "11장의 웹 Worker 이름과 입력 위치를 보여주고 독자가 빠진 Supabase·Upstash 값만 넣도록 안내합니다. Secret 저장이나 연결된 브랜치로의 푸시가 배포를 시작하면 같은 Worker와 브랜치인지 확인하고 승인받습니다."]]
     },
     "instructions": {

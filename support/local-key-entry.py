@@ -22,29 +22,46 @@ class Field:
     name: str
     label: str
     source: str
+    hint: str
+    guide: str = ''
 
 
 DATA_PORTAL = 'https://www.data.go.kr/'
 SUPABASE = 'https://supabase.com/dashboard'
-UPSTASH = 'https://console.upstash.com/'
+UPSTASH = 'https://console.upstash.com/redis'
+BOOK = 'https://www.studyailab.com/dev'
 CHAPTERS = {
     '06': ('apartment-explorer', (
-        Field('MOLIT_SERVICE_KEY', '국토교통부 실거래가 인증키 (Decoding)', DATA_PORTAL),
-        Field('KAKAO_REST_API_KEY', 'Kakao REST API 키', 'https://developers.kakao.com/console/app'),
+        Field('MOLIT_SERVICE_KEY', '국토교통부 실거래가 인증키 (Decoding)',
+              DATA_PORTAL + 'data/15126469/openapi.do',
+              '아파트 매매 실거래가 자료를 활용신청한 뒤, 승인 화면의 일반 인증키(Decoding)를 복사하세요.'),
+        Field('KAKAO_REST_API_KEY', 'Kakao REST API 키', 'https://developers.kakao.com/console/app',
+              '실습용 앱의 플랫폼 키 화면에서 REST API 키를 복사하세요.'),
     )),
     '09': ('ai-stock-briefing', (
-        Field('DATA_GO_KR_SERVICE_KEY', '금융위원회 API용 공공데이터포털 인증키', DATA_PORTAL),
+        Field('DATA_GO_KR_SERVICE_KEY', '금융위원회 API용 공공데이터포털 인증키', DATA_PORTAL,
+              '주식시세정보·지수시세정보·KRX상장종목정보를 각각 활용신청하세요. '
+              '세 서비스가 모두 승인되면 일반 인증키 한 개만 복사하세요.', BOOK + '/09'),
     )),
     '10': ('ai-stock-briefing', (
-        Field('OPEN_DART_API_KEY', 'OpenDART 인증키', 'https://opendart.fss.or.kr/'),
+        Field('OPEN_DART_API_KEY', 'OpenDART 인증키', 'https://opendart.fss.or.kr/',
+              '인증키 신청/관리 → 오픈API 이용현황에서 API Key를 복사하세요.', BOOK + '/resources/setup/opendart'),
     )),
     '11': ('ai-stock-briefing', (
-        Field('GEMINI_API_KEY', 'Gemini API 키', 'https://aistudio.google.com/apikey'),
+        Field('GEMINI_API_KEY', 'Gemini API 키', 'https://aistudio.google.com/apikey',
+              'Google AI Studio의 API 키 목록에서 이번 실습에 쓸 키를 복사하세요.', BOOK + '/resources/setup/gemini-key'),
     )),
     '12': ('ai-stock-briefing', (
-        Field('SUPABASE_DATABASE_URL', 'Supabase Database URL', SUPABASE),
-        Field('UPSTASH_REDIS_REST_URL', 'Upstash REST URL', UPSTASH),
-        Field('UPSTASH_REDIS_REST_TOKEN', 'Upstash REST Token', UPSTASH),
+        Field('SUPABASE_DATABASE_URL', 'Supabase Database URL', SUPABASE,
+              '프로젝트 상단의 Connect → Transaction pooler에서 연결 문자열을 복사하세요. '
+              '[YOUR-PASSWORD]를 대괄호까지 지우고 프로젝트를 만들 때 정한 DB 비밀번호로 바꿉니다. '
+              'postgresql://로 시작하는 한 줄 전체를 붙여넣으세요. '
+              'Upstash 값은 Redis를 준비한 뒤 이 창에서 입력합니다.', BOOK + '/resources/setup/database'),
+        Field('UPSTASH_REDIS_REST_URL', 'Upstash REST URL', UPSTASH,
+              '실습용 Redis Database의 REST 탭에서 https://로 시작하는 REST URL을 복사하세요.'),
+        Field('UPSTASH_REDIS_REST_TOKEN', 'Upstash REST Token', UPSTASH,
+              '같은 REST 탭에서 Read-Only Token을 끄고 기본 REST Token을 복사하세요. '
+              '이 실습은 Cache에 값을 저장합니다.', BOOK + '/resources/setup/cache'),
     )),
 }
 TARGET = '.env.local'
@@ -158,8 +175,10 @@ def page(chapter, fields, token, message=''):
     controls = ''.join(
         f'<div><label for="{field.name}">{escape(field.label)}</label>'
         f'<a href="{field.source}" target="_blank" rel="noreferrer">공식 발급 안내 ↗</a>'
+        + (f' · <a href="{field.guide}" target="_blank" rel="noreferrer">실습 상세 안내 ↗</a>' if field.guide else '')
+        + f'<p class="hint" id="{field.name}-hint">{escape(field.hint)}</p>'
         f'<input id="{field.name}" name="{field.name}" type="password" '
-        'autocomplete="off" spellcheck="false" maxlength="4096"></div>'
+        f'aria-describedby="{field.name}-hint" autocomplete="off" spellcheck="false" maxlength="4096"></div>'
         for field in fields
     )
     form = (f'<form method="post"><input type="hidden" name="token" value="{token}">'
@@ -171,6 +190,7 @@ def page(chapter, fields, token, message=''):
 body{{font:17px/1.55 system-ui,sans-serif;margin:0;background:#f0f5f9;color:#17364e}}
 main{{max-width:38rem;margin:2.5rem auto;padding:1.7rem;background:white;border-radius:12px}}
 form div{{margin:1rem 0 1.4rem}}label{{display:block;font-weight:700}}
+.hint{{font-size:.9rem;margin:.35rem 0}}
 a{{color:#235c8f;font-size:.9rem}}input:not([type=hidden]){{display:block;box-sizing:border-box;width:100%;
 margin-top:.5rem;padding:.65rem;font-size:1rem;border:1px solid #61798d;border-radius:6px}}
 button{{padding:.7rem 1rem;border:0;border-radius:6px;background:#235c8f;color:white;font:inherit}}
