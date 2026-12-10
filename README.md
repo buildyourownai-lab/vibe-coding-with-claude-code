@@ -1,9 +1,9 @@
 [![Parts](https://img.shields.io/badge/Parts-5-D1495B)](#실습-목차)
 [![Chapters](https://img.shields.io/badge/Chapters-20%2F20-7357D8)](https://www.studyailab.com/dev/resources)
 
-<p align="left"><img src="assets/brand/studyailab-logo.svg" alt="Study AI Lab 로고" width="13%"><img src="assets/brand/brand-divider.svg" alt="" width="4.1%"><img src="assets/brand/book-title.svg" alt="프로처럼 AI로 코딩 없이 개발하기" width="49.6%"><img src="assets/brand/brand-divider.svg" alt="" width="4.1%"><img src="assets/brand/repository-title.svg" alt="공식 실습 자료" width="24.2%"></p>
+<p align="left"><img src="assets/brand/studyailab-logo.svg" alt="Study AI Lab 로고" width="13%"><img src="assets/brand/brand-divider.svg" alt="" width="4.1%"><img src="assets/brand/book-title.svg" alt="클로드 코드로 배우는 바이브 코딩" width="49.6%"><img src="assets/brand/brand-divider.svg" alt="" width="4.1%"><img src="assets/brand/repository-title.svg" alt="공식 실습 자료" width="24.2%"></p>
 
-# 프로처럼 AI로 코딩 없이 개발하기 · 공식 실습 자료
+# 클로드 코드로 배우는 바이브 코딩 · 공식 실습 자료
 
 코딩 경험이 없어도 AI와 함께 아이디어를 기획하고, 직접 쓸 수 있는 서비스로 만드는 과정을 배웁니다.
 이 저장소는 책의 **5부·20장 실습**에 연결된 요청문 원본, 비교·복구용 소스 코드, Study AI Lab MCP가 사용하는 학습 자료와 검증 기록을 제공합니다.

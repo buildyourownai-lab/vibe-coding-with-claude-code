@@ -1,4 +1,4 @@
-# 개발책 독자 자료
+# 《클로드 코드로 배우는 바이브 코딩》 독자 자료
 
 [웹 준비편](https://www.studyailab.com/dev/start)에서 실습을 시작하고 [장별 자료](https://www.studyailab.com/dev/resources)에서 요청문과 Source를 확인합니다. 이 폴더의 자료는 웹 실습의 5부·20장 목차를 따릅니다.
 

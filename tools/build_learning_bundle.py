@@ -134,7 +134,7 @@ def build(public,manuscript,output,include_support=False):
  for path,(raw,_,__) in payload.items():
   target=destination/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
  (destination/'manifest.json').write_bytes(canonical(manifest)+b'\n')
- registry={'schema_version':1,'books':[{'book_id':'develop','title':'프로처럼 AI로 코딩 없이 개발하기','editions':[{'edition_id':'development-2026','content_revision':revision,'bundle_sha256':manifest['bundle_sha256'],'manifest':f'develop/editions/development-2026/{revision}/manifest.json','capabilities':manifest['capabilities'],'verified_chapters':[],'status':'candidate-not-host-verified'}]}]}
+ registry={'schema_version':1,'books':[{'book_id':'develop','title':'클로드 코드로 배우는 바이브 코딩','editions':[{'edition_id':'development-2026','content_revision':revision,'bundle_sha256':manifest['bundle_sha256'],'manifest':f'develop/editions/development-2026/{revision}/manifest.json','capabilities':manifest['capabilities'],'verified_chapters':[],'status':'candidate-not-host-verified'}]}]}
  (staging/'books'/'registry.json').write_bytes(canonical(registry)+b'\n')
  if output.exists():output.rmdir()
  os.replace(staging,output)
