@@ -45,7 +45,7 @@ https://www.studyailab.com
 실행 파일과 소스는 사이트가 연결한 저장소에서 받습니다.
 책을 따라가기 위해 저장소의 폴더 구조를 먼저 외울 필요는 없습니다.
 
-![화면 A-2 | 1장 자료 폴더 --- GitHub 본문의 `develop-like-a-pro-with-ai/chapters/ch01` 경로와 Source·README·요청문을 함께 확인합니다.](https://www.studyailab.com/develop/guides/appendix-a/screen-a-02-chapter-folder.png)
+![화면 A-2 | 1장 자료 폴더 --- GitHub 본문의 `chapters/ch01` 경로와 Source·README·요청문을 함께 확인합니다.](https://www.studyailab.com/develop/guides/appendix-a/screen-a-02-chapter-folder.png)
 
 ## 무엇을 확인할지 고릅니다
 

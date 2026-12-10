@@ -39,29 +39,29 @@
       "new_objective_ids_status": "edition-prefixed; no legacy evidence inherited",
       "legacy_provenance": [
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "chapters/ch21/source",
           "git_tree_oid": "6905763d18ca21046c93234aebfc1193cdd25a7f",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch21/source",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch21/source",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         },
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "verification/chapter-21",
           "git_tree_oid": "6d0ddf2736fff5cc2e8e1a74073f04444e53b29b",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-21",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-21",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         },
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "chapters/ch21/start",
           "git_tree_oid": "c27b23167a13928fbed48f35c5d70feef9fd00da",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch21/start",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch21/start",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         }
@@ -108,20 +108,20 @@
       "new_objective_ids_status": "edition-prefixed; no legacy evidence inherited",
       "legacy_provenance": [
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "chapters/ch22/source",
           "git_tree_oid": "8ec6544eb0f0e5835fc6648bbbe899617b8140d6",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch22/source",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch22/source",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         },
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "verification/chapter-22",
           "git_tree_oid": "d23156e9533002c1f1ba9255ff02675f2f345057",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-22",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-22",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         }
@@ -158,20 +158,20 @@
       "new_objective_ids_status": "edition-prefixed; no legacy evidence inherited",
       "legacy_provenance": [
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "chapters/ch13/source",
           "git_tree_oid": "b07cee56b33035926fe862dde9ab9da204349276",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch13/source",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch13/source",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         },
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "verification/chapter-13",
           "git_tree_oid": "bb67348bfb320a27a00e891e0f1e758da9ad9815",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-13",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-13",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         }
@@ -223,20 +223,20 @@
       "new_objective_ids_status": "edition-prefixed; no legacy evidence inherited",
       "legacy_provenance": [
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "chapters/ch14/source",
           "git_tree_oid": "5c91eac1d95371f70b82d227228729c3f81a2cfa",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch14/source",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch14/source",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         },
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "verification/chapter-14",
           "git_tree_oid": "1e0f61b7282b03047162e0afa5d7b0bd3ee299cb",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-14",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-14",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         }
@@ -286,20 +286,20 @@
       "new_objective_ids_status": "edition-prefixed; no legacy evidence inherited",
       "legacy_provenance": [
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "chapters/ch15/source",
           "git_tree_oid": "185f611cb60baa0773f7e0bb2e665b2978b8d613",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch15/source",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch15/source",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         },
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "verification/chapter-15",
           "git_tree_oid": "79629244abfa746ab5b946e422d1a079677a5ecb",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-15",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-15",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         }
@@ -347,20 +347,20 @@
       "new_objective_ids_status": "edition-prefixed; no legacy evidence inherited",
       "legacy_provenance": [
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "chapters/ch16/source",
           "git_tree_oid": "0f474052b761e05fa67e1eea0196236008e342dc",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch16/source",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch16/source",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         },
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "verification/chapter-16",
           "git_tree_oid": "c35840785b6a4ef7a6c99b9d08a64053ee132ee0",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-16",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-16",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         }
@@ -411,20 +411,20 @@
       "new_objective_ids_status": "edition-prefixed; no legacy evidence inherited",
       "legacy_provenance": [
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "chapters/ch17/source",
           "git_tree_oid": "37ebd2f2c0aaccb1ef59768639de0901d8ac815a",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch17/source",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch17/source",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         },
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "verification/chapter-17",
           "git_tree_oid": "f4394526a0b60b5f0e9c6135f22dc40790e1b28b",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-17",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-17",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         }
@@ -466,20 +466,20 @@
       "new_objective_ids_status": "edition-prefixed; no legacy evidence inherited",
       "legacy_provenance": [
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "chapters/ch18/source",
           "git_tree_oid": "06b03c94f8c85bbb1d1ac3c27701395eea759e25",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch18/source",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch18/source",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         },
         {
-          "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+          "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
           "fixed_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
           "path": "verification/chapter-18",
           "git_tree_oid": "96b4e969fc251e22b9b141a9a490fd0f00fb125e",
-          "url": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-18",
+          "url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/verification/chapter-18",
           "role": "legacy-provenance-only",
           "execution_verified_for_new_edition": false
         }
@@ -501,7 +501,7 @@
   "unrelated_chapters_01_12": "preserve-current-authorized-work; no edits by this migration",
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
-    "repository": "https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai",
+    "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
     "fixed_revision": "d22d84776621617d66e835772ff5d4558d8a331c",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",

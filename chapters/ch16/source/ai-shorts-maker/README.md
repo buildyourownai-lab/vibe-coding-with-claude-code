@@ -77,7 +77,7 @@ python3 -m compileall -q scripts tests
 ## 최종 프로젝트
 
 책에서 만드는 프로젝트는 다음 개별 저장소에서 관리합니다. 장별 실습 판본은
-[공개 독자 자료](https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai)의
+[공개 독자 자료](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code)의
 각 장 Source에서 확인합니다. 최종 프로젝트와 장별 Source의 범위는 다를 수 있습니다.
 
 - 19–20장: `ai-media-works`의 댓글 읽기·검수와 승인한 자동답글을 사용합니다.

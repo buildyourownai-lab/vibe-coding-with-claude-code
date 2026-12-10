@@ -112,6 +112,6 @@ verification/에는 저자가 실제로 확인한 방법과 결과를 장별로 
 - API Key, Secret, Token, 개인정보는 포함하지 않습니다.
 - 실습이 막히면 「디버깅 → 내 정상 기록으로 복구 → 장별 Source로 재시작」 순서를 지킵니다. 장별 Source는 마지막 수단입니다.
 
-## 문의 [![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-0969DA?logo=github&logoColor=white)](https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/issues)
+## 문의 [![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-0969DA?logo=github&logoColor=white)](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/issues)
 
-자료 오류와 실습 문제는 [GitHub Issues](https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/issues)에 남겨주세요.
+자료 오류와 실습 문제는 [GitHub Issues](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/issues)에 남겨주세요.

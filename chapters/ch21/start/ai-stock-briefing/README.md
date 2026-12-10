@@ -80,7 +80,7 @@ npm run scan:secrets
 
 Playwright 테스트는 최신 Production Build를 사용하므로 먼저 `npm run build`를 실행합니다.
 
-장별 실제 서비스 측정 근거는 [중앙 공개 검증 기록](https://github.com/buildyourownai-lab/develop-like-a-pro-with-ai/blob/main/verification/chapter-12/README.md)에서 확인할 수 있습니다.
+장별 실제 서비스 측정 근거는 [중앙 공개 검증 기록](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/blob/main/verification/chapter-12/README.md)에서 확인할 수 있습니다.
 
 ## 모바일 빌드
 
