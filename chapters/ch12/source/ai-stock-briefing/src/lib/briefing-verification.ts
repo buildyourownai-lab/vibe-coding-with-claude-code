@@ -8,6 +8,8 @@ type Verification = {
   requestId: string;
   fscCalls: number;
   geminiCalls: number;
+  dartCalls: number;
+  dartCacheHits: number;
   snapshotHits: number;
   snapshotNoHits: number;
   briefingHits: number;
@@ -33,7 +35,7 @@ export function withBriefingVerification<T>(
   if (!/^[a-f0-9-]{36}$/.test(requestId)) return run();
 
   const counts: Verification = {
-    requestId, fscCalls: 0, geminiCalls: 0, snapshotHits: 0, snapshotNoHits: 0,
+    requestId, fscCalls: 0, geminiCalls: 0, dartCalls: 0, dartCacheHits: 0, snapshotHits: 0, snapshotNoHits: 0,
     briefingHits: 0, briefingNoHits: 0,
   };
   return verification.run(counts, async () => {

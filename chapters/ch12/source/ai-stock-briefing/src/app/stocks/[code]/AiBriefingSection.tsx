@@ -8,7 +8,9 @@ export function AiBriefingSection({ code }: { code: string }) {
   const [isPending, startTransition] = useTransition();
   const [result, setResult] = useState<BriefingActionResult | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const blockedUntil = result && "rateLimited" in result ? new Date(result.rateLimited.blockedUntil).getTime() : null;
+  const dartBlockedUntil = result && "error" in result ? result.dartBlockedUntil : undefined;
+  const blockedUntil = dartBlockedUntil ??
+    (result && "rateLimited" in result ? new Date(result.rateLimited.blockedUntil).getTime() : null);
   const isBlocked = blockedUntil !== null && now < blockedUntil;
   useEffect(() => {
     if (blockedUntil === null) return;
@@ -28,7 +30,7 @@ export function AiBriefingSection({ code }: { code: string }) {
   const ready = result && "facts" in result && "briefing" in result ? result : null;
   const retryable = !result || !("retryable" in result) || result.retryable;
   return <section className={styles.briefingCard} data-testid="briefing-panel">
-    <header className={styles.briefingIntro}><div><span className={styles.aiLabel}>근거 기반 AI 브리핑</span><h2>주가와 공시를 한 번에 읽어 봅니다</h2><p>화면에서 확인한 금융위원회·OpenDART 자료만 Gemini에 보내 읽기 쉽게 정리합니다.</p></div><button type="button" onClick={requestBriefing} disabled={isPending || isBlocked || !retryable}>{isPending ? "근거를 확인하는 중…" : ready ? "다시 브리핑" : isBlocked ? "Gemini 한도 갱신 대기" : !retryable ? "Gemini 설정 확인 필요" : "AI 브리핑 만들기"}</button></header>
+    <header className={styles.briefingIntro}><div><span className={styles.aiLabel}>근거 기반 AI 브리핑</span><h2>주가와 공시를 한 번에 읽어 봅니다</h2><p>화면에서 확인한 금융위원회·OpenDART 자료만 Gemini에 보내 읽기 쉽게 정리합니다.</p></div><button type="button" onClick={requestBriefing} disabled={isPending || isBlocked || !retryable}>{isPending ? "근거를 확인하는 중…" : ready ? "다시 브리핑" : isBlocked ? (dartBlockedUntil ? "OpenDART 요청 제한 대기" : "Gemini 한도 갱신 대기") : !retryable ? "Gemini 설정 확인 필요" : "AI 브리핑 만들기"}</button></header>
     {!result && <p className={styles.briefingBoundary}>AI는 추천·목표주가·가격 예측을 하지 않으며, 공시와 가격의 인과관계를 단정하지 않습니다.</p>}
     {result && "error" in result && <ErrorNotice message={result.error} />}
     {result && "facts" in result && "aiError" in result && <div className={styles.briefingResult}><VerifiedFacts facts={result.facts} /><div className={styles.aiExplanation}><span className={styles.aiLabel}>AI가 근거를 읽고 정리한 설명</span><ErrorNotice message={result.aiError} /></div></div>}

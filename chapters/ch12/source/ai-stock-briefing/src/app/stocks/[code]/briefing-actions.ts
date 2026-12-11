@@ -2,6 +2,7 @@
 
 import { briefingEvidenceCredentials } from "@/lib/server-env";
 import { collectBriefingFacts } from "@/lib/collect-briefing-facts";
+import { DART_QUOTA_MESSAGE, OpenDartQuotaError } from "@/lib/dart-cache";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { BriefingFacts } from "@/lib/briefing-facts";
 import { buildEvidencePacket, briefingText, generateStockBriefing, GeminiRateLimitError, isRetryableGeminiError, verifyStockBriefing, type EvidencePacket, type StructuredBriefing } from "@/lib/gemini-briefing-api";
@@ -20,7 +21,7 @@ export type BriefingActionResult =
   | { facts: BriefingFacts; packet: EvidencePacket; briefing: StructuredBriefing; model: string; generatedAt: string }
   | { facts: BriefingFacts; packet: EvidencePacket; aiError: string; retryable: boolean }
   | { facts: BriefingFacts; packet: EvidencePacket; rateLimited: RateLimitInfo; retryable: true }
-  | { error: string; retryable: boolean };
+  | { error: string; retryable: boolean; dartBlockedUntil?: number };
 
 // 클라이언트는 종목코드만 넘긴다. 시세·지수·차트·공시는 여기서 금융위원회·
 // OpenDART API로 다시 조회해 쓴다 — 클라이언트가 보낸 값을 그대로 믿고
@@ -55,6 +56,11 @@ async function generateBriefing(code: string): Promise<BriefingActionResult> {
         { method: "POST", headers, body: JSON.stringify(briefingEvidenceCredentials()) },
       ));
       if (response.status === 400) return { error: "종목코드를 확인해 주세요.", retryable: false };
+      if (response.status === 429) {
+        const seconds = Number(response.headers.get("Retry-After"));
+        const delay = Number.isFinite(seconds) && seconds > 0 ? Math.min(seconds, 600) : 600;
+        return { error: DART_QUOTA_MESSAGE, retryable: true, dartBlockedUntil: Date.now() + delay * 1000 };
+      }
       if (response.status === 404) facts = null;
       else if (!response.ok) throw new Error("Briefing evidence unavailable");
       else facts = await (await response.json()) as BriefingFacts;
@@ -62,7 +68,14 @@ async function generateBriefing(code: string): Promise<BriefingActionResult> {
       return { error: "브리핑 근거를 가져오지 못했습니다. 잠시 뒤 다시 시도해 주세요.", retryable: true };
     }
   } else {
-    facts = await collectBriefingFacts(code);
+    try {
+      facts = await collectBriefingFacts(code);
+    } catch (error) {
+      if (error instanceof OpenDartQuotaError) {
+        return { error: error.message, retryable: true, dartBlockedUntil: error.blockedUntil };
+      }
+      throw error;
+    }
   }
   if (!facts) {
     return { error: "종목 시세를 찾지 못해 브리핑을 만들 수 없습니다.", retryable: false };

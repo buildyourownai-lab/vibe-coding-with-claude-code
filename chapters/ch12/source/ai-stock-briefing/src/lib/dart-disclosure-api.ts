@@ -1,5 +1,6 @@
 import "server-only";
 import { fetchDart } from "./dart-fetch";
+import { cacheDartPage, dartQuotaError } from "./dart-cache";
 import { getOpenDartApiKey } from "./server-env";
 import { findCorpCodeByStockCode } from "./dart-corp-code";
 
@@ -115,22 +116,22 @@ async function fetchDisclosurePage(
     ...(disclosureType ? { pblntf_ty: disclosureType } : {}),
   });
 
-  const res = await fetchDart(`${DISCLOSURE_LIST_ENDPOINT}?${params.toString()}`);
-  const json = (await res.json().catch(() => { throw new Error("OpenDART 응답 형식이 올바르지 않습니다."); })) as DartListResponse;
+  return cacheDartPage(apiKey, params, async () => {
+    const res = await fetchDart(`${DISCLOSURE_LIST_ENDPOINT}?${params.toString()}`);
+    const json = (await res.json().catch(() => {
+      throw new Error("OpenDART 응답 형식이 올바르지 않습니다.");
+    })) as DartListResponse;
 
-  // "013"은 OpenDART가 조회 결과 0건일 때 쓰는 상태 코드다(오류가 아니다).
-  if (json.status === "013") return { items: [], totalCount: 0, totalPage: 0 };
-  if (json.status !== "000") {
-    throw new Error(
-      "OpenDART 공시검색 호출 실패"
-    );
-  }
+    if (json.status === "020") throw dartQuotaError();
+    if (json.status === "013") return { items: [], totalCount: 0, totalPage: 0 };
+    if (json.status !== "000") throw new Error("OpenDART 공시검색 호출 실패");
 
-  return {
-    items: (json.list ?? []).map(toDisclosureItem),
-    totalCount: json.total_count ?? 0,
-    totalPage: json.total_page ?? 0,
-  };
+    return {
+      items: (json.list ?? []).map(toDisclosureItem),
+      totalCount: json.total_count ?? 0,
+      totalPage: json.total_page ?? 0,
+    };
+  });
 }
 
 // 종목이 beginDate~endDate 사이에 제출한 공시 중 최신 몇 건만 돌려준다.
@@ -230,26 +231,24 @@ export async function getDisclosurePageByStockCode(
 export async function getDisclosureTypeCounts(
   stockCode: string,
   beginDate: string,
-  endDate: string
+  endDate: string,
+  knownTotals: Partial<Record<DisclosureTypeCode, number>> = {}
 ): Promise<DisclosureTypeCount[]> {
   const corpCode = await findCorpCodeByStockCode(stockCode);
   if (!corpCode) {
     return DISCLOSURE_TYPES.map((t) => ({ ...t, count: 0 }));
   }
 
-  return Promise.all(
-    DISCLOSURE_TYPES.map(async (t) => {
-      const { totalCount } = await fetchDisclosurePage(
-        corpCode,
-        beginDate,
-        endDate,
-        1,
-        1,
-        t.code
-      );
-      return { ...t, count: totalCount };
-    })
-  );
+  const results: DisclosureTypeCount[] = [];
+  for (let start = 0; start < DISCLOSURE_TYPES.length; start += 3) {
+    results.push(...await Promise.all(DISCLOSURE_TYPES.slice(start, start + 3).map(async (type) => ({
+      ...type,
+      count: knownTotals[type.code] ?? (await fetchDisclosurePage(
+        corpCode, beginDate, endDate, 1, 1, type.code
+      )).totalCount,
+    }))));
+  }
+  return results;
 }
 
 // 차트에 표시할 공시유형이다. OpenDART 공식 분류 중 정기공시(A)·주요사항

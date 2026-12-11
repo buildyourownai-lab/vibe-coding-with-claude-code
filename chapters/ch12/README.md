@@ -12,6 +12,11 @@
 덜 반복하게 바꿉니다. 금융위원회에서 받은 주식 데이터는 Supabase Database에 저장해 다시
 사용하고, Gemini가 만든 브리핑은 Upstash Redis에 잠시 저장해 빠르게 다시 사용합니다.
 
+이 장의 공개 완성 소스는 같은 조건의 OpenDART 공시 목록과 유형별 건수도 Upstash Redis에
+잠시 저장합니다. 동일한 요청이 겹치면 호출을 합칩니다. 유효한 저장 결과는 사용할 수 있고,
+OpenDART 코드 `020`을 받으면 새 공시 호출을 잠시 멈춥니다.
+내 프로젝트에도 적용하려면 [OpenDART 공시 호출 줄이기 보완 요청문](https://www.studyailab.com/dev/resources/setup/cache#opendart-공시-호출-줄이기-보완-요청문)을 같은 Code 대화에 보냅니다.
+
 이 장에서 확인하는 것은 여섯 가지입니다.
 
 | 무엇 | 어떻게 확인하나 |
@@ -47,3 +52,7 @@
 ## 막혔을 때
 
 [Development Lab의 도움말](https://www.studyailab.com/dev/12#help)을 확인하세요. 실습 Source는 현재 작업을 보존한 뒤 복구의 마지막 수단으로 사용합니다.
+
+공시 조회가 `020`으로 막히면 새로고침과 브리핑 생성 시도를 반복하지 않습니다.
+[공시 요청 제한 확인 방법](https://www.studyailab.com/dev/resources/setup/cache)을 보고,
+공시를 다시 확인할 수 있을 때 브리핑 재사용 검증을 이어서 진행하세요.

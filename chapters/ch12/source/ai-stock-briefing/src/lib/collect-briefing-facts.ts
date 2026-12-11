@@ -22,14 +22,13 @@ export async function collectBriefingFacts(code: string): Promise<BriefingFacts 
   const beginDate = subtractDaysYyyyMmDd(endDate, 365);
 
   const representativeTypes: DisclosureTypeCode[] = ["A", "B", "I"];
-  const [kospi, kosdaq, disclosurePage, yearly, typeCounts, ...typedPages] = await Promise.all([
+  const [kospi, kosdaq, yearly, filings] = await Promise.all([
     getLatestIndexQuote("코스피"),
     getLatestIndexQuote("코스닥"),
-    getRecentDisclosuresByStockCode(code, beginDate, endDate),
     getYearlyDailyPrices(code),
-    getDisclosureTypeCounts(code, beginDate, endDate),
-    ...representativeTypes.map((disclosureType) => getDisclosurePageByStockCode(code, beginDate, endDate, 1, { disclosureType })),
+    collectBriefingFilings(code, beginDate, endDate, representativeTypes),
   ]);
+  const { disclosurePage, typeCounts, typedPages } = filings;
 
   const { item, basDt } = stock;
   const stockFact = {
@@ -74,4 +73,22 @@ export async function collectBriefingFacts(code: string): Promise<BriefingFacts 
     unknownCaveats: buildUnknownCaveats(disclosureFacts),
   };
   return facts;
+}
+
+// The first page of each representative category already gives its official total.
+async function collectBriefingFilings(
+  code: string,
+  beginDate: string,
+  endDate: string,
+  representativeTypes: DisclosureTypeCode[],
+) {
+  const typedPages = await Promise.all(representativeTypes.map((disclosureType) =>
+    getDisclosurePageByStockCode(code, beginDate, endDate, 1, { disclosureType }),
+  ));
+  const knownTotals = Object.fromEntries(representativeTypes.map((type, index) => [type, typedPages[index].totalCount]));
+  const [disclosurePage, typeCounts] = await Promise.all([
+    getRecentDisclosuresByStockCode(code, beginDate, endDate),
+    getDisclosureTypeCounts(code, beginDate, endDate, knownTotals),
+  ]);
+  return { disclosurePage, typeCounts, typedPages };
 }

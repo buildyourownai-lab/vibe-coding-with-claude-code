@@ -1,14 +1,10 @@
 import "server-only";
 import { fetchDart } from "./dart-fetch";
+import { cacheDartCorpCodes, dartQuotaError } from "./dart-cache";
 import zlib from "node:zlib";
 import { getOpenDartApiKey } from "./server-env";
 
 const CORP_CODE_ENDPOINT = "https://opendart.fss.or.kr/api/corpCode.xml";
-
-// 프로세스 안에서 한 번만 내려받아 재사용한다. OpenDART corpCode.xml은 상장
-// 여부와 무관하게 전체 회사 목록(수만 건)을 담고 있어 매 요청마다 새로 받기엔
-// 무겁고, 목록 자체도 자주 바뀌지 않는다.
-let corpCodeByStockCodeCache: Promise<Map<string, string>> | null = null;
 
 function findCentralDirectoryOffset(buf: Buffer): number {
   const EOCD_SIGNATURE = 0x06054b50;
@@ -67,32 +63,27 @@ function parseStockCodeToCorpCode(xml: string): Map<string, string> {
   return map;
 }
 
-async function loadCorpCodeByStockCode(): Promise<Map<string, string>> {
-  const apiKey = getOpenDartApiKey();
+async function loadCorpCodeByStockCode(apiKey: string): Promise<Record<string, string>> {
   const res = await fetchDart(
     `${CORP_CODE_ENDPOINT}?${new URLSearchParams({ crtfc_key: apiKey })}`
   );
   const buf = Buffer.from(await res.arrayBuffer());
 
-  // 인증키가 잘못됐거나 호출에 실패하면 zip이 아니라 JSON 오류를 준다.
-  const contentType = res.headers.get("content-type") ?? "";
-  if (contentType.includes("json")) {
+  // The corporate-code endpoint returns an error body in place of a ZIP.
+  if (buf[0] !== 0x50 || buf[1] !== 0x4b) {
+    const body = buf.toString("utf8");
+    if (/<status>\s*020\s*<\/status>|"status"\s*:\s*"020"/.test(body)) throw dartQuotaError();
     throw new Error("OpenDART corpCode 조회 실패");
   }
 
   const xml = unzipSingleEntry(buf).toString("utf8");
-  return parseStockCodeToCorpCode(xml);
+  return Object.fromEntries(parseStockCodeToCorpCode(xml));
 }
 
 export async function findCorpCodeByStockCode(
   stockCode: string
 ): Promise<string | null> {
-  if (!corpCodeByStockCodeCache) {
-    corpCodeByStockCodeCache = loadCorpCodeByStockCode().catch((err) => {
-      corpCodeByStockCodeCache = null;
-      throw err;
-    });
-  }
-  const map = await corpCodeByStockCodeCache;
-  return map.get(stockCode) ?? null;
+  const apiKey = getOpenDartApiKey();
+  const codes = await cacheDartCorpCodes(apiKey, () => loadCorpCodeByStockCode(apiKey));
+  return Object.hasOwn(codes, stockCode) ? codes[stockCode] : null;
 }

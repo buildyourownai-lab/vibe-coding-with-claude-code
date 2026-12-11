@@ -9,6 +9,8 @@ export function briefingEvidenceCredentials() {
     OPEN_DART_API_KEY: process.env.OPEN_DART_API_KEY,
     SUPABASE_URL: process.env.SUPABASE_URL,
     SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
+    UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
+    UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
   };
 }
 
@@ -60,11 +62,11 @@ function getSupabaseDatabaseUrlIfSet(): string | undefined {
 }
 
 function getUpstashRedisRestUrlIfSet(): string | undefined {
-  return process.env.UPSTASH_REDIS_REST_URL;
+  return evidenceCredential("UPSTASH_REDIS_REST_URL");
 }
 
 function getUpstashRedisRestTokenIfSet(): string | undefined {
-  return process.env.UPSTASH_REDIS_REST_TOKEN;
+  return evidenceCredential("UPSTASH_REDIS_REST_TOKEN");
 }
 
 export function getSupabaseDatabaseUrl(): string {

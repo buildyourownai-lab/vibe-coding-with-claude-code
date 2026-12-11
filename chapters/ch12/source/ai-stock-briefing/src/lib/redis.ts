@@ -27,6 +27,51 @@ export function getRedis(): Redis {
   return globalThis.__upstashRedis;
 }
 
+// The public Worker and the private evidence Worker use the same endpoint, with
+// per-request credentials in the evidence Worker. Keep this transport bounded.
+export function getDartRedis() {
+  const url = new URL(getUpstashRedisRestUrl());
+  if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
+    throw new Error("OpenDART 공시 캐시 Redis 주소를 확인해 주세요.");
+  }
+  const token = getUpstashRedisRestToken();
+
+  async function command<T>(...args: Array<string | number>): Promise<T> {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(args),
+      redirect: "manual",
+      cache: "no-store",
+      signal: AbortSignal.timeout(2000),
+    });
+    if (!response.ok) throw new Error("OpenDART 공시 캐시 Redis에 연결하지 못했습니다.");
+    const envelope = await response.json() as { result?: T; error?: unknown };
+    if (envelope.error || envelope.result === undefined) {
+      throw new Error("OpenDART 공시 캐시 Redis에 연결하지 못했습니다.");
+    }
+    return envelope.result;
+  }
+
+  return {
+    async mget<T extends unknown[]>(...keys: string[]): Promise<T> {
+      const values = await command<Array<string | null>>("MGET", ...keys);
+      return values.map((value) => {
+        if (typeof value !== "string") return value;
+        try { return JSON.parse(value) as unknown; }
+        catch { return null; }
+      }) as T;
+    },
+    set(key: string, value: unknown, options: { ex: number; nx?: boolean }) {
+      return command<"OK" | null>("SET", key, typeof value === "string" ? value : JSON.stringify(value),
+        "EX", options.ex, ...(options.nx ? ["NX"] : []));
+    },
+    eval(script: string, keys: string[], values: string[]) {
+      return command<number>("EVAL", script, keys.length, ...keys, ...values);
+    },
+  };
+}
+
 export function isUpstashConfigured(): boolean {
   return isUpstashRedisConfigured();
 }

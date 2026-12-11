@@ -1,8 +1,10 @@
 import "server-only";
+import { countBriefingVerification } from "./briefing-verification";
 // Never include request URLs (which contain credentials) or provider bodies in errors.
 export async function fetchDart(url: string | URL): Promise<Response> {
   let response: Response;
   try {
+    countBriefingVerification("dartCalls");
     response = await fetch(url, {
       ...(process.env.FSC_SNAPSHOT_TRANSPORT === "rest" ? { cache: "no-store" as const } : {}),
       headers: { Accept: "application/json, application/zip", "User-Agent": "BookStockBriefing/1.0" },

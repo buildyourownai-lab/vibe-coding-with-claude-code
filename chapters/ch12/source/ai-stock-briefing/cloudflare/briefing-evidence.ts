@@ -1,3 +1,4 @@
+import { OpenDartQuotaError } from "../src/lib/dart-cache";
 import { collectBriefingFacts } from "../src/lib/collect-briefing-facts";
 
 import { withBriefingEvidenceCredentials, type briefingEvidenceCredentials } from "../src/lib/server-env";
@@ -16,7 +17,13 @@ const worker = {
       const facts = await withBriefingVerification(request.headers.get(BRIEFING_VERIFICATION_HEADER) ?? "", "evidence",
         () => withBriefingEvidenceCredentials(credentials, () => collectBriefingFacts(match[1])));
       return facts ? Response.json(facts) : new Response(null, { status: 404 });
-    } catch {
+    } catch (error) {
+      if (error instanceof OpenDartQuotaError) {
+        return Response.json({ code: "DART_QUOTA_EXCEEDED" }, {
+          status: 429,
+          headers: { "Retry-After": String(Math.max(1, Math.ceil((error.blockedUntil - Date.now()) / 1000))) },
+        });
+      }
       return new Response(null, { status: 502 });
     }
   },
