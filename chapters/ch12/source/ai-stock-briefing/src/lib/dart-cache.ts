@@ -97,8 +97,9 @@ async function cachedDartRead<T>(
   cacheSeconds: number,
   load: () => Promise<T>,
 ): Promise<T> {
-  const scope = "dart:v1:" + createHash("sha256").update(apiKey).digest("hex");
-  const quotaKey = scope + ":quota";
+  const accountHash = createHash("sha256").update(apiKey).digest("hex");
+  const scope = "dart:v1:" + accountHash;
+  const quotaKey = `dart:list:v1:${accountHash}:quota`;
   const key = scope + ":" + resource;
 
   const cached = fresh(memory.get(key)) as Entry<T> | undefined;
