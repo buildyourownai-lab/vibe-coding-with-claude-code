@@ -8,7 +8,23 @@ const CACHE_SECONDS = 300;
 const COOLDOWN_SECONDS = 600;
 const LEASE_SECONDS = 35;
 const MAX_MEMORY_ENTRIES = 512;
-const releaseLease = "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end return 0";
+// Keep each cold lookup to two Redis requests, including the shared lease.
+const claim = `
+local values = redis.call('MGET', KEYS[1], KEYS[2])
+if values[1] and ARGV[4] == '0' then
+  local ok, entry = pcall(cjson.decode, values[1])
+  if ok and type(entry) == 'table' and type(entry.expiresAt) == 'number'
+    and entry.expiresAt > tonumber(ARGV[1]) then return {'hit', values[1]} end
+end
+if (tonumber(values[2] or '0') or 0) > tonumber(ARGV[1]) then return {'quota', values[2]} end
+if redis.call('SET', KEYS[3], ARGV[2], 'NX', 'EX', ARGV[3]) then return {'claimed'} end
+return {'busy'}
+`;
+const finish = `
+if redis.call('GET', KEYS[2]) ~= ARGV[1] then return 0 end
+if ARGV[2] ~= '' then redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[3]) end
+return redis.call('DEL', KEYS[2])
+`;
 
 export const DART_QUOTA_MESSAGE = "OpenDART 요청 한도를 초과했습니다 (코드 020). 잠시 뒤 다시 시도해 주세요.";
 
@@ -118,17 +134,13 @@ async function cachedDartRead<T>(
   return started;
 }
 
-async function readShared<T>(redis: Redis, key: string, quotaKey: string) {
-  const [entry, blockedUntil] = await redisOr(
-    () => redis.mget<[Entry<T> | null, number | null]>(key, quotaKey), [null, null],
-  );
-  const valid = fresh(entry);
-  if (valid) {
-    remember(key, valid);
-    countBriefingVerification("dartCacheHits");
+function readEntry<T>(raw: string): Entry<T> | undefined {
+  try {
+    const entry = JSON.parse(raw) as Entry<T> | null;
+    return entry && typeof entry.expiresAt === "number" && "value" in entry ? fresh(entry) : undefined;
+  } catch {
+    return undefined;
   }
-  if (blockedUntil !== null) rememberQuota(quotaKey, blockedUntil);
-  return valid;
 }
 
 async function loadDartResource<T>(
@@ -138,46 +150,51 @@ async function loadDartResource<T>(
   load: () => Promise<T>,
 ): Promise<T> {
   const redis = sharedRedis();
-  if (redis) {
-    const entry = await readShared<T>(redis, key, quotaKey);
-    if (entry) return entry.value;
-  }
-  checkQuota(quotaKey);
-
   const lockKey = key + ":lock";
   const token = randomUUID();
   let leased = false;
+  let payload = "";
   if (redis) {
     const deadline = Date.now() + LEASE_SECONDS * 1000;
-    let delay = 200;
-    for (;;) {
-      const state = await redisOr(() => redis.set(lockKey, token, { nx: true, ex: LEASE_SECONDS }), undefined);
-      if (state === undefined) break;
-      if (state === "OK") {
-        leased = true;
+    let ignoreInvalidEntry = "0";
+    for (let delay = 200; ; delay = Math.min(delay * 2, 1500)) {
+      const reply = await redisOr(() => redis.eval<[string, string?]>(claim, [key, quotaKey, lockKey], [
+        String(Date.now()), token, String(LEASE_SECONDS), ignoreInvalidEntry,
+      ]), undefined);
+      if (!Array.isArray(reply)) break;
+      const [state, value] = reply;
+      if (state === "hit") {
+        const entry = value === undefined ? undefined : readEntry<T>(value);
+        if (entry) {
+          remember(key, entry);
+          countBriefingVerification("dartCacheHits");
+          return entry.value;
+        }
+        if (ignoreInvalidEntry === "1") break;
+        ignoreInvalidEntry = "1";
+        continue;
+      }
+      if (state === "quota") {
+        rememberQuota(quotaKey, Number(value));
+        checkQuota(quotaKey);
+        continue;
+      }
+      if (state !== "busy") {
+        leased = state === "claimed";
         break;
       }
       if (Date.now() >= deadline) throw new Error("같은 OpenDART 공시 조회가 진행 중입니다. 잠시 뒤 다시 시도해 주세요.");
       await new Promise((resolve) => setTimeout(resolve, delay));
-      delay = Math.min(delay * 2, 1500);
-      const entry = await readShared<T>(redis, key, quotaKey);
-      if (entry) return entry.value;
-      checkQuota(quotaKey);
     }
   }
 
   try {
-    // A previous lease may have saved a result just before this lease was acquired.
-    if (redis && leased) {
-      const entry = await readShared<T>(redis, key, quotaKey);
-      if (entry) return entry.value;
-    }
     const value = await protectQuota(quotaKey, redis, load);
     const entry = { expiresAt: Date.now() + cacheSeconds * 1000, value };
     remember(key, entry);
-    if (redis) await redisOr(() => redis.set(key, entry, { ex: cacheSeconds }), null);
+    if (leased) payload = JSON.stringify(entry);
     return value;
   } finally {
-    if (redis && leased) await redisOr(() => redis.eval(releaseLease, [lockKey], [token]), null);
+    if (redis && leased) await redisOr(() => redis.eval(finish, [key, lockKey], [token, payload, String(cacheSeconds)]), null);
   }
 }

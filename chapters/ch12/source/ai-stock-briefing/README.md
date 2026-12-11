@@ -122,4 +122,6 @@ Workers에서는 `FSC_SNAPSHOT_TRANSPORT=rest`, `SUPABASE_URL`, `SUPABASE_SECRET
 
 OpenDART 공시 응답은 회사·조회 기간·유형·페이지가 같은 조건에서 5분간 재사용합니다. 웹·내부 Worker는 기존 Upstash를 공유하고, 한 조건의 조회가 진행 중이면 먼저 끝난 결과를 기다립니다. 유형별 건수를 계산할 때는 대표 공시 첫 페이지가 이미 알려준 A·B·I의 공식 총건수를 다시 쓰므로 브리핑의 공시검색은 캐시가 비어 있어도 14회에서 11회로 줄어듭니다. 고유번호의 상장사 매핑은 6시간 동안 재사용하며 OpenDART 응답 코드 020을 받으면 해당 키의 새 요청을 10분간 멈춥니다. 이 10분은 앱의 재호출 제한이며 OpenDART의 한도 갱신 시각은 알 수 없습니다.
 
-브리핑을 두 번 실행할 때는 Cloudflare 대시보드에서 웹 Worker와 내부 Worker의 실시간 로그를 시작합니다. `briefing_verification`으로 좁힌 뒤 두 Worker의 `requestId`가 같은 기록을 짝지어 봅니다. 내부 Worker의 `snapshotHits`, `fscCalls`, `dartCacheHits`, `dartCalls`와 웹 Worker의 `briefingHits`와 `geminiCalls`를 대조합니다. 같은 근거와 유효시간 안의 재조회에서 재사용 성공과 추가 외부 호출 여부를 각각 확인합니다.
+공시 캐시 조회와 중복 요청 방지, 저장과 잠금 해제를 각각 한 번의 Redis 요청으로 처리합니다. 보통 공시 캐시가 빈 첫 브리핑에서 공시 목록 요청 11회와 Redis 요청 22회가 사용됩니다. Worker가 시세나 저장소에 보내는 요청은 별도로 계산합니다. [Cloudflare Workers 한도](https://developers.cloudflare.com/workers/platform/limits/#subrequests)
+
+브리핑을 두 번 실행할 때는 Cloudflare 대시보드에서 웹 Worker와 내부 Worker의 실시간 로그를 시작합니다. `briefing_verification`으로 좁힌 뒤 두 Worker의 `requestId`가 같은 기록을 짝지어 봅니다. 내부 Worker의 `snapshotHits`, `fscCalls`, `dartCacheHits`, `dartCalls`, `dartRedisCalls`와 웹 Worker의 `briefingHits`, `geminiCalls`를 대조합니다. 캐시가 비어 있는 첫 조회와, 같은 근거와 유효시간 안의 두 번째 조회를 확인합니다. 실패하면 동일한 `requestId`의 `opendart_transport_failure` 분류와 응답을 확인합니다. [공시·브리핑 연결 안내](https://www.studyailab.com/dev/resources/setup/cache#공시는-보이는데-브리핑이-실패하면)

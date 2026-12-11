@@ -40,13 +40,13 @@ it("uses bounded Redis REST reads and rejects redirects without sending credenti
   vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://fixture-upstash.invalid");
   vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "fixture-upstash");
   const fetchMock = vi.fn()
-    .mockImplementationOnce(() => Promise.resolve(Response.json({ result: ['{"value":1}', "123", null] })))
+    .mockImplementationOnce(() => Promise.resolve(Response.json({ result: ["hit", '{"value":1}'] })))
     .mockImplementationOnce(() => Promise.resolve(new Response(null, {
       status: 302, headers: { Location: "https://unrelated.invalid" },
     })));
   vi.stubGlobal("fetch", fetchMock);
 
-  await expect(getDartRedis().mget("cached", "cooldown", "empty")).resolves.toEqual([{ value: 1 }, 123, null]);
+  await expect(getDartRedis().eval("return {}", ["cached", "cooldown"], [])).resolves.toEqual(["hit", '{"value":1}']);
   await expect(getDartRedis().set("cached", { value: 1 }, { ex: 300 })).rejects.toThrow(/Redis/);
   expect(fetchMock).toHaveBeenCalledTimes(2);
   expect(fetchMock.mock.calls[0][1]).toMatchObject({ redirect: "manual", cache: "no-store" });

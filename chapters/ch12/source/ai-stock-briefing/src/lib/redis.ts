@@ -1,5 +1,6 @@
 import "server-only";
 import { Redis } from "@upstash/redis";
+import { countBriefingVerification } from "./briefing-verification";
 import {
   getUpstashRedisRestUrl,
   getUpstashRedisRestToken,
@@ -37,6 +38,7 @@ export function getDartRedis() {
   const token = getUpstashRedisRestToken();
 
   async function command<T>(...args: Array<string | number>): Promise<T> {
+    countBriefingVerification("dartRedisCalls");
     const response = await fetch(url, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -54,20 +56,12 @@ export function getDartRedis() {
   }
 
   return {
-    async mget<T extends unknown[]>(...keys: string[]): Promise<T> {
-      const values = await command<Array<string | null>>("MGET", ...keys);
-      return values.map((value) => {
-        if (typeof value !== "string") return value;
-        try { return JSON.parse(value) as unknown; }
-        catch { return null; }
-      }) as T;
-    },
-    set(key: string, value: unknown, options: { ex: number; nx?: boolean }) {
+    set(key: string, value: unknown, options: { ex: number }) {
       return command<"OK" | null>("SET", key, typeof value === "string" ? value : JSON.stringify(value),
-        "EX", options.ex, ...(options.nx ? ["NX"] : []));
+        "EX", options.ex);
     },
-    eval(script: string, keys: string[], values: string[]) {
-      return command<number>("EVAL", script, keys.length, ...keys, ...values);
+    eval<T = number>(script: string, keys: string[], values: string[]) {
+      return command<T>("EVAL", script, keys.length, ...keys, ...values);
     },
   };
 }

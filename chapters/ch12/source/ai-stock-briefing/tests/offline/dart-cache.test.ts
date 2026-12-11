@@ -4,14 +4,30 @@ const redis = vi.hoisted(() => {
   const data = new Map<string, unknown>();
   return {
     data,
-    mget: vi.fn(async (...keys: string[]) => keys.map((key) => data.get(key) ?? null)),
-    set: vi.fn(async (key: string, value: unknown, options: { nx?: boolean }) => {
-      if (options.nx && data.has(key)) return null;
+    set: vi.fn(async (key: string, value: unknown) => {
       data.set(key, value);
       return "OK";
     }),
-    eval: vi.fn(async (_script: string, [key]: string[], [token]: string[]) =>
-      data.get(key) === token ? Number(data.delete(key)) : 0),
+    eval: vi.fn(async (_script: string, keys: string[], args: string[]) => {
+      if (keys.length === 3) {
+        const [key, quota, lock] = keys;
+        const [now, token, , ignore] = args;
+        const raw = data.get(key);
+        if (typeof raw === "string" && ignore === "0" && JSON.parse(raw).expiresAt > Number(now)) {
+          return ["hit", raw];
+        }
+        const blockedUntil = data.get(quota);
+        if (Number(blockedUntil) > Number(now)) return ["quota", String(blockedUntil)];
+        if (data.has(lock)) return ["busy"];
+        data.set(lock, token);
+        return ["claimed"];
+      }
+      const [key, lock] = keys;
+      const [token, payload] = args;
+      if (data.get(lock) !== token) return 0;
+      if (payload) data.set(key, payload);
+      return Number(data.delete(lock));
+    }),
   };
 });
 
@@ -54,12 +70,13 @@ it("defers to the shared Redis lease on Workers and writes the result before rel
     cacheDartPage("fixture-worker", query, load),
   ])).resolves.toEqual([{ totalCount: 5 }, { totalCount: 5 }]);
   expect(load).toHaveBeenCalledTimes(1);
-  expect(redis.set.mock.calls.some(([key, value]) =>
-    key.includes("fixture-worker") || JSON.stringify(value)?.includes("fixture-worker")
-  )).toBe(false);
-  expect(redis.set).toHaveBeenCalledWith(expect.stringMatching(/:lock$/), expect.any(String), { nx: true, ex: 35 });
-  expect(redis.set).toHaveBeenCalledWith(expect.stringMatching(/page_no=2$/), expect.any(Object), { ex: 300 });
-  expect(redis.eval).toHaveBeenCalled();
+  expect(JSON.stringify(redis.eval.mock.calls)).not.toContain("fixture-worker");
+  expect(redis.eval).toHaveBeenCalledWith(expect.any(String), [
+    expect.stringMatching(/page_no=2$/), expect.stringMatching(/:quota$/), expect.stringMatching(/:lock$/),
+  ], [expect.any(String), expect.any(String), "35", "0"]);
+  expect(redis.eval).toHaveBeenCalledWith(expect.any(String), [
+    expect.stringMatching(/page_no=2$/), expect.stringMatching(/:lock$/),
+  ], [expect.any(String), expect.stringContaining('"totalCount":5'), "300"]);
 });
 
 it("caches provider 013 as zero and suppresses new upstream reads after provider 020", async () => {
@@ -98,4 +115,26 @@ it("uses the official totals already returned for A/B/I and skips their duplicat
     ["H", 40], ["I", 19], ["J", 40],
   ]);
   expect(list).toHaveBeenCalledTimes(7);
+});
+
+it("keeps the first briefing load within the Worker request budget on a cold cache", async () => {
+  vi.stubEnv("FSC_SNAPSHOT_TRANSPORT", "rest");
+  vi.stubEnv("TEST_DART_REDIS", "1");
+  vi.stubEnv("OPEN_DART_API_KEY", "fixture-cold-briefing");
+  const list = vi.fn(async () => {
+    if (10 + list.mock.calls.length + redis.eval.mock.calls.length > 50) throw new Error("Too many subrequests");
+    return Response.json({ status: "013" });
+  });
+  vi.stubGlobal("fetch", list);
+  const code = "000660";
+  const range = ["20250101", "20251231"] as const;
+  const known = Object.fromEntries(await Promise.all((["A", "B", "I"] as const).map(async (disclosureType) => [
+    disclosureType, (await getDisclosurePageByStockCode(code, ...range, 1, { disclosureType })).totalCount,
+  ])));
+  await Promise.all([
+    getDisclosurePageByStockCode(code, ...range, 1),
+    getDisclosureTypeCounts(code, ...range, known),
+  ]);
+  expect(list).toHaveBeenCalledTimes(11);
+  expect(redis.eval).toHaveBeenCalledTimes(22);
 });
