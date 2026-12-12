@@ -5,7 +5,7 @@
   "number": 12,
   "title": "12장. 더 빠르고 비용은 적게 드는 서비스로 개선합니다",
   "manuscript": "book/17-chapter-12.md",
-  "manuscript_sha256": "d97935e3bab20752649571e67f080259d2b3b199be3feb21dfa660382c0c0aa9",
+  "manuscript_sha256": "6af6c62d722c1bd46811fe8e2ddb01fc0fd297dc1cc8e719b23f5c4cb2a86635",
   "outcome": "자료와 브리핑을 저장·재사용해 호출을 줄이고 품질을 유지합니다.",
   "project": "ai-stock-briefing",
   "start_state": "11장의 운영 서비스와 근거 검증이 있습니다.",
@@ -112,7 +112,7 @@
       "scope": "project-and-artifact",
       "environment": "local-or-manual",
       "expiry_hours": null,
-      "verify_instructions": "동일 조건 재사용과 만료 후 갱신 확인. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
+      "verify_instructions": "P12-08에서 외부 API를 모의 응답으로 바꾸고 빈 Cache의 첫 브리핑이 Worker 한도 안에서 끝나는지 확인합니다. 동일 조건에서 공시·브리핑 재사용과 만료 후 갱신을 확인합니다. 실제 대상·환경·확인한 내용·미확인 범위를 구분해 기록합니다.",
       "external_side_effects_authorized_by_verify": false
     },
     {

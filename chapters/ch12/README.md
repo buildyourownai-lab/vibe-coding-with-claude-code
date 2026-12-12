@@ -15,7 +15,7 @@
 이 장의 공개 완성 소스는 같은 조건의 OpenDART 공시 목록과 유형별 건수도 Upstash Redis에
 잠시 저장합니다. 동일한 요청이 겹치면 호출을 합칩니다. 유효한 저장 결과는 사용할 수 있고,
 OpenDART 코드 `020`을 받으면 새 공시 호출을 잠시 멈춥니다.
-내 프로젝트에도 적용하려면 [OpenDART 공시 호출 줄이기 보완 요청문](https://www.studyailab.com/dev/resources/setup/cache#opendart-공시-호출-줄이기-보완-요청문)을 같은 Code 대화에 보냅니다.
+[P12-06](https://www.studyailab.com/dev/12#P12-06)에서 처음부터 브리핑과 공시 Cache를 함께 적용하고, [P12-08](https://www.studyailab.com/dev/12#P12-08)에서 빈 Cache의 첫 조회와 같은 조건의 재조회를 확인합니다.
 공시는 열리는데 브리핑이 실패하면 [Worker 요청 한도와 확인 방법](https://www.studyailab.com/dev/resources/setup/cache#공시는-보이는데-브리핑이-실패하면)을 확인합니다.
 
 이 장에서 확인하는 것은 여섯 가지입니다.

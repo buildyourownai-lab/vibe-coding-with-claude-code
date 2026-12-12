@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 12,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "d97935e3bab20752649571e67f080259d2b3b199be3feb21dfa660382c0c0aa9",
+  "manuscript_sha256": "6af6c62d722c1bd46811fe8e2ddb01fc0fd297dc1cc8e719b23f5c4cb2a86635",
   "entries": [
     {
       "id": "P12-01",
@@ -83,13 +83,13 @@
       "id": "P12-06",
       "source": "prompts.md",
       "block_index": 6,
-      "sha256": "438b7648461417e393e86d06f0372b97c75eb749a9ed9559d0d2f1c040fe1f0a",
+      "sha256": "565d51f5daee84f3a8aca2ae033e3cb8ff46a2384adb42a794cf7818f26ca392",
       "title": "같은 조건일 때만 Cache를 다시 사용합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "브리핑 재사용 조건 구현",
       "before": "Redis 연결과 11장의 현재 모델·구조화 브리핑 확인.",
-      "after": "근거·모델·프롬프트별 1시간 재사용과 품질 보존",
+      "after": "브리핑·공시 재사용과 Redis 요청 절감",
       "objective_ids": [
         "ch12-g04"
       ]
@@ -113,13 +113,13 @@
       "id": "P12-08",
       "source": "prompts.md",
       "block_index": 8,
-      "sha256": "3efc742a565af42f1fe26f4da4d6a36cd639f764b3503d30422be77a9bac4edf",
+      "sha256": "c0d00bee664bdd34c80a5d3ed3f9a58810849056b3fade57e3b7921714571e79",
       "title": "저장한 것을 실제로 다시 쓰는지 확인합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "로컬 저장·재사용 검증",
       "before": "DB·Cache·한도 처리가 구현됐는지 확인합니다.",
-      "after": "실제 재사용·TTL·추가 외부 호출 여부·429 대기·품질 및 회귀 결과를 구분합니다. 별도 Secret 스캔은 실행하지 않습니다.",
+      "after": "50회 한도 안의 빈 Cache 첫 브리핑과 실제 재사용",
       "objective_ids": [
         "ch12-g04",
         "ch12-g05"
