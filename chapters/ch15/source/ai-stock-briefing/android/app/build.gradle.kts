@@ -30,13 +30,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // 실제 배포 앱은 이 저장소와 연결된 Vercel 프로젝트의 실제 Production
-            // 배포 주소(https://ai-stock-briefing.vercel.app, `vercel projects ls`로
-            // 확인)를 그대로 쓴다 — 개발 편의를 위해 임의의 주소나 HTTP를 쓰지 않는다.
+            // 정식 Cloudflare 배포 주소. 별도 서버를 사용하면 apiBaseUrl로 지정합니다.
             buildConfigField(
                 "String",
                 "API_BASE_URL",
-                "\"${project.findProperty("apiBaseUrl") ?: "https://ai-stock-briefing.vercel.app/"}\""
+                "\"${project.findProperty("apiBaseUrl") ?: "https://stock.studyailab.com/"}\""
             )
         }
     }

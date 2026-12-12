@@ -10,7 +10,7 @@ struct ApiException: Error, LocalizedError {
 
 // 서버가 만든 결과만 받는다 — 외부 서비스 인증키(공공데이터포털·OpenDART·
 // Gemini)는 이 앱 어디에도 넣지 않는다. 서버 주소만 빌드 타입별로 다르다
-// (Debug는 localhost:3000, Release는 실제 Vercel 배포 주소).
+// (Debug는 localhost:3000, Release는 Cloudflare 배포 주소).
 final class ApiClient {
     static let shared = ApiClient()
 
@@ -21,7 +21,7 @@ final class ApiClient {
         #if DEBUG
         return URL(string: "http://localhost:3000")!
         #else
-        return URL(string: "https://ai-stock-briefing.vercel.app")!
+        return URL(string: "https://stock.studyailab.com")!
         #endif
     }
 
