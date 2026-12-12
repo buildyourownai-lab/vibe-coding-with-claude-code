@@ -15,7 +15,7 @@
 | Upstash | Cache 연결 정보 | [Upstash Console](https://console.upstash.com) | 해당 데이터베이스의 연결 정보 | 12장 |
 | Google Cloud | YouTube OAuth Client | [Google Cloud Console](https://console.cloud.google.com) | 프로젝트 > API 및 서비스 > 사용자 인증 정보 | 18장 |
 | Google 계정 | 승인한 OAuth 권한 | [연결된 앱](https://myaccount.google.com/connections) | 이 책에서 만든 업로드 도구 | 18·20장 |
-| Vercel | 배포 서비스의 환경변수 | [Vercel Dashboard](https://vercel.com/dashboard) | 프로젝트 > Settings > Environment Variables | 8장 이후 |
+| Cloudflare Workers | 배포 서비스의 환경변수 | [Cloudflare Dashboard](https://dash.cloudflare.com) | Workers & Pages > Worker > Settings > Variables and Secrets | 8장 이후 |
 
 Key 교체 순서는 책의 부록 D를 따릅니다. `새 Key 발급 → 로컬과 배포 환경 변경 → 동작
 확인 → 이전 Key 폐기` 순서를 바꾸지 않습니다.

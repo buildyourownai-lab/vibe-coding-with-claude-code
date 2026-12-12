@@ -25,7 +25,7 @@
 | Google Cloud | YouTube OAuth Client와 인증정보 파일 | `console.cloud.google.com` | 18장 |
 | Google Cloud | 댓글 조회·답글 전송에 필요한 기존 OAuth 앱의 승인 범위 | `console.cloud.google.com` | 19·20장 |
 | Google 계정 | 업로드·상태 변경·댓글 조회·답글 전송에 실제로 승인한 권한 | `myaccount.google.com/connections` | 18~20장 |
-| Vercel | 배포한 서비스가 쓰는 환경변수 | `vercel.com/dashboard` | 8장 이후 |
+| Cloudflare Workers | 배포한 서비스가 쓰는 환경변수 | `dash.cloudflare.com` | 8장 이후 |
 
 서비스 화면은 바뀌므로 세부 메뉴 경로와 확인일은 온라인 부록 D에서 갱신합니다. 화면 이름이
 달라도 내가 만든 프로젝트·애플리케이션 안의 인증값 목록을 찾습니다.
@@ -54,7 +54,7 @@
 폐기되는 서비스라면 그 절차와 영향 범위를 먼저 확인합니다.
 
 1. 서비스에서 새 Key를 발급받습니다.
-2. 프로젝트의 인증값 파일과 Vercel 등 배포 환경의 값을 바꿉니다.
+2. 프로젝트의 인증값 파일과 Cloudflare 등 배포 환경의 값을 바꿉니다.
 3. 내 컴퓨터와 배포된 서비스에서 정상 동작하는지 확인합니다.
 4. 확인이 끝난 뒤 이전 Key를 폐기하고, 더 이상 사용되지 않는지 확인합니다.
 
