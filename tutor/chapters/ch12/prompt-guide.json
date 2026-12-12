@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 12,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "6af6c62d722c1bd46811fe8e2ddb01fc0fd297dc1cc8e719b23f5c4cb2a86635",
+  "manuscript_sha256": "33af24f0e1c3a8e39c9c12e52f41fde2a9da90ca984f431978cf2da6fd50b660",
   "entries": [
     {
       "id": "P12-01",
@@ -83,7 +83,7 @@
       "id": "P12-06",
       "source": "prompts.md",
       "block_index": 6,
-      "sha256": "565d51f5daee84f3a8aca2ae033e3cb8ff46a2384adb42a794cf7818f26ca392",
+      "sha256": "11fc4891051f07b0b0deda8d880e4f07968d3f9bf3b00fdbd6e848159877d57c",
       "title": "같은 조건일 때만 Cache를 다시 사용합니다",
       "target": "coding-assistant",
       "kind": "main",
