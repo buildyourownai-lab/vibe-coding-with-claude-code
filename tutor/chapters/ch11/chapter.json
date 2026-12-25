@@ -5,7 +5,7 @@
   "number": 11,
   "title": "11장. 주가부터 공시까지, AI가 한 번에 브리핑합니다",
   "manuscript": "book/16-chapter-11.md",
-  "manuscript_sha256": "21f5890c7e25812a20e9c1001c786e1315f6d5b7515f82d43fe25c968f5764bb",
+  "manuscript_sha256": "ec1ae5ca610043af70f581513ecf46c40b3bf96661841829d1d0a46abd6bf636",
   "outcome": "확인한 사실과 근거 안에서 생성한 AI 브리핑을 검증해 공개합니다.",
   "project": "ai-stock-briefing",
   "start_state": "9~10장의 시세·차트·공시·원문 경로가 작동합니다.",
