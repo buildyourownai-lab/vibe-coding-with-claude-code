@@ -5,7 +5,7 @@
   "number": 5,
   "title": "5장. 잘되던 때로 돌아갈 곳을 만들어둡니다",
   "manuscript": "book/08-chapter-05.md",
-  "manuscript_sha256": "e049a07ef2c2cc59abde4cc230b13de1f4c75931cba352a66b7723a9a49d4c76",
+  "manuscript_sha256": "e36305a2c221f6a5f2f6d15a5bbcc09eaa0f6ea3196a6267fcb0054021b351bc",
   "outcome": "최근 변경을 되돌리고 검증한 상태를 Git과 GitHub에 보관합니다.",
   "project": "movie-report",
   "start_state": "4장의 규칙과 정상 보고서·Test가 있습니다.",
