@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 17,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "33a64c8246802601dc8fb9bca0edcd66dec967692900013c9d260f0f6dceb7d5",
+  "manuscript_sha256": "0514b1dc6d3b69ea7f431d9b7b3847a02601ea91dd2824f8a93eccbe8199f4bd",
   "entries": [
     {
       "id": "P15-01",
@@ -57,7 +57,7 @@
       "kind": "main",
       "when": "Simulator 설치·실행",
       "before": "앱 Build와 공식 Simulator 준비 확인.",
-      "after": "실제 첫 화면·서버 자료와 독자의 확인 흐름",
+      "after": "실제 첫 화면·서버 자료와 독자의 확인 흐름. 공시에 요청 한도(020) 안내가 나오면 반복해서 누르지 않습니다. 시세와 차트를 먼저 확인하고, 공시와 브리핑은 한도가 풀린 뒤 확인합니다. 목록 줄은 글자가 없는 빈 곳도 눌러 봅니다. 기기의 글자 크기를 키워 차트와 목록의 글자가 겹치지 않는지도 봅니다.",
       "objective_ids": [
         "develop-ch15-g02",
         "develop-ch15-g04"

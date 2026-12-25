@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 19,
   "project": "ai-shorts-maker",
-  "manuscript_sha256": "335e511b821933ffa3bb2d3aa3d856018d0ebed49ef4265d82f1b344dace0a6d",
+  "manuscript_sha256": "0c7ed5281622f931e240185bb8d593b21bad4a94d0e17e9ad55a04a58877aa34",
   "entries": [
     {
       "id": "P17-01",
@@ -57,7 +57,7 @@
       "kind": "main",
       "when": "먼저 현재 Flow의 선택지를 확인합니다 단계에서 앞 단계의 실제 결과를 확인한 뒤",
       "before": "Code 탭 AI: 공식 자료를 조사하고 독자가 실제 계정 메뉴와 대조한다. Flow 생성창에 넣는 요청이 아니다.",
-      "after": "실제 산출물·미확인·다음 인계를 구분한다. Flow 명령은 사용자가 실제 참조를 선택한 뒤 입력한다.",
+      "after": "실제 산출물·미확인·다음 인계를 구분한다. Flow 명령은 사용자가 실제 참조를 선택한 뒤 입력한다. 남은 크레딧과 영상 1개에 드는 크레딧을 확인하고 만들 개수를 곱해 봅니다. 부족하면 해상도, 길이 순으로 낮추거나 여러 날로 나눠 만듭니다.",
       "objective_ids": [
         "develop-ch17-p5-01"
       ]
@@ -156,7 +156,7 @@
       "id": "P17-07",
       "source": "prompts.md",
       "block_index": 8,
-      "sha256": "0e5a49916df622d0e9ca7586278e15af7f2e26652d38a7dbd58505d584c573de",
+      "sha256": "619f36c7206595f9ff002a47b3f396877da5ab89a229bcdfd2f51d33dcad3ab3",
       "title": "두 원화가 비슷해도 한 번에 이어지지는 않습니다",
       "target": "coding-assistant",
       "kind": "main",
@@ -191,7 +191,7 @@
       "target": "service-chat",
       "kind": "main",
       "when": "카메라는 빨리 지나간 뒤 멈춰 볼 시간을 줍니다 단계에서 앞 단계의 실제 결과를 확인한 뒤",
-      "before": "Google Flow: 현재 프로젝트와 실제 입력·선택·자산을 확인한다. 유료 생성은 독자가 승인한 범위에서만 진행한다.",
+      "before": "Google Flow: 현재 프로젝트와 실제 입력·선택·자산을 확인한다. 유료 생성은 독자가 승인한 범위에서만 진행한다. 생성 버튼을 누르기 전에 프레임 모드, 9:16 비율, 시작 이미지가 들어갔는지 확인합니다.",
       "after": "실제 산출물·미확인·다음 인계를 구분한다. Flow 명령은 사용자가 실제 참조를 선택한 뒤 입력한다.",
       "objective_ids": [
         "develop-ch17-p5-05"

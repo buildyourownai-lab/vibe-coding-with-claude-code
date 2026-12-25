@@ -98,6 +98,7 @@ book-shorts-plan의 '조사'를 실행해줘.
 - The Byzantine Legacy, Galata와 Galata Tower: https://www.thebyzantinelegacy.com/galata 및 https://www.thebyzantinelegacy.com/galata-tower
 - 튀르키예 문화 포털, 아야소피아: https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/ayasofya-muzesi
 - 튀르키예 문화 포털, 술탄아흐메트 모스크: https://www.kulturportali.gov.tr/turkiye/istanbul/gezilecekyer/sultanahmet-camii
+  1453년 화면에 넣지 않을 후대 건물을 가려내기 위한 자료로 사용해.
 
 출처와 조회일, 확보 가능한 원문 또는 발췌를 프로젝트에 보존하고 출처와표현한계.md를 작성해. 아직 장면 생성 명령은 만들지 말고 조사 결과에서 멈춰줘.
 ~~~

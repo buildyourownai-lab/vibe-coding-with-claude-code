@@ -93,6 +93,8 @@ Workers에서 웹 Worker가 국토교통부를 조회하고, Kakao 조회는 공
 실행 중 Secret에서 읽고, 내부 Worker에는 Kakao 인증 정보를 비공개로 전달해줘.
 Kakao 외부 호출은 Workers의 현재 요청·실행 한도에 맞춰 묶어 처리해줘.
 배포 명령은 내부 Worker를 먼저 올리고 웹 Worker를 올리게 해줘.
+Cloudflare의 Git 자동 빌드에서도 내부 Worker 이름이 웹 Worker 이름으로 바뀌지 않게,
+내부 Worker를 배포할 때는 WRANGLER_CI_OVERRIDE_NAME과 WRANGLER_CI_MATCH_TAG를 적용하지 않게 해줘.
 로컬 Node 실행 경로와 검색 규칙은 유지해줘.
 
 설정에 다른 사람의 계정 ID나 도메인을 복사하지 말고, 내 계정과 프로젝트에

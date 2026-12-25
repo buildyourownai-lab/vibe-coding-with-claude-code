@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 18,
   "project": "ai-shorts-maker",
-  "manuscript_sha256": "2989f08cc6cf614929e989bf3eb1013e14501c438cd8512cb5839f234b44a0ed",
+  "manuscript_sha256": "66db85c47f24407144a7a638b320d80b98ef9f228b01d742748b8ebad862876b",
   "entries": [
     {
       "id": "P16-01",
@@ -66,7 +66,7 @@
       "id": "P16-04",
       "source": "prompts.md",
       "block_index": 5,
-      "sha256": "37054f0b3231f4df79aabc4376acaf0371a8e432edbcd52014e83eefd790bf46",
+      "sha256": "e831fdc746d617dd6167f742bb1e75bdbbce711862f81048617b51e351ed7cc7",
       "title": "사실을 화면의 조건으로 바꿉니다",
       "target": "coding-assistant",
       "kind": "main",
