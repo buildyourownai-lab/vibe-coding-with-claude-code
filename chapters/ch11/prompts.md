@@ -184,7 +184,10 @@ Workers에서는 금융위원회와 OpenDART를 요청할 때 `cache: "no-store"
 
 두 Worker의 빌드와 미리보기 명령은 각각 `npm run build:cloudflare`와
 `npm run preview:cloudflare`로 맞춰줘. `npm run deploy:cloudflare` 한
-번으로 내부 Worker를 먼저 올리고 웹 Worker를 올리게 해줘. 다른 프로젝트의
+번으로 내부 Worker를 먼저 올리고 웹 Worker를 올리게 해줘.
+Cloudflare의 Git 자동 빌드에서도 내부 Worker 이름이 웹 Worker 이름으로 바뀌지 않게,
+내부 Worker를 배포할 때는 WRANGLER_CI_OVERRIDE_NAME과 WRANGLER_CI_MATCH_TAG를 적용하지 않게 해줘.
+다른 프로젝트의
 계정 ID나 도메인을 그대로 복사하지 마.
 
 금융위원회·OpenDART·Gemini 키는 웹 Worker의 Secret에서 읽어줘.

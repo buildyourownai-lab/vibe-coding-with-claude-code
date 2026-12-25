@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 11,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "253602bde66f7d4e270262974497ab3520be29ad307d7c6cff724a3ba3754a55",
+  "manuscript_sha256": "de6c8ae07daccb91e5689e67fe8269703fb6ae66d3a524153856460bcbe308d3",
   "entries": [
     {
       "id": "P11-01",
@@ -159,7 +159,7 @@
       "id": "P11-11",
       "source": "prompts.md",
       "block_index": 11,
-      "sha256": "9c3988fbfef66a95d7a8313d8056e57a547f5f608d84ded8f0a85ad69cfdbfbc",
+      "sha256": "49ba02570fb06c338d6ec88a7c21177d9018a7e68b20ed643c13dbac2a1eae59",
       "title": "Cloudflare에 배포할 준비를 합니다",
       "target": "coding-assistant",
       "kind": "main",
@@ -180,7 +180,7 @@
       "kind": "main",
       "when": "Production 전체 흐름 검증",
       "before": "두 Worker가 승인된 대상에 배포됐고 웹 Worker에 필요한 값이 등록됐는지 확인합니다.",
-      "after": "운영 HTTPS 주소에서 최초 진입과 새로고침 후 시장이 보이는지 확인합니다. 상세의 전체 보기, 두 페이지 이상인 공시 유형과 다음 페이지를 눌러 주소와 목록을 확인하고, 브리핑·근거와 두 Worker 기록을 확인합니다.",
+      "after": "운영 HTTPS 주소에서 최초 진입과 새로고침 후 시장이 보이는지 확인합니다. 상세의 전체 보기, 두 페이지 이상인 공시 유형과 다음 페이지를 눌러 주소와 목록을 확인하고, 브리핑·근거와 두 Worker 기록을 확인합니다. 배포 뒤에도 웹 Worker와 내부 Worker가 각각 원래 이름으로 남아 있는지 확인합니다.",
       "objective_ids": [
         "ch11-g07"
       ]
