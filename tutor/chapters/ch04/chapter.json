@@ -5,7 +5,7 @@
   "number": 4,
   "title": "4장. 같은 실수는 두 번 하지 않게 합니다",
   "manuscript": "book/07-chapter-04.md",
-  "manuscript_sha256": "c96e194c9f02e702179e987aff27c2300bcc7e78ca3493164e1a3f44165ba9a6",
+  "manuscript_sha256": "f2b08b0fcdffe9fc291b347d66cf0e89fab9b3bd4e8e0f096523c190060ef85b",
   "outcome": "좋은 작업 방식을 공통 규칙과 프로젝트 규칙으로 나누어 남깁니다.",
   "project": "movie-report",
   "start_state": "3장의 수정과 회귀 확인을 마쳤습니다.",
