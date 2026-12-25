@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 17,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "0514b1dc6d3b69ea7f431d9b7b3847a02601ea91dd2824f8a93eccbe8199f4bd",
+  "manuscript_sha256": "ab5b496e7967e1adcd52811abde7f0360ece92de04569a05c932a7c9851ccf2b",
   "entries": [
     {
       "id": "P15-01",
@@ -21,7 +21,7 @@
       "id": "P15-02",
       "source": "prompts.md",
       "block_index": 2,
-      "sha256": "b67408282724a5ba9028b7cdf9619e9119fa0c9d56d7631cde5cc4d1bb429fc1",
+      "sha256": "de8d051723d32521add57892a312a05bb363997f299352940b347c8a3635384b",
       "title": "Xcode와 Simulator를 공식 경로로 준비합니다",
       "target": "coding-assistant",
       "kind": "main",

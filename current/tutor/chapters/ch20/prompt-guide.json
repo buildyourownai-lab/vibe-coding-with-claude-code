@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 20,
   "project": "ai-shorts-maker",
-  "manuscript_sha256": "f77dc257a381e29011e90a7d97d89fd4a47ab048525bd451ddb10f63a8338c31",
+  "manuscript_sha256": "5ff038dfa1e77d26b8b9f918e3eeeae86a0dddc93e72a2d9b842ae096715f7b2",
   "entries": [
     {
       "id": "P18-01",
@@ -126,7 +126,7 @@
       "id": "P18-09",
       "source": "prompts.md",
       "block_index": 9,
-      "sha256": "eccdef84d1507190a0fa92fc06e76ebdc15754acdd082ff296a0f98a0f13665f",
+      "sha256": "0ca2ad2d190dadf73bc4c11e6f1af9d8958a87f500dbd831bb695168b0af5cc8",
       "title": "채택한 소리를 보존하며 합성합니다",
       "target": "coding-assistant",
       "kind": "main",

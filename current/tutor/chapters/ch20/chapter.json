@@ -14,7 +14,7 @@
     "new_ui_in_this_chapter": false
   },
   "title": "20장. 음성·음향·자막을 합쳐 영상을 완성합니다",
-  "manuscript_sha256": "f77dc257a381e29011e90a7d97d89fd4a47ab048525bd451ddb10f63a8338c31",
+  "manuscript_sha256": "5ff038dfa1e77d26b8b9f918e3eeeae86a0dddc93e72a2d9b842ae096715f7b2",
   "outcome": "선택한 언어의 음성·음향·동적 자막을 합성한 MP4와 편집 소스, 표지·게시 자료를 완성합니다. 실제 업로드는 별도 선택입니다.",
   "start_state": "원본 클립, 무음 러프컷, 실제 사용 구간표, 장면별 사건과 근거, 남은 문제 기록.",
   "previously_completed_features": "19장의 독자 제작 스킬·채택 원화와 영상·러프컷",

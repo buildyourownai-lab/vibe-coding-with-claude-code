@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 2,
   "project": "movie-report",
-  "manuscript_sha256": "d16a954ef83fe9950149eb13e4a0c463d19e15d453d5cfb14b2873caba5c3fbb",
+  "manuscript_sha256": "1dac7dfddbe2a6dbf46e2516273e3a4ef408db1c1e3ca3bd99cf47dd343315c0",
   "entries": [
     {
       "id": "P02-01",
@@ -62,7 +62,7 @@
       "target": "coding-assistant",
       "kind": "main",
       "when": "만든 영화 보고서 Test를 다시 실행하고 반복 실행 허용 범위를 익힐 때",
-      "before": "기존 Test의 첫 실행 결과를 확인합니다. 승인 화면이 나오면 명령의 대상과 범위를 살피고 필요하면 Ctrl+E로 설명을 읽습니다.",
+      "before": "기존 Test의 첫 실행 결과를 확인합니다. 승인 창에서 명령의 대상과 범위를 살핍니다. 뜻이 불분명하면 승인을 보류하고 설명을 요청합니다.",
       "after": "같은 Test의 결과와 허용 규칙을 확인합니다. 본문에서 같은 요청을 다시 보내는 연습은 완료 단계의 무단 반복과 구분하며 독자가 선택한 재실행만 수행합니다.",
       "objective_ids": [
         "ch02-g05",
@@ -104,7 +104,7 @@
       "target": "coding-assistant",
       "kind": "main",
       "when": "큰 변경을 실행하지 않고 계획만 보는 연습을 할 때",
-      "before": "독자가 입력창에서 Plan mode로 바꿨는지 확인합니다. 이번 장은 요약본·상세본 분리를 실제 구현하는 단계가 아닙니다.",
+      "before": "Code 탭의 모드 메뉴에서 계획(Plan)을 고릅니다. 계획을 검토한 뒤 수동(Manual)으로 돌아갑니다. 이번 장은 요약본·상세본 분리를 실제 구현하는 단계가 아닙니다.",
       "after": "영향 파일·순서·Test·위험을 담은 계획만 확인하고 파일은 수정하지 않습니다.",
       "objective_ids": [
         "ch02-g06"

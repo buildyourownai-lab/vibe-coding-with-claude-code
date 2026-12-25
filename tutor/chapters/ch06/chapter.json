@@ -5,7 +5,7 @@
   "number": 6,
   "title": "6장. 아파트 실거래가와 위치 정보를 가져옵니다",
   "manuscript": "book/10-chapter-06.md",
-  "manuscript_sha256": "fdf482783325aa1d163265d8530f735c535ef6f7fe652a98291b8e4f56ea9a6f",
+  "manuscript_sha256": "74976582837d17ebcf4820bef165de8f3c50cce2c0fd2de86a9b9c75fbb823a6",
   "outcome": "국토교통부 실거래와 Kakao 위치 자료를 프로젝트에서 가져옵니다.",
   "project": "apartment-explorer",
   "start_state": "준비편에서 만든 apartment-explorer로 Code 작업 폴더를 확인합니다. 다르면 지원되는 앱에서 같은 대화의 폴더를 전환합니다. 영화 보고서 프로젝트는 보존합니다.",

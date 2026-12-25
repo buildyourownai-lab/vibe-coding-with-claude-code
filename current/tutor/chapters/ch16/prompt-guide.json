@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 16,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "01131cf5ba279990dc134931d5d102becee53c6fe94c11d8c052fbeb073e5133",
+  "manuscript_sha256": "a1878f863d90362e74da0df30bae5c983e903c53559313830ab9715b3ef3bea8",
   "entries": [
     {
       "id": "P14-01",
@@ -145,7 +145,7 @@
       "source": "prompts.md",
       "block_index": 10,
       "sha256": "e1f34d31b17f39f406741070b1d300e2db9315a727ef1bac70c27f5c2c53244f",
-      "title": "실제 Android 앱에서 서비스를 끝까지 사용했습니다",
+      "title": "Android 에뮬레이터에서 확인한 기능을 정리합니다",
       "target": "coding-assistant",
       "kind": "tutor",
       "when": "이번 장 완료 조건을 확인할 때",
