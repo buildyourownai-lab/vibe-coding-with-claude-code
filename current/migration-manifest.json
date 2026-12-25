@@ -502,18 +502,18 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
-    "fixed_revision": "ead7955a2825287b02fa3e20786a18440d8f150b",
+    "fixed_revision": "aa0c6d8e10a3e76ba4e9958da00175e689aeaa08",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "fd4bf110d162010b843114f2227947fd6f56b8bb",
+    "previous_fixed_revision": "ead7955a2825287b02fa3e20786a18440d8f150b",
     "authorized_delta_chapters": [
-      11
+      5
     ],
     "initial_legacy_provenance_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
-    "revision_reason": "Pin the Chapter 11 Git build Worker names and post-deploy check."
+    "revision_reason": "Pin the Chapter 5 rewind controls and reader step."
   },
   "part_source_mapping": "part-sources.json"
 }
