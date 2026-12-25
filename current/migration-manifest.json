@@ -502,18 +502,19 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
-    "fixed_revision": "ede38b3e50821a9f2051c90c081d3530ca8404fe",
+    "fixed_revision": "fd4bf110d162010b843114f2227947fd6f56b8bb",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "d22d84776621617d66e835772ff5d4558d8a331c",
+    "previous_fixed_revision": "ede38b3e50821a9f2051c90c081d3530ca8404fe",
     "authorized_delta_chapters": [
-      12
+      8,
+      11
     ],
     "initial_legacy_provenance_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
-    "revision_reason": "Pin Chapter 12 default first-briefing request prevention and verification."
+    "revision_reason": "Pin the verified Chapter 8 Worker naming and Chapter 11 local OpenDART TLS guidance."
   },
   "part_source_mapping": "part-sources.json"
 }
