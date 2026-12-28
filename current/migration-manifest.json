@@ -502,29 +502,19 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
-    "fixed_revision": "1cb988fbb12b24b2daba13bf2f96facd476cb35c",
+    "fixed_revision": "f6a19d3ab08a8914cb6d802496011b86640fd108",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "2acadf6fd9b6358c7ec121c8999cc669a336278c",
+    "previous_fixed_revision": "1cb988fbb12b24b2daba13bf2f96facd476cb35c",
     "authorized_delta_chapters": [
-      1,
-      2,
-      3,
-      4,
       5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
+      6
     ],
     "initial_legacy_provenance_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
-    "revision_reason": "Windows practice corrections, reader guidance and manuscript digests. No execution results inherited."
+    "revision_reason": "Match the four chapter 5 and 6 request titles to the manuscript."
   },
   "part_source_mapping": "part-sources.json"
 }
