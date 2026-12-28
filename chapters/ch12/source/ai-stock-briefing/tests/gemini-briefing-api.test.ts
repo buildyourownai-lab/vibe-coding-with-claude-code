@@ -127,6 +127,9 @@ describe("callGemini의 정상 경로 (generateStockBriefing을 통해 확인)",
     expect(body.generationConfig.responseSchema.required).toContain("headline");
     expect(body.generationConfig.responseSchema.properties.headline.description).toContain("숫자");
     expect(body.contents[0].parts[0].text).toMatch(/headline.*숫자.*말 것/);
+    const limits = body.generationConfig.responseSchema.properties.unknowns.items.properties.evidenceIds;
+    expect(limits.items.enum).toEqual(["LIMITS"]);
+    expect(limits.maxItems).toBe(1);
     expect(body.generationConfig.responseSchema.required).toContain("unknowns");
     // 키는 헤더로만 보내고, URL 쿼리스트링에는 넣지 않는다(로그에 남지
     // 않게 하려는 조치) — x-goog-api-key로만 전달된다.
@@ -255,6 +258,10 @@ describe("구조화 브리핑의 근거 계약 경계", () => {
   }
 
   it("알 수 없는 evidence ID와 추가 속성을 거부한다", async () => {
+    const wrongLimit = structuredClone(structuredBriefing);
+    wrongLimit.unknowns[0].evidenceIds = ["STOCK_QUOTE"];
+    await expect(generateFrom(wrongLimit)).rejects.toThrow(/근거가 올바르지/);
+
     const unknownId = structuredClone(structuredBriefing);
     unknownId.marketContext[0].evidenceIds = ["NOT_ALLOWED"];
     await expect(generateFrom(unknownId)).rejects.toThrow(/근거가 올바르지/);

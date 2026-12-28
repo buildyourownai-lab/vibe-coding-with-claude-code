@@ -116,7 +116,19 @@ const BRIEFING_RESPONSE_SCHEMA = {
     marketContext: ITEM_ARRAY_SCHEMA,
     priceContext: ITEM_ARRAY_SCHEMA,
     filingContext: ITEM_ARRAY_SCHEMA,
-    unknowns: ITEM_ARRAY_SCHEMA,
+    unknowns: {
+      ...ITEM_ARRAY_SCHEMA,
+      items: {
+        ...ITEM_SCHEMA,
+        properties: {
+          ...ITEM_SCHEMA.properties,
+          evidenceIds: {
+            type: "ARRAY", minItems: 1, maxItems: 1,
+            items: { type: "STRING", enum: ["LIMITS"] },
+          },
+        },
+      },
+    },
   },
   required: ["headline", "highlights", "marketContext", "priceContext", "filingContext", "unknowns"],
 };
@@ -151,7 +163,7 @@ export function buildPrompt(packet: EvidencePacket): string {
 - 공시는 제목과 제출인만 제공된 것이다. 제목만으로 공시 내용 전체를 판단하거나 추측해서 설명하지 말 것 — 제목을 그대로 옮기고, 자세한 내용이 필요하면 DART 원문을 봐야 한다고 안내할 것.
 - headline은 종목과 주제를 담은 짧은 한국어 제목으로 쓰고 날짜·금액·비율·종목코드 등 숫자를 넣지 말 것.
 - 각 text에는 그 항목의 evidenceIds로 직접 인용한 관찰에 적힌 숫자만 쓸 것. 날짜와 부호, 소수점, 단위를 그대로 옮기고 기간을 임의로 요약하지 말 것.
-- 날짜를 밝힐 때는 해당 날짜가 있는 관찰 ID도 함께 인용할 것. unknowns는 LIMITS를 인용할 것.
+- 날짜를 밝힐 때는 해당 날짜가 있는 관찰 ID도 함께 인용할 것. unknowns의 각 항목에는 "evidenceIds":["LIMITS"]만 사용할 것.
 - highlights에는 가장 중요한 사실 2~3개를 숫자 없이 쉬운 말로 요약할 것. 방향과 비교의 의미를 쓰고 수치는 아래 세부 설명에만 넣을 것.
 - "최근 1년", "12월", "약 2배"처럼 관찰에 없는 숫자를 추가하지 말 것. "조회 기간", "기준일"처럼 표현할 것.
 - marketContext는 지수별 등락률과 비교 결과를 사용하고 차이의 부호를 바꾸지 말 것. priceContext는 STOCK_QUOTE, PRICE_PERIOD, PRICE_RANGE의 문장을 각각 해당 ID와 함께 사용할 것.
@@ -238,7 +250,7 @@ function validateItems(value: unknown, label: string, allowed: Set<string>, evid
   if (!Array.isArray(value) || value.length < min || value.length > 3) throw new Error(`${label} 항목 수가 올바르지 않습니다.`);
   return value.map((raw, index) => {
     if (!isRecord(raw) || Object.keys(raw).some((key) => !["text","evidenceIds"].includes(key)) || typeof raw.text !== "string" || raw.text.trim().length < 2 || raw.text.length > 240 || !Array.isArray(raw.evidenceIds)) throw new Error(`${label} ${index+1} 형식이 올바르지 않습니다.`);
-    if (raw.evidenceIds.length < 1 || raw.evidenceIds.length > 4) throw new Error(`${label} ${index+1} 근거가 올바르지 않습니다.`);
+    if (raw.evidenceIds.length < 1 || raw.evidenceIds.length > (label === "알 수 없는 것" ? 1 : 4)) throw new Error(`${label} ${index+1} 근거가 올바르지 않습니다.`);
     const ids = [...new Set(raw.evidenceIds)];
     if (ids.some((id) => typeof id !== "string" || !allowed.has(id))) throw new Error(`${label} ${index+1} 근거가 올바르지 않습니다.`);
     const numericEvidence = ids.map((id) => evidence.get(String(id)) ?? "").join("\n");
@@ -262,7 +274,7 @@ function parseStructuredBriefing(raw: string, packet: EvidencePacket): Structure
   if (FORBIDDEN.test(parsed.headline) || CAUSAL.test(parsed.headline)) throw new Error("Gemini 브리핑 제목에 금지 표현이 있습니다.");
   const evidence = new Map(packet.observations.map((item) => [item.id, item.text])); evidence.set("LIMITS", packet.limits.join("\n"));
   const allowed = new Set([...evidence.keys()]);
-  return { headline: parsed.headline.trim(), highlights: validateItems(parsed.highlights,"핵심 브리핑",allowed,evidence,2), marketContext: validateItems(parsed.marketContext,"시장 설명",allowed,evidence), priceContext: validateItems(parsed.priceContext,"가격 설명",allowed,evidence), filingContext: validateItems(parsed.filingContext,"공시 설명",allowed,evidence), unknowns: validateItems(parsed.unknowns,"알 수 없는 것",allowed,evidence) };
+  return { headline: parsed.headline.trim(), highlights: validateItems(parsed.highlights,"핵심 브리핑",allowed,evidence,2), marketContext: validateItems(parsed.marketContext,"시장 설명",allowed,evidence), priceContext: validateItems(parsed.priceContext,"가격 설명",allowed,evidence), filingContext: validateItems(parsed.filingContext,"공시 설명",allowed,evidence), unknowns: validateItems(parsed.unknowns,"알 수 없는 것",new Set(["LIMITS"]),evidence) };
 }
 
 export function briefingText(briefing: StructuredBriefing): string {
