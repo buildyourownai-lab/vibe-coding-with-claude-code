@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 11,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "ec1ae5ca610043af70f581513ecf46c40b3bf96661841829d1d0a46abd6bf636",
+  "manuscript_sha256": "17c0e5bd5cef257855757453808d44d4b52e6a6429654b5aa53870d0071af309",
   "entries": [
     {
       "id": "P11-01",
@@ -159,7 +159,7 @@
       "id": "P11-11",
       "source": "prompts.md",
       "block_index": 11,
-      "sha256": "49ba02570fb06c338d6ec88a7c21177d9018a7e68b20ed643c13dbac2a1eae59",
+      "sha256": "6caafe68a15ae5c6f8571d062c4e0769020403ff64debea5653929dffcef3edc",
       "title": "Cloudflare에 배포할 준비를 합니다",
       "target": "coding-assistant",
       "kind": "main",
@@ -174,7 +174,7 @@
       "id": "P11-12",
       "source": "prompts.md",
       "block_index": 12,
-      "sha256": "1269b1e322851d3e5595294743b6de9c1ae6cfefed6fc1f5120d9f313d58a156",
+      "sha256": "97564009a39e86f658eeafc4c383a437c72206a9258d618109d97675421e7b7a",
       "title": "실제 주소에서 처음부터 다시 확인합니다",
       "target": "coding-assistant",
       "kind": "main",

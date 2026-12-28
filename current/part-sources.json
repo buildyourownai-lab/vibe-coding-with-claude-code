@@ -21,7 +21,7 @@
       "part": 2,
       "manuscript": "book/part-02.md",
       "title": "PART 2. AI로 부동산을 분석합니다",
-      "manuscript_sha256": "9d08d047c10db2634a9a19566399ede27afb69d27e1c143330ba3a83ef53a34a",
+      "manuscript_sha256": "8d051d3f4febbd59dfe92b30ec3a23e0f9a611efe57ead4f56e5b9f721f0ca68",
       "chapters": [
         6,
         7,
@@ -32,7 +32,7 @@
       "part": 3,
       "manuscript": "book/part-03.md",
       "title": "PART 3. 내 주식서비스가 자료를 보여 주고 질문에 답합니다",
-      "manuscript_sha256": "3f4ce560555a70cd4c537a43845fe77b6be9e553339e938541ba0d309807e183",
+      "manuscript_sha256": "151290470f6b29612ade563dffdb5eef08993d390a6eec263296b0da8c5ae72b",
       "chapters": [
         9,
         10,
@@ -46,7 +46,7 @@
       "part": 4,
       "manuscript": "book/part-04.md",
       "title": "PART 4. 만든 웹서비스를 Android와 iPhone 앱으로 확장합니다",
-      "manuscript_sha256": "231ee47300f15095b71abd819b3a4cb9643872a46ac47b1d1a940157a61ee773",
+      "manuscript_sha256": "11edba502c9f5b5655fb30661efdcddef8ae833631ec57c8214177ba2347e457",
       "chapters": [
         15,
         16,

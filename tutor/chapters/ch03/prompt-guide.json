@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 3,
   "project": "movie-report",
-  "manuscript_sha256": "de76559bbc95d233984010753833ed382a0e131c15af92bb4a5e59d4da8ba0cf",
+  "manuscript_sha256": "3707a3603640a456b6045f43bc1c5ab29012cf77da8be82ebf4fbf01a6a82319",
   "entries": [
     {
       "id": "P03-01",
@@ -84,7 +84,7 @@
       "source": "prompts.md",
       "block_index": 6,
       "sha256": "d42011129bf1d61ddb2727d8c6d6fc7f40c9c8006a6c19f57d1cf9baf99a866d",
-      "title": "확인된 원인만 고치고 전체 Test를 다시 실행합니다",
+      "title": "확인된 원인만 고치고 전체 테스트를 다시 실행합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "요약 총 관객수의 계산 범위가 원인으로 확인된 뒤 고칠 때",

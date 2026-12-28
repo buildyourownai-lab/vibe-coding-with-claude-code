@@ -177,6 +177,12 @@ Gemini 브리핑을 담당하고, 시세·공시로 브리핑 근거를 준비�
 `cacheComponents`와 `partialPrefetching`이 켜져 있으면 두 설정을
 제거해줘. `partialPrefetching`은 `cacheComponents`에 의존해.
 
+두 Worker에서 금융위원회와 OpenDART에 요청을 보낼 때 이 앱을 나타내는
+User-Agent 헤더를 직접 넣어줘. 시험 요청에 헤더가 붙는지도 확인해줘.
+두 Worker의 Wrangler 설정에서 placement.region을 aws:ap-northeast-2로 지정해줘.
+빌드 산출물인 `.open-next/**`와 내부 Worker 폴더까지 포함한 `**/.wrangler/**`는
+lint 검사에서 제외해줘.
+
 Workers에서는 금융위원회와 OpenDART를 요청할 때 `cache: "no-store"`를
 써서 OpenNext의 읽기 전용 정적 캐시에 API 응답을 쓰지 않게 해줘.
 웹 Worker와 내부 Worker에 적용하고, 로컬 Node에서는 기존 Next.js 캐시
@@ -187,8 +193,7 @@ Workers에서는 금융위원회와 OpenDART를 요청할 때 `cache: "no-store"
 번으로 내부 Worker를 먼저 올리고 웹 Worker를 올리게 해줘.
 Cloudflare의 Git 자동 빌드에서도 내부 Worker 이름이 웹 Worker 이름으로 바뀌지 않게,
 내부 Worker를 배포할 때는 WRANGLER_CI_OVERRIDE_NAME과 WRANGLER_CI_MATCH_TAG를 적용하지 않게 해줘.
-다른 프로젝트의
-계정 ID나 도메인을 그대로 복사하지 마.
+다른 프로젝트의 계정 ID나 도메인을 그대로 복사하지 마.
 
 금융위원회·OpenDART·Gemini 키는 웹 Worker의 Secret에서 읽어줘.
 내부 Worker에는 근거를 준비하는 데 필요한 인증 정보만 비공개 연결로
@@ -223,8 +228,9 @@ Worker가 근거를 준비하는지도 배포 기록과 Worker의 실행 기록�
 OpenDART 공식 유형에서 다음 페이지 링크를 눌러 주소와 목록을 확인해줘.
 차트 공시 마커, DART 원문, AI 브리핑과 근거·출처도 확인해줘.
 실패하면 주소와 시각, 화면의 오류를 같은 요청의 Worker 기록과 대조해줘.
-브리핑은 두 Worker에서 요청 시각과 경로를 맞춰 확인하고, 기록이 없으면
-미확인으로 남겨줘.
+브리핑은 두 Worker에서 요청 시각과 경로를 맞춰 확인해줘.
+각 Worker의 요청별 CPU 시간을 플랜 한도와 비교해줘.
+실측 기록이 없으면 미확인으로 남겨줘.
 
 기존 Test와 lint, Cloudflare build도 확인해줘. 별도 Secret 스캔은 실행하지 마.
 비밀값은 서버에서만 사용하고 브라우저 응답이나 오류에 내보내지 마.

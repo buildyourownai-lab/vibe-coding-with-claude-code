@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 2,
   "project": "movie-report",
-  "manuscript_sha256": "6bc85959a1cba393bda915a14a38f13b8ec8a155662c9ef1de2db861fc5747c9",
+  "manuscript_sha256": "9dc684a9719992a92f2420091aa0e05cf499108aea66c816849ccf01da5e76c7",
   "entries": [
     {
       "id": "P02-01",
@@ -58,7 +58,7 @@
       "source": "prompts.md",
       "block_index": 4,
       "sha256": "4e5705037d9569cbb9834528126c0d8f7559aa0aa006b9a9914c7d9cc9a9b718",
-      "title": "같은 Test는 다음부터 바로 실행하게 합니다",
+      "title": "같은 테스트는 다음부터 바로 실행하게 합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "만든 영화 보고서 Test를 다시 실행하고 반복 실행 허용 범위를 익힐 때",

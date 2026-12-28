@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 9,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "7acba2a9d2643b3df4ef6282369179a83cbc03112d1c2c4e98a28c767100c1b2",
+  "manuscript_sha256": "ee054776c1a819b7ff8e2686f652b7f06d0720ad2df85f0d7a0baf4c8adcabdf",
   "entries": [
     {
       "id": "P09-01",
@@ -21,7 +21,7 @@
       "id": "P09-02",
       "source": "prompts.md",
       "block_index": 2,
-      "sha256": "0f61b797ffee04ecfc8825a84c5cb12cf6c6182b6dd95bd6d4e21f925ad19140",
+      "sha256": "254b705df369a644710d40b69308c0c836e8b5e9927f7611970ce3887fda1fac",
       "title": "새 프로젝트를 시작합니다",
       "target": "coding-assistant",
       "kind": "main",
@@ -67,7 +67,7 @@
       "id": "P09-05",
       "source": "prompts.md",
       "block_index": 5,
-      "sha256": "8d41d18b274fcb0f5a236ec2d9643bd7f6d2b5578f611e56ca750a4b1e14dab8",
+      "sha256": "68bb82ceaceec31ed83f660372a2ceb4f095e41dce2ff760df81b1ebee98d68f",
       "title": "오늘 날짜로 물었더니 아무것도 없습니다",
       "target": "coding-assistant",
       "kind": "main",

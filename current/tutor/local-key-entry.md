@@ -7,7 +7,7 @@
 1. 공식 체크섬과 일치하는 지원 파일을 재사용합니다. 이전 입력창에서 저장할 때 403이 났거나 지원 파일이 최신 체크섬과 다르면, Claude가 아래 공개 파일 두 개를 임시 작업 폴더에 직접 받고 새 입력창을 엽니다. 지원 파일이 처음 필요한 경우에도 같은 방법으로 받습니다. 다운로드는 macOS의 `curl -fL` 또는 Windows의 `curl.exe -fL`을 사용할 수 있습니다. 공개 자료 다운로드를 독자의 별도 할 일로 돌리거나 “지원 파일 받아줘”를 다시 요구하지 않습니다. 파일 크기가 헤더에 없어도 정상 다운로드와 SHA-256을 확인하면 됩니다.
    - ZIP: https://www.studyailab.com/downloads/studyailab/studyailab-develop-support.zip
    - 체크섬: https://www.studyailab.com/downloads/studyailab/studyailab-develop-support.zip.sha256.json
-2. 완료된 다운로드의 SHA-256을 체크섬의 `archive_sha256`과 대조합니다. 일치하면 임시 폴더에 풀고 Python 3.9 이상에서 `python3 support/local-key-entry.py --chapter 06 --workspace <현재 실습 프로젝트 절대 경로>`를 백그라운드로 실행합니다. 현재 장 번호를 쓰고 Windows에서는 실제 확인한 Python 명령을 사용합니다. 작업 폴더는 `apartment-explorer` 또는 `ai-stock-briefing` 자체입니다.
+2. 완료된 다운로드의 SHA-256을 체크섬의 `archive_sha256`과 대조합니다. 일치하면 임시 폴더에 풀고 1장에서 준비한 Python 3.10 이상에서 `python3 support/local-key-entry.py --chapter 06 --workspace <현재 실습 프로젝트 절대 경로>`를 백그라운드로 실행합니다. 현재 장 번호를 쓰고 Windows에서는 실제 확인한 Python 명령을 사용합니다. 작업 폴더는 `apartment-explorer` 또는 `ai-stock-briefing` 자체입니다.
 3. 도구가 출력한 로컬 주소가 열리는지 먼저 확인합니다. 그 뒤 입력창을 열어 둔 사실과 필요한 키만 안내하고 **“계속”**을 기다립니다. 창 열기에 실패하면 같은 로컬 링크를 보여줍니다. 실제 다운로드나 실행이 실패한 경우에만 막힌 조치 하나를 안내합니다.
 
 - 6장은 실거래가 인증키와 Kakao REST API 키, 9장은 금융위원회 API용 공공데이터포털 키, 10장은 OpenDART 키, 11장은 Gemini 키, 12장은 Supabase Database URL과 Upstash REST URL·Token을 받습니다. 6장 실거래가 키는 `MOLIT_SERVICE_KEY`이고 `DATA_GO_KR_SERVICE_KEY`는 9장 금융위원회 키입니다. 두 프로젝트에 같은 변수명을 적용하지 않습니다. 기존 프로젝트 설정이 책과 다르면 프로젝트가 읽는 이름부터 확인해 맞춥니다.

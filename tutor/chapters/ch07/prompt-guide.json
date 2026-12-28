@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 7,
   "project": "apartment-explorer",
-  "manuscript_sha256": "66428691b399f77277d5afa522af9fa08ad625972b6bb09bf078d26e84534500",
+  "manuscript_sha256": "644688ea584ecb90baaae943b82505d2d50b339c3a965fcae6d42875937f800b",
   "entries": [
     {
       "id": "P07-01",
@@ -21,7 +21,7 @@
       "id": "P07-02",
       "source": "prompts.md",
       "block_index": 2,
-      "sha256": "ad9c49001d22b694751ef9d0eb4866e053c836e1e790fa9cfe7f17001baf0a96",
+      "sha256": "5d8d5a6a37a6b28c8f6e8b114a29792be39cbcacc83adbd5e804786a2db0e5b9",
       "title": "우리가 정한 대로 만들어달라고 합니다",
       "target": "coding-assistant",
       "kind": "main",
@@ -55,7 +55,7 @@
       "id": "P07-04",
       "source": "prompts.md",
       "block_index": 4,
-      "sha256": "2e41abbb13b3ad3e4b6968b7021670c17019bb6b4ef478b9842a1f4b5436d7b5",
+      "sha256": "20bf2045a72f005d3e2890aaab69b00fcd1e796a304254c075f6959f13704817",
       "title": "실제 조건으로 찾아봅니다",
       "target": "coding-assistant",
       "kind": "main",

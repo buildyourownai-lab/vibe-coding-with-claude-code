@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 10,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "4c970302f2062264c1e522b017c2938622b1d12f4e6ec53e4048fed027788bd2",
+  "manuscript_sha256": "d2b13e856acac8ea5917eb38f97dd184ce0e4fe64f0c7a5a481bd6212affa804",
   "entries": [
     {
       "id": "P10-01",
@@ -66,7 +66,7 @@
       "id": "P10-05",
       "source": "prompts.md",
       "block_index": 5,
-      "sha256": "77f2454be9e0f51e3ec430e4d70b381f2c034e82c02ad3960cbe598d34757c0a",
+      "sha256": "38ae8813111e8e8f4add16d7184a7cee460d38771cb922cbfc85e46308cfcb30",
       "title": "준비한 API Key로 공시를 연결합니다",
       "target": "coding-assistant",
       "kind": "main",

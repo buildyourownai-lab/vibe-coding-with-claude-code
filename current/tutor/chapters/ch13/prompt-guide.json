@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 13,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "60a7e11d35607e0882b66d0e1aa6d93f663f8529a343c2432d9de99562cd52a2",
+  "manuscript_sha256": "0b940f17dfd5f0145a233919a70b4c9eb8be7c2d9bcc91ead748f7b2edd21ca0",
   "entries": [
     {
       "id": "P21-01",
@@ -37,7 +37,7 @@
       "id": "P21-03",
       "source": "prompts.md",
       "block_index": 3,
-      "sha256": "69fc06fda23d9999cf742e706bc7820a9e4033d00f609900a4048e99e3fda861",
+      "sha256": "528d81ab56d050f6c2480d118d5710e768fb3642b1926171e82847d02d353226",
       "title": "메인에서 질문부터 시작하게 합니다",
       "target": "coding-assistant",
       "kind": "main",

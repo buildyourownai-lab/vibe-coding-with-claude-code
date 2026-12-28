@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 12,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "41be673756829018aa43ac8702b7e9b88686932449a1f81d2f1d2d4950518bdb",
+  "manuscript_sha256": "f473ca0b8b743475ebf6d00ca9de77f4e6a0784bb1cf2d3703dbbcd9847f533c",
   "entries": [
     {
       "id": "P12-01",
@@ -113,7 +113,7 @@
       "id": "P12-08",
       "source": "prompts.md",
       "block_index": 8,
-      "sha256": "c0d00bee664bdd34c80a5d3ed3f9a58810849056b3fade57e3b7921714571e79",
+      "sha256": "acd3e3e6c4017c992fa264f8706c46621204a952bc053e780316e504ef08d394",
       "title": "저장한 것을 실제로 다시 쓰는지 확인합니다",
       "target": "coding-assistant",
       "kind": "main",
@@ -144,7 +144,7 @@
       "id": "P12-10",
       "source": "prompts.md",
       "block_index": 10,
-      "sha256": "26a769f7a37aa770ba9b5c7dde6676595d9787769f94dd4fa4bc4b0c16b6d3b3",
+      "sha256": "ead4c10e4a6d642ce17137a11ad8fbe56e052cdc84b6c7925140f4aa49b7d107",
       "title": "이 상태를 기록하고 실제 주소에 반영합니다",
       "target": "coding-assistant",
       "kind": "main",
