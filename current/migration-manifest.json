@@ -502,20 +502,29 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
-    "fixed_revision": "2acadf6fd9b6358c7ec121c8999cc669a336278c",
+    "fixed_revision": "1cb988fbb12b24b2daba13bf2f96facd476cb35c",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "fa33d283302183cee0e0e0734d3d8a481b4a2a1a",
+    "previous_fixed_revision": "2acadf6fd9b6358c7ec121c8999cc669a336278c",
     "authorized_delta_chapters": [
+      1,
+      2,
+      3,
       4,
+      5,
+      6,
       7,
+      8,
+      9,
+      10,
+      11,
       12
     ],
     "initial_legacy_provenance_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
-    "revision_reason": "Refresh manuscript digests for the reviewed prose and captions. Prompt text and titles are unchanged."
+    "revision_reason": "Windows practice corrections, reader guidance and manuscript digests. No execution results inherited."
   },
   "part_source_mapping": "part-sources.json"
 }
