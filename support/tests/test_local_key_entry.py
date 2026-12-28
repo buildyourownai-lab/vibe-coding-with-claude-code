@@ -1,4 +1,5 @@
 import os
+import socket
 from pathlib import Path
 import re
 import subprocess
@@ -6,7 +7,7 @@ import sys
 import tempfile
 import unittest
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 SCRIPT = Path(__file__).resolve().parents[1] / "local-key-entry.py"
@@ -20,6 +21,18 @@ class LocalKeyEntryTest(unittest.TestCase):
         self.root.mkdir()
         subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
         (self.root / '.gitignore').write_text('.env*\n', encoding='utf-8')
+
+    def test_idle_browser_socket_does_not_block_form(self):
+        command = [sys.executable, str(SCRIPT), '--chapter', '06', '--workspace', str(self.root), '--no-browser']
+        with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as proc:
+            try:
+                url = proc.stdout.readline().strip()
+                with socket.create_connection(('127.0.0.1', urlsplit(url).port), timeout=3) as idle:
+                    idle.sendall(b'GET / HTTP/1.1\r\n')
+                    with urlopen(url, timeout=2) as response:
+                        self.assertEqual(response.status, 200)
+            finally:
+                proc.terminate()
 
     def test_form_uses_the_chapter_key_and_preserves_existing_values(self):
         settings = self.root / '.env.local'

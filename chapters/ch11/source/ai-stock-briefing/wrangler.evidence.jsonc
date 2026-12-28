@@ -1,5 +1,6 @@
 {
   "name": "book-stock-evidence",
+  "placement": { "region": "aws:ap-northeast-2" },
   "main": "cloudflare/briefing-evidence.ts",
   "compatibility_date": "2026-11-13",
   "compatibility_flags": [

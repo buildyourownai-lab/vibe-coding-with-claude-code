@@ -6,6 +6,7 @@ import { getDataGoKrServiceKey } from "./server-env";
 const NORMAL_RESULT_CODES = new Set(["00", "000"]);
 const MAX_ATTEMPTS = 3;
 const RETRYABLE_HTTP_STATUS = new Set([500, 502, 503, 504]);
+const headers = { "User-Agent": "BookStockBriefing/1.0" };
 const FSC_HOSTNAME = "apis.data.go.kr";
 const USE_NATIVE_FSC_HTTPS = process.env.FSC_NATIVE_HTTPS === "1";
 const fscHttpsAgent = new https.Agent({ family: 4, keepAlive: true, maxSockets: 1 });
@@ -29,7 +30,7 @@ function waitBeforeRetry(attempt: number): Promise<void> {
 
 function nativeHttpsFetch(url: string): Promise<Response> {
   return new Promise((resolve, reject) => {
-    const request = https.get(url, { agent: fscHttpsAgent, timeout: 45_000 }, (incoming) => {
+    const request = https.get(url, { headers, agent: fscHttpsAgent, timeout: 45_000 }, (incoming) => {
       const chunks: Buffer[] = [];
       incoming.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
       incoming.on("end", () => {
@@ -57,8 +58,8 @@ async function fetchWithStableTransport(url: string): Promise<Response> {
   }
   const signal = AbortSignal.timeout(45_000);
   return fetch(url, process.env.CLOUDFLARE_BRIEFING_EVIDENCE === "1"
-    ? { cache: "no-store", signal }
-    : { next: { revalidate: 600 }, signal });
+    ? { headers, cache: "no-store", signal }
+    : { headers, next: { revalidate: 600 }, signal });
 }
 
 function fetchFscInOrder(url: string): Promise<Response> {

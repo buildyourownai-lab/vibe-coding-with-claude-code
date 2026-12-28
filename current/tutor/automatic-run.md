@@ -1,6 +1,6 @@
 # 지금 위치에서 자동 실행
 
-기본은 책을 읽고 요청문을 하나씩 보내는 방식입니다. 준비편을 마친 뒤나 실습 도중 자동 진행을 선택할 수 있습니다. 준비편부터 시작한다면 [웹 준비편의 독립 요청문](https://www.studyailab.com/dev/start#automatic-environment)과 `guidance/automatic-environment.md`를 사용합니다.
+요청문은 하나씩 보냅니다. 자동 진행은 선택입니다. 준비편부터 시작한다면 [웹 준비편의 독립 요청문](https://www.studyailab.com/dev/start#automatic-environment)과 `guidance/automatic-environment.md`를 사용합니다.
 
 | 내가 보내는 말 | Claude가 멈출 위치 |
 | --- | --- |
@@ -38,6 +38,6 @@ Python을 아직 준비하지 않았다면 1장 공개 목록과 정본 요청�
 
 - 시작·범위 변경은 `python3 support/studyailab.py auto-start --bundle <manifest> --project <실습 상위 폴더> --chapter NN --mode chapter|part|book`을 사용합니다. 지정 장은 `--mode chapter --end-chapter N`, 지정 PART는 `--mode part --end-part N`을 사용합니다. 목표를 바꿀 때는 대기 중인 장 번호를 사용합니다. 첫 진입에서는 앞 단계의 실제 결과를 확인한 뒤 `--step <다음 단계 ID>`를 지정할 수 있습니다. 기존 자동 기록은 새 지원 도구로 실행하더라도 처음 고정한 manifest를 사용합니다.
 - 다시 시작할 때는 `python3 support/studyailab.py auto-status --bundle <manifest> --project <실습 상위 폴더>`로 대기 단계와 바뀌거나 없어진 결과물을 확인한 뒤 현재 작업 상태와 대조합니다.
-- 해당 단계의 결과는 실습 상위 폴더 아래에 비밀값을 가린 JSON으로 적고 `python3 support/studyailab.py auto-record --bundle <manifest> --project <실습 상위 폴더> --workspace <실제 Code 작업 폴더> --chapter NN --step <대기 중인 ID> --evidence <상위 폴더 기준 상대 경로>`로 남깁니다. 증거의 필드는 실제 관찰 결과인 `status`, `summary`와 필요한 경우 `runs`의 `command`·`exit_code`, `outputs`의 현재 작업 폴더 기준 상대 파일 경로입니다. `waiting`·`failed`는 같은 위치를 남기고, `skipped`는 실제 조건이 없는 선택 단계에 씁니다. 17장 P15-02에서 Mac을 쓸 수 없으면 책의 기준을 독자가 읽었다고 확인한 뒤 `reading-only`로 기록합니다.
+- 해당 단계의 결과는 실습 상위 폴더 아래에 비밀값을 가린 JSON으로 적고 `python3 support/studyailab.py auto-record --bundle <manifest> --project <실습 상위 폴더> --workspace <실제 Code 작업 폴더> --chapter NN --step <대기 중인 ID> --evidence <상위 폴더 기준 상대 경로>`로 남깁니다. 증거의 필드는 실제 관찰 결과인 `status`, `summary`와 필요한 경우 `runs`의 `command`·`exit_code`, `outputs`의 현재 작업 폴더 기준 상대 파일 경로입니다. `waiting`·`failed`는 같은 위치를 남기고, `skipped`는 실제 조건이 없는 선택 단계에 씁니다. R01-01은 독자가 명시적으로 미룰 때만 `deferred`로 진행하고 화면 미확인으로 남깁니다. 17장 P15-02에서 Mac을 쓸 수 없으면 책의 기준을 독자가 읽었다고 확인한 뒤 `reading-only`로 기록합니다.
 
-실습 상위 폴더의 `.studyailab/automatic-reports/`에서 장 번호별 보고서를 열 수 있습니다. `README.md`에는 장별 보고서 링크와 다시 시작할 위치가 나옵니다.
+`.studyailab/automatic-reports/README.md`에서 장별 보고서와 재개 위치를 확인합니다.

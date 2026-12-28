@@ -61,6 +61,34 @@ class AutomaticTests(unittest.TestCase):
             next_step = self.auto.status()["pending"]
             self.record("skipped" if next_step["kind"] == "conditional" else "confirmed")
 
+    def test_windows_receipt_does_not_relax_bundle_validation(self):
+        from studyailab import read_receipt
+        from studyailab_core.core import parse_json
+        path = self.root / "receipt.json"
+        for newline in (b"\n", b"\r\n"):
+            path.write_bytes(b'{"status":"confirmed"}' + newline)
+            self.assertEqual(read_receipt(self.root, path.name)["status"], "confirmed")
+        with self.assertRaises(Invalid):
+            parse_json(path.read_bytes())
+        for data in (b'{"a":1,"a":2}\r\n', b'{}\r'):
+            path.write_bytes(data)
+            with self.assertRaises(Invalid):
+                read_receipt(self.root, path.name)
+
+    def test_deferred_workbook_check_is_never_reported_as_confirmed(self):
+        self.auto.start("01", "part", "R01-01")
+        self.assertEqual(self.record("waiting")["pending"]["id"], "R01-01")
+        self.assertEqual(self.record("deferred")["pending"]["id"], "P01-02")
+        with self.assertRaises(Invalid):
+            self.record("deferred")
+        self.finish_chapter()
+        self.assertEqual(self.auto.status()["outcomes"]["01"], "deferred")
+        report = (self.root / ".studyailab/automatic-reports/01.md").read_text(encoding="utf-8")
+        self.assertIn("상태: 보고서 화면 미확인", report)
+        self.record()
+        with self.assertRaises(Invalid):
+            self.record("deferred")
+
     def test_midchapter_scope_stops_at_current_chapter(self):
         state = self.auto.start("02", "chapter", "R02-01")
         self.assertEqual(state["pending"]["id"], "R02-01")

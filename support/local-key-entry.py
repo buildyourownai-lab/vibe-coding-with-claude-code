@@ -4,7 +4,8 @@ import argparse
 from dataclasses import dataclass
 import hmac
 from html import escape
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Event, Lock
 import os
 from pathlib import Path
 import re
@@ -210,7 +211,8 @@ def serve(chapter, root, open_browser=True):
         print('이미 필요한 항목이 설정돼 있습니다. 연결 확인을 이어가세요.')
         return
     token = secrets.token_urlsafe(24)
-    finished = False
+    finished = Event()
+    save_lock = Lock()
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_args):
@@ -241,7 +243,6 @@ def serve(chapter, root, open_browser=True):
                 self.send_page([], '로컬 설정을 안전하게 읽지 못했습니다.', 409)
 
         def do_POST(self):
-            nonlocal finished
             if not self.local_request() or self.headers.get('Origin') != url.rstrip('/'):
                 self.send_error(403)
                 return
@@ -256,16 +257,24 @@ def serve(chapter, root, open_browser=True):
                     return
                 if any(len(values) != 1 for values in form.values()):
                     raise ValueError
-                remaining = save_values(root, expected, fields, {key: values[0] for key, values in form.items()})
-                finished = not remaining
-                message = '저장했습니다. Code 대화에 “계속”이라고 보내세요.' if finished else '저장했습니다. 빠진 항목은 이 창에서 이어서 입력할 수 있습니다.'
-                self.send_page(remaining, message)
+                with save_lock:
+                    if finished.is_set():
+                        self.send_error(409)
+                        return
+                    remaining = save_values(root, expected, fields, {key: values[0] for key, values in form.items()})
+                    message = ('저장했습니다. 빠진 항목은 이 창에서 이어서 입력할 수 있습니다.' if remaining
+                               else '저장했습니다. Code 대화에 “계속”이라고 보내세요.')
+                    try:
+                        self.send_page(remaining, message)
+                    finally:
+                        if not remaining:
+                            finished.set()
             except FormError as error:
                 self.send_page(fields, str(error), 409)
             except (ValueError, OSError):
                 self.send_page(fields, '저장할 수 없습니다. 입력한 값을 확인하고 다시 시도하세요.', 400)
 
-    with HTTPServer(('127.0.0.1', 0), Handler) as server:
+    with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
         url = f'http://127.0.0.1:{server.server_port}/'
         server.timeout = 1
         print(url, flush=True)
@@ -274,7 +283,7 @@ def serve(chapter, root, open_browser=True):
                 webbrowser.open(url)
             except webbrowser.Error:
                 pass
-        while not finished:
+        while not finished.is_set():
             server.handle_request()
 
 

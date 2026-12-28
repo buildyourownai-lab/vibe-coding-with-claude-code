@@ -8,7 +8,13 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 from studyailab_core import VERSION
-from studyailab_core.core import Bundle, Invalid, Project, assemble_chunks, canonical, parse_json, read_json, require
+from studyailab_core.core import Bundle, Invalid, Project, assemble_chunks, canonical, parse_json, read_file, read_json, require
+
+
+def read_receipt(root, name):
+    """Accept Windows line endings only for a locally supplied receipt."""
+    data = read_file(root, name, allow_state=True)
+    return parse_json(data.removeprefix(b"\xef\xbb\xbf").replace(b"\r\n", b"\n"))
 
 
 def verify_chunks(metadata_path, chunk_paths):
@@ -88,7 +94,7 @@ def main(argv=None):
                 require(args.workspace and args.chapter and args.step and args.evidence,
                         "Record needs a workspace, chapter, step and receipt")
                 safe_path(automatic.root, args.evidence, allow_state=True)
-                receipt = read_json(automatic.root, args.evidence, allow_state=True)
+                receipt = read_receipt(automatic.root, args.evidence)
                 result["data"] = automatic.record(args.chapter, args.step, args.workspace, receipt)
         elif args.command in {"verify-bundle", "doctor"}:
             if args.command == "doctor" and args.project:

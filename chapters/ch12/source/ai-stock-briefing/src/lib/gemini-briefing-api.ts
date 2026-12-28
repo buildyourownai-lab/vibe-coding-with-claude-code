@@ -122,7 +122,7 @@ export function buildEvidencePacket(facts: BriefingFacts): EvidencePacket {
   ];
   return { generatedAt: new Date().toISOString(), observations, references: [
     { id: "FSC_STOCK", label: "금융위원회 주식시세정보", url: "https://www.data.go.kr/data/15094808/openapi.do" },
-    { id: "FSC_INDEX", label: "금융위원회 지수시세정보", url: "https://www.data.go.kr/data/15094809/openapi.do" },
+    { id: "FSC_INDEX", label: "금융위원회 지수시세정보", url: "https://www.data.go.kr/data/15094807/openapi.do" },
     { id: "OPEN_DART", label: "OpenDART 공시검색", url: "https://opendart.fss.or.kr/" },
   ], limits: facts.unknownCaveats };
 }

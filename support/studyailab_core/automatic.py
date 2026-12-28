@@ -337,7 +337,7 @@ class Automatic:
         require(isinstance(receipt, dict) and set(receipt) <= {"status", "summary", "runs", "outputs", "service"},
                 "Use a redacted receipt")
         status = receipt["status"]
-        require(status in {"confirmed", "waiting", "failed", "skipped", "reading-only"}, "Unknown step status")
+        require(status in {"confirmed", "waiting", "failed", "skipped", "reading-only", "deferred"}, "Unknown step status")
         summary = line(receipt["summary"], 500)
         service = service_result(receipt["service"]) if "service" in receipt else None
         require(not service or status != "confirmed" or "page" in service["checks"],
@@ -364,6 +364,8 @@ class Automatic:
             step = self.steps[chapter][state["index"]]
             require(step_id == step["id"], "The receipt is not for the pending step")
             require(status != "skipped" or step["kind"] == "conditional", "Only a conditional step can be skipped")
+            require(status != "deferred" or (chapter == "01" and step_id == "R01-01" and step["kind"] == "reader"),
+                    "Only the chapter 1 workbook display check may be deferred")
             require(status != "reading-only" or (chapter == "17" and step_id == "P15-02"),
                     "Reading-only is available at chapter 17 step P15-02")
             entry = {"chapter": chapter, "step": step_id, "status": status,
@@ -374,9 +376,11 @@ class Automatic:
                 require(service and service["kind"] == "deployed" and APARTMENT_CHECKS.issubset(service["checks"]),
                         "Confirm search and trades at the deployed address before closing chapter 8")
             state["history"].append(entry)
-            if status in {"confirmed", "skipped", "reading-only"}:
+            if status in {"confirmed", "skipped", "reading-only", "deferred"}:
                 if step["kind"] == "close" or status == "reading-only":
-                    state["outcomes"][chapter] = status
+                    deferred = chapter == "01" and any(row["step"] == "R01-01" and row["status"] == "deferred"
+                                                       for row in state["history"])
+                    state["outcomes"][chapter] = "deferred" if deferred else status
                     offset = self.chapters.index(chapter) + 1
                     state["chapter"] = self.chapters[offset] if offset < len(self.chapters) else None
                     state["index"] = 0
@@ -395,7 +399,7 @@ class Automatic:
         if safe_path(self.root, f"{REPORTS}/preparation.md", True).is_file():
             index.append("- [실습 환경 준비](./preparation.md)")
         labels = {"confirmed": "확인", "waiting": "대기", "failed": "실패", "skipped": "조건에 해당하지 않음",
-                  "reading-only": "읽기 완료 · iPhone 실행 미확인"}
+                  "reading-only": "읽기 완료 · iPhone 실행 미확인", "deferred": "보고서 화면 미확인"}
         by_chapter = {}
         for row in state["history"]:
             by_chapter.setdefault(row["chapter"], []).append(row)

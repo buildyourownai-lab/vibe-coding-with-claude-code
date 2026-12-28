@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { fetchFscPage } from "@/lib/fsc-api";
@@ -15,6 +16,21 @@ afterEach(() => {
 });
 
 describe("금융위원회 공통 요청", () => {
+  it("웹과 내부 Worker 모두 서울 리전을 지정한다", () => {
+    for (const config of ["wrangler.jsonc", "wrangler.evidence.jsonc"]) {
+      expect(JSON.parse(readFileSync(config, "utf8")).placement?.region).toBe("aws:ap-northeast-2");
+    }
+  });
+
+  it("금융위원회 요청에 앱 이름을 보낸다", async () => {
+    const request = vi.fn().mockResolvedValue(Response.json({
+      response: { header: { resultCode: "00" }, body: { totalCount: 0, items: "" } },
+    }));
+    vi.stubGlobal("fetch", request);
+    await fetchFscPage("https://example.test", {}, "시세정보");
+    expect(new Headers(request.mock.calls[0][1].headers).get("User-Agent")).toBe("BookStockBriefing/1.0");
+  });
+
   it("정상 코드 000과 한 건짜리 응답을 처리한다", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({
       response: { header: { resultCode: "000", resultMsg: "OK" }, body: { totalCount: 1, items: { item: { code: "A" } } } },

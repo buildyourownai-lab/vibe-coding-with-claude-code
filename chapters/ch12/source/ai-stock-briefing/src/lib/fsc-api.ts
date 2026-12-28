@@ -48,6 +48,7 @@ export async function fetchFscPage<T>(
   try {
     countBriefingVerification("fscCalls");
     response = await fetch(url, {
+      headers: { "User-Agent": "BookStockBriefing/1.0" },
       ...(process.env.FSC_SNAPSHOT_TRANSPORT === "rest" ? { cache: "no-store" as const } : {}),
       signal: AbortSignal.timeout(45_000),
     });

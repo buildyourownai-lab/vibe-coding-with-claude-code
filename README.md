@@ -56,20 +56,17 @@ MCP는 공개 자료를 읽습니다. 실제 프로젝트 확인·실행·진도
 
 ### 부록 자료
 
-[appendices/](appendices/)에 책 뒤쪽 부록에서 실제로 손을 움직이는 것을 모았습니다.
-그대로 붙여 넣는 요청문과 내 저장소에 가져다 쓰는 골격 파일입니다.
-폴더 안의 구성은 장별 폴더와 같고, 요청문은 prompts.md에 있습니다.
+5부 20장 판의 부록은 아래 링크에서 엽니다. 저장소의 `appendices/`에는 이전 판의 장 번호와 실습 안내도 남아 있습니다.
 
 | 부록 | 무엇을 하나 |
 |---|---|
-| [부록 A. 책의 모든 자료를 한곳에 모았습니다](appendices/appendix-a/) | 이 책의 자료를 찾고 저자가 만든 결과물과 비교합니다 |
-| [부록 B. 막혔을 때 다시 시작하는 법](appendices/appendix-b/) | 막힌 실습을 세 단계로 되살립니다 |
-| [부록 C. Git 기록을 눈으로 보고 싶다면](appendices/appendix-c/) | 남겨둔 기록을 화면으로 확인합니다 |
-| [부록 D. 이 책에서 사용한 API Key와 OAuth 다시 찾기](appendices/appendix-d/) | 발급받은 값과 승인한 권한을 다시 찾고 정리합니다 |
-| [부록 F. 이 책의 실습 환경과 최신 업데이트](appendices/appendix-f/) | 화면이 책과 다를 때 확인합니다 |
-| [부록 G. 내가 만든 것을 AI 포트폴리오로 바꿉니다](appendices/appendix-g/) | 만든 것을 다른 사람이 읽을 수 있게 정리합니다 |
-
-부록 E는 읽는 표이므로 폴더를 두지 않았습니다.
+| [부록 A. 책의 모든 자료를 한곳에 모았습니다](https://www.studyailab.com/dev/appendix/a) | 이 책의 자료를 찾고 저자가 만든 결과물과 비교합니다 |
+| [부록 B. 막혔을 때 다시 시작하는 법](https://www.studyailab.com/dev/appendix/b) | 막힌 실습을 세 단계로 되살립니다 |
+| [부록 C. Git 기록을 눈으로 보고 싶다면](https://www.studyailab.com/dev/appendix/c) | 남겨둔 기록을 화면으로 확인합니다 |
+| [부록 D. 이 책에서 사용한 API Key와 OAuth 다시 찾기](https://www.studyailab.com/dev/appendix/d) | 발급받은 값과 승인한 권한을 다시 찾고 정리합니다 |
+| [부록 E. 실전으로 익힌 개발 용어와 Claude 스킬](https://www.studyailab.com/dev/appendix/e) | 배운 기술을 내 결과물과 연결합니다 |
+| [부록 F. 이 책의 실습 환경과 최신 업데이트](https://www.studyailab.com/dev/appendix/f) | 화면이 책과 다를 때 확인합니다 |
+| [부록 G. 내가 만든 것을 AI 포트폴리오로 바꿉니다](https://www.studyailab.com/dev/appendix/g) | 만든 것을 다른 사람이 읽을 수 있게 정리합니다 |
 
 ### 공개 검증
 
