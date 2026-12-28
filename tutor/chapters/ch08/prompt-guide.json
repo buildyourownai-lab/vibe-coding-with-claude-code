@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 8,
   "project": "apartment-explorer",
-  "manuscript_sha256": "d00c69b4a7ab5f9416d8135217ff8561a30955395824fe8a085ed82ffb4d6bea",
+  "manuscript_sha256": "604ed93cc5d5bfca22dd97172bf2c8203e60cc545c8fdc6361298befd13e2e7b",
   "entries": [
     {
       "id": "P08-01",
@@ -68,7 +68,7 @@
       "id": "P08-05",
       "source": "prompts.md",
       "block_index": 5,
-      "sha256": "7c7d3637b96865ba716e6718d1467634caf12602c729bfba30e81b3d65540932",
+      "sha256": "e9e96fb3252644b818c5b53608cf56520d7ad494f18f6316a19de009ef59bf16",
       "title": "Cloudflare에 배포할 준비를 합니다",
       "target": "coding-assistant",
       "kind": "main",
