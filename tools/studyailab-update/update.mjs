@@ -150,7 +150,7 @@ export async function daily() {
     if(systemMessage) console.log(JSON.stringify({systemMessage}));
   } catch { /* Offline or unverifiable: leave the session and prior version alone. */ }
 }
-if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync(process.argv[1])===fileURLToPath(import.meta.url)) {
   try { console.log(await run(process.argv.slice(2))); }
   catch(e) { console.error(e.message); process.exitCode=1; }
 }

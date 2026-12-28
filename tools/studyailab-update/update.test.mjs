@@ -84,3 +84,14 @@ test('설치된 스킬과 공개 원본이 일치하고 기존 파일 충돌을 
   await assert.rejects(x.call('install','invest'),/기존 스킬/);
   assert.equal(fs.readFileSync(skill,'utf8'),'other');
 });
+test('별칭 경로로 설치한 뒤에도 하위 명령을 실행한다',async t=>{
+  const x=fixture(t);
+  const alias=x.home+'-alias';
+  fs.symlinkSync(x.home,alias,'junction');
+  t.after(()=>fs.rmSync(alias,{force:true}));
+  await x.call('install','develop');
+  const {execFileSync}=await import('node:child_process');
+  const out=execFileSync(process.execPath,[join(alias,'.claude/skills/studyailab-update/update.mjs'),'status'],
+    {encoding:'utf8',env:{...process.env,HOME:alias,USERPROFILE:alias}});
+  assert.match(out,/아직 받은 자료/);
+});
