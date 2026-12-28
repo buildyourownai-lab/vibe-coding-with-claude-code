@@ -88,6 +88,16 @@ export interface StructuredBriefing {
   unknowns: GroundedBriefingItem[];
 }
 
+function evidenceDate(value: string): string {
+  return /^\d{8}$/.test(value)
+    ? `${value.slice(0, 4)}.${value.slice(4, 6)}.${value.slice(6, 8)}`
+    : value;
+}
+
+function evidenceNumber(value: number): string {
+  return value.toLocaleString("ko-KR");
+}
+
 const ITEM_SCHEMA = {
   type: "OBJECT",
   properties: { text: { type: "STRING" }, evidenceIds: { type: "ARRAY", minItems: 1, maxItems: 4, items: { type: "STRING" } } },
@@ -101,7 +111,7 @@ const ITEM_ARRAY_SCHEMA = {
 const BRIEFING_RESPONSE_SCHEMA = {
   type: "OBJECT",
   properties: {
-    headline: { type: "STRING" },
+    headline: { type: "STRING", description: "종목명과 핵심 주제를 적는다. 숫자를 쓰지 않는다." },
     highlights: { ...ITEM_ARRAY_SCHEMA, minItems: 2 },
     marketContext: ITEM_ARRAY_SCHEMA,
     priceContext: ITEM_ARRAY_SCHEMA,
@@ -113,12 +123,12 @@ const BRIEFING_RESPONSE_SCHEMA = {
 
 export function buildEvidencePacket(facts: BriefingFacts): EvidencePacket {
   const observations = [
-    ...facts.marketComparison.map((item, index) => ({ id: `MARKET_${index + 1}`, text: `${item.indexName} 등락률 ${item.indexChangeRate}%와 ${facts.stock.name} 등락률 ${item.stockChangeRate}%의 차이는 ${item.deltaPp}%p이며 ${item.magnitude}이다. 기준일 ${item.indexBaseDate}.`, sourceIds: ["FSC_INDEX", "FSC_STOCK"] })),
-    { id: "STOCK_QUOTE", text: `${facts.stock.baseDate} ${facts.stock.name} 종가는 ${facts.stock.price}원, 등락률은 ${facts.stock.changeRate}%이다.`, sourceIds: ["FSC_STOCK"] },
-    { id: "PRICE_PERIOD", text: `${facts.priceFlow.periodStartDate} ${facts.priceFlow.periodStartPrice}원부터 ${facts.priceFlow.periodEndDate} ${facts.priceFlow.periodEndPrice}원까지 변동률은 ${facts.priceFlow.periodChangeRate}%이고 거래일은 ${facts.priceFlow.tradingDayCount}일이다.`, sourceIds: ["FSC_STOCK"] },
-    { id: "PRICE_RANGE", text: `기간 최고가는 ${facts.priceFlow.yearHigh?.price ?? "계산 불가"}원, 최저가는 ${facts.priceFlow.yearLow?.price ?? "계산 불가"}원이다.`, sourceIds: ["FSC_STOCK"] },
-    { id: "FILING_PERIOD", text: `${facts.disclosures.beginDate}부터 ${facts.disclosures.endDate}까지 OpenDART 공시 ${facts.disclosures.totalCount}건이다.`, sourceIds: ["OPEN_DART"] },
-    ...(facts.disclosures.representative ?? []).map((item) => ({ id: `FILING_${item.receiptNo}`, text: `${item.receiptDate} — ${item.reportName} · ${item.disclosureTypeLabel}. 제출인 ${item.submitter}.`, sourceIds: ["OPEN_DART"] })),
+    ...facts.marketComparison.map((item, index) => ({ id: `MARKET_${index + 1}`, text: `${item.indexName} 등락률 ${item.indexChangeRate}%와 ${facts.stock.name} 등락률 ${item.stockChangeRate}%의 차이는 ${item.deltaPp}%p이며 ${item.magnitude}이다. 기준일 ${evidenceDate(item.indexBaseDate)}.`, sourceIds: ["FSC_INDEX", "FSC_STOCK"] })),
+    { id: "STOCK_QUOTE", text: `${evidenceDate(facts.stock.baseDate)} ${facts.stock.name} 종가는 ${evidenceNumber(facts.stock.price)}원, 등락률은 ${facts.stock.changeRate}%이다.`, sourceIds: ["FSC_STOCK"] },
+    { id: "PRICE_PERIOD", text: `${evidenceDate(facts.priceFlow.periodStartDate)} ${evidenceNumber(facts.priceFlow.periodStartPrice)}원부터 ${evidenceDate(facts.priceFlow.periodEndDate)} ${evidenceNumber(facts.priceFlow.periodEndPrice)}원까지 변동률은 ${facts.priceFlow.periodChangeRate}%이고 거래일은 ${facts.priceFlow.tradingDayCount}일이다.`, sourceIds: ["FSC_STOCK"] },
+    { id: "PRICE_RANGE", text: `기간 최고가는 ${facts.priceFlow.yearHigh ? evidenceNumber(facts.priceFlow.yearHigh.price) : "계산 불가"}원, 최저가는 ${facts.priceFlow.yearLow ? evidenceNumber(facts.priceFlow.yearLow.price) : "계산 불가"}원이다.`, sourceIds: ["FSC_STOCK"] },
+    { id: "FILING_PERIOD", text: `${evidenceDate(facts.disclosures.beginDate)}부터 ${evidenceDate(facts.disclosures.endDate)}까지 OpenDART 공시 ${facts.disclosures.totalCount}건이다.`, sourceIds: ["OPEN_DART"] },
+    ...(facts.disclosures.representative ?? []).map((item) => ({ id: `FILING_${item.receiptNo}`, text: `${evidenceDate(item.receiptDate)} — ${item.reportName} · ${item.disclosureTypeLabel}. 제출인 ${item.submitter}.`, sourceIds: ["OPEN_DART"] })),
   ];
   return { generatedAt: new Date().toISOString(), observations, references: [
     { id: "FSC_STOCK", label: "금융위원회 주식시세정보", url: "https://www.data.go.kr/data/15094808/openapi.do" },
@@ -135,12 +145,17 @@ export function buildPrompt(packet: EvidencePacket): string {
 - 이 회사나 산업에 대해 네가 이미 알고 있는 지식(연혁, 사업 내용, 평판, 과거 뉴스, 실적 등)을 쓰지 말 것. 여기 제공되지 않은 사실은 모른다고 취급할 것.
 - 숫자를 새로 계산하거나 반올림을 다시 하지 말 것. 등락률·변동률·차이(%p)는 이미 프로그램이 계산해 둔 값이니 그 값을 그대로 옮겨 쓸 것.
 - 시장 대비 비교를 말할 때는 아래에 이미 계산된 차이(%p)와 "훨씬 큰 폭"/"큰 폭"/"약간"/"비슷한 수준" 표현을 그대로 활용해서, 숫자만 나열하지 말고 이해하기 쉽게 풀어서 설명할 것.
-- 사실을 말할 때는 그 사실의 기준 날짜를 함께 밝힐 것.
+- 날짜는 관찰에 적힌 YYYY.MM.DD 형식을 유지할 것. 날짜가 없는 항목에 임의로 날짜를 넣지 말 것.
 - 공시 목록과 주가 변동 사이의 인과관계를 단정하지 말 것. 같은 기간에 있었던 사실로만 나열할 것. 아래 "이 자료로 알 수 없는 것" 목록에 있는 내용은 안다고 쓰지 말 것.
 - 미래 가격을 예측하거나 전망하지 말 것. 목표주가를 계산하거나 언급하지 말 것. 매수·매도 판단이나 투자 조언을 하지 말 것. 사실 요약만 할 것.
 - 공시는 제목과 제출인만 제공된 것이다. 제목만으로 공시 내용 전체를 판단하거나 추측해서 설명하지 말 것 — 제목을 그대로 옮기고, 자세한 내용이 필요하면 DART 원문을 봐야 한다고 안내할 것.
-- headline은 전체를 한 문장으로 요약할 것.
-- highlights에는 가장 중요한 사실 2~3개를 넣을 것.
+- headline은 종목과 주제를 담은 짧은 한국어 제목으로 쓰고 날짜·금액·비율·종목코드 등 숫자를 넣지 말 것.
+- 각 text에는 그 항목의 evidenceIds로 직접 인용한 관찰에 적힌 숫자만 쓸 것. 날짜와 부호, 소수점, 단위를 그대로 옮기고 기간을 임의로 요약하지 말 것.
+- 날짜를 밝힐 때는 해당 날짜가 있는 관찰 ID도 함께 인용할 것. unknowns는 LIMITS를 인용할 것.
+- highlights에는 가장 중요한 사실 2~3개를 숫자 없이 쉬운 말로 요약할 것. 방향과 비교의 의미를 쓰고 수치는 아래 세부 설명에만 넣을 것.
+- "최근 1년", "12월", "약 2배"처럼 관찰에 없는 숫자를 추가하지 말 것. "조회 기간", "기준일"처럼 표현할 것.
+- marketContext는 지수별 등락률과 비교 결과를 사용하고 차이의 부호를 바꾸지 말 것. priceContext는 STOCK_QUOTE, PRICE_PERIOD, PRICE_RANGE의 문장을 각각 해당 ID와 함께 사용할 것.
+- filingContext에서는 공시 집계 구간과 대표 공시를 구분하고 제출인과 제목에 포함된 숫자도 원문 그대로 쓸 것.
 - marketContext, priceContext, filingContext에는 각각 해당 근거를 1~3개 넣을 것.
 - unknowns에는 아래 "이 자료로 알 수 없는 것"만 옮길 것.
 - 모든 배열 항목은 {"text":"...","evidenceIds":["직접 근거 ID"]} 형태로 작성할 것. observations의 ID와 LIMITS만 사용할 것.
@@ -228,7 +243,8 @@ function validateItems(value: unknown, label: string, allowed: Set<string>, evid
     if (ids.some((id) => typeof id !== "string" || !allowed.has(id))) throw new Error(`${label} ${index+1} 근거가 올바르지 않습니다.`);
     const numericEvidence = ids.map((id) => evidence.get(String(id)) ?? "").join("\n");
     const allowedNumbers = new Set(tokens(numericEvidence));
-    if (tokens(raw.text).some((token) => !allowedNumbers.has(token))) throw new Error(`${label} ${index+1}에 근거 없는 숫자가 있습니다.`);
+    const unknown = tokens(raw.text).filter((token) => !allowedNumbers.has(token));
+    if (unknown.length) throw new Error(`${label} ${index+1}에 근거 없는 숫자(${unknown.join(", ")})가 있습니다.`);
     const boundary = label === "알 수 없는 것" && /수 없|않|못|불가|제한/.test(raw.text);
     if (!boundary && (FORBIDDEN.test(raw.text) || CAUSAL.test(raw.text))) throw new Error(`${label} ${index+1}에 금지 표현이 있습니다.`);
     return { text: raw.text.trim(), evidenceIds: ids as string[] };
@@ -238,7 +254,12 @@ function parseStructuredBriefing(raw: string, packet: EvidencePacket): Structure
   let parsed: unknown;
   try { parsed = JSON.parse(raw); } catch { throw new Error("Gemini 브리핑 결과를 해석할 수 없습니다."); }
   const fields = ["highlights","marketContext","priceContext","filingContext","unknowns"] as const;
-  if (!isRecord(parsed) || Object.keys(parsed).some((key) => !["headline",...fields].includes(key as never)) || fields.some((key) => !Array.isArray(parsed[key])) || typeof parsed.headline !== "string" || parsed.headline.trim().length < 2 || parsed.headline.length > 120 || tokens(parsed.headline).length || FORBIDDEN.test(parsed.headline) || CAUSAL.test(parsed.headline)) throw new Error("Gemini 브리핑 결과 형식이 예상과 다릅니다.");
+  if (!isRecord(parsed)) throw new Error("Gemini 브리핑 결과가 JSON 객체가 아닙니다.");
+  if (Object.keys(parsed).some((key) => !["headline",...fields].includes(key as never))) throw new Error("Gemini 브리핑 결과에 허용되지 않은 필드가 있습니다.");
+  if (fields.some((key) => !Array.isArray(parsed[key]))) throw new Error("Gemini 브리핑 결과의 항목 배열이 빠졌습니다.");
+  if (typeof parsed.headline !== "string" || parsed.headline.trim().length < 2 || parsed.headline.length > 120) throw new Error("Gemini 브리핑 제목 형식이 올바르지 않습니다.");
+  if (tokens(parsed.headline).length) throw new Error("Gemini 브리핑 제목에 근거를 연결하지 않은 숫자가 있습니다.");
+  if (FORBIDDEN.test(parsed.headline) || CAUSAL.test(parsed.headline)) throw new Error("Gemini 브리핑 제목에 금지 표현이 있습니다.");
   const evidence = new Map(packet.observations.map((item) => [item.id, item.text])); evidence.set("LIMITS", packet.limits.join("\n"));
   const allowed = new Set([...evidence.keys()]);
   return { headline: parsed.headline.trim(), highlights: validateItems(parsed.highlights,"핵심 브리핑",allowed,evidence,2), marketContext: validateItems(parsed.marketContext,"시장 설명",allowed,evidence), priceContext: validateItems(parsed.priceContext,"가격 설명",allowed,evidence), filingContext: validateItems(parsed.filingContext,"공시 설명",allowed,evidence), unknowns: validateItems(parsed.unknowns,"알 수 없는 것",allowed,evidence) };

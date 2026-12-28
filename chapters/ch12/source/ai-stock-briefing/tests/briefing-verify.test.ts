@@ -128,3 +128,18 @@ describe("findUnknownNumbers — Gemini 문장의 숫자를 프로그램이 준 
     expect(findUnknownNumbers(text, withoutRate)).toContain("575.78");
   });
 });
+
+it("최근 목록에 없는 대표 공시와 거래일 수를 인정하고 임의 숫자는 거른다", () => {
+  const data = facts();
+  data.priceFlow.tradingDayCount = 245;
+  data.disclosures.representative = [{
+    ...data.disclosures.items[0],
+    receiptDate: "20260817",
+    reportName: "제37기 반기보고서",
+    disclosureType: "A",
+    disclosureTypeLabel: "정기공시",
+    selectionReason: "최근 정기공시",
+  }];
+  expect(findUnknownNumbers("245거래일, 2026.08.17 제37기 반기보고서", data)).toEqual([]);
+  expect(findUnknownNumbers("999거래일", data)).toEqual(["999"]);
+});

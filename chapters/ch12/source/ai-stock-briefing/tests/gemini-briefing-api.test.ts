@@ -125,6 +125,8 @@ describe("callGemini의 정상 경로 (generateStockBriefing을 통해 확인)",
     expect(body).not.toHaveProperty("tools");
     expect(body.generationConfig.responseMimeType).toBe("application/json");
     expect(body.generationConfig.responseSchema.required).toContain("headline");
+    expect(body.generationConfig.responseSchema.properties.headline.description).toContain("숫자");
+    expect(body.contents[0].parts[0].text).toMatch(/headline.*숫자.*말 것/);
     expect(body.generationConfig.responseSchema.required).toContain("unknowns");
     // 키는 헤더로만 보내고, URL 쿼리스트링에는 넣지 않는다(로그에 남지
     // 않게 하려는 조치) — x-goog-api-key로만 전달된다.
@@ -219,7 +221,7 @@ describe("Gemini 응답이 이상할 때의 오류 처리", () => {
     vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(200, {
       candidates: [{ content: { parts: [{ text: JSON.stringify({ headline: "제목만 있음" }) }] } }],
     })));
-    await expect(generateStockBriefing(sampleFacts)).rejects.toThrow("형식이 예상과 다릅니다");
+    await expect(generateStockBriefing(sampleFacts)).rejects.toThrow("항목 배열이 빠졌습니다");
   });
 
   it("JSON으로 해석할 수 없는 응답은 명확한 오류로 바뀐다", async () => {
@@ -258,11 +260,21 @@ describe("구조화 브리핑의 근거 계약 경계", () => {
     await expect(generateFrom(unknownId)).rejects.toThrow(/근거가 올바르지/);
 
     const extraTop = { ...structuredBriefing, extra: true };
-    await expect(generateFrom(extraTop)).rejects.toThrow(/형식이 예상과 다릅니다/);
+    await expect(generateFrom(extraTop)).rejects.toThrow(/허용되지 않은 필드/);
 
     const extraItem = structuredClone(structuredBriefing) as typeof structuredBriefing & { marketContext: Array<{ text: string; evidenceIds: string[]; extra?: boolean }> };
     extraItem.marketContext[0].extra = true;
     await expect(generateFrom(extraItem)).rejects.toThrow(/형식이 올바르지/);
+  });
+
+  it("제목에는 근거 자료에 있는 종가도 쓸 수 없다", async () => {
+    await expect(generateFrom({ ...structuredBriefing, headline: "종가 1,730,000원" })).rejects.toThrow(/제목.*숫자/);
+  });
+
+  it("같은 날짜와 금액도 인용한 관찰과 일치해야 한다", async () => {
+    const quote = { text: "2026.08.27 종가는 1,730,000원입니다.", evidenceIds: ["STOCK_QUOTE"] };
+    await expect(generateFrom({ ...structuredBriefing, priceContext: [quote] })).resolves.toBeDefined();
+    await expect(generateFrom({ ...structuredBriefing, priceContext: [{...quote, evidenceIds: ["LIMITS"]}] })).rejects.toThrow(/근거 없는 숫자/);
   });
 
   it("highlights는 2~3개만 허용한다", async () => {
