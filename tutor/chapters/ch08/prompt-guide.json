@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 8,
   "project": "apartment-explorer",
-  "manuscript_sha256": "90d7faa74d18df3fcd84fefccd4778bf2f17bf65729000accac746e2618cc835",
+  "manuscript_sha256": "7e9b974967daddd99e1ec0c0a3bd993fd2f5a9cf61380105a072c21c768dcaec",
   "entries": [
     {
       "id": "P08-01",
@@ -99,7 +99,7 @@
       "id": "P08-07",
       "source": "prompts.md",
       "block_index": 7,
-      "sha256": "91bea0bc4167f0655f8da48d79a6c30e77d7076d7522bb66dd3748e7afec9d64",
+      "sha256": "a2b29c19acc894b18ad55bfd504fe3aa31a0872a1c3c561f13130fdf0120ccc0",
       "title": "GitHub에 올리면 새 버전이 자동으로 배포됩니다",
       "target": "coding-assistant",
       "kind": "main",

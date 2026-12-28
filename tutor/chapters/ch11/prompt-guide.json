@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 11,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "17c0e5bd5cef257855757453808d44d4b52e6a6429654b5aa53870d0071af309",
+  "manuscript_sha256": "f1ea5eb456bd7d3e27d583ba78d361d4331577a20940af76b6dd1bcfd3c50ce3",
   "entries": [
     {
       "id": "P11-01",
@@ -174,7 +174,7 @@
       "id": "P11-12",
       "source": "prompts.md",
       "block_index": 12,
-      "sha256": "97564009a39e86f658eeafc4c383a437c72206a9258d618109d97675421e7b7a",
+      "sha256": "803ed19557226197f93f4ac26da8fcdba478897145c20d48a9f15060389dce97",
       "title": "실제 주소에서 처음부터 다시 확인합니다",
       "target": "coding-assistant",
       "kind": "main",
