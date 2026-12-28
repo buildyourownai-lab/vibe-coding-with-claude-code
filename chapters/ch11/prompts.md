@@ -179,6 +179,8 @@ Gemini 브리핑을 담당하고, 시세·공시로 브리핑 근거를 준비�
 
 두 Worker에서 금융위원회와 OpenDART에 요청을 보낼 때 이 앱을 나타내는
 User-Agent 헤더를 직접 넣어줘. 시험 요청에 헤더가 붙는지도 확인해줘.
+로고와 스타일 파일은 정적 자산으로 직접 제공해줘. 시세·공시와
+사용자별 답변을 정적 파일에 고정하지 마.
 두 Worker의 Wrangler 설정에서 placement.region을 aws:ap-northeast-2로 지정해줘.
 빌드 산출물인 `.open-next/**`와 내부 Worker 폴더까지 포함한 `**/.wrangler/**`는
 lint 검사에서 제외해줘.
