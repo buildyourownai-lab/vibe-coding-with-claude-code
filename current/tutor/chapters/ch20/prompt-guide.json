@@ -82,7 +82,7 @@
       "source": "prompts.md",
       "block_index": 6,
       "sha256": "416e53037b32e1e181eaf026ffda5ef4a104a8cb9ef59b0d46cbafd404772194",
-      "title": "AI Studio에서 짧은 목소리부터 고릅니다",
+      "title": "선택한 목소리로 나머지 입력을 준비합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "AI Studio에서 짧은 목소리부터 고릅니다 단계에서 앞 단계의 실제 결과를 확인한 뒤",
