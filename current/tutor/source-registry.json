@@ -134,7 +134,7 @@
     },
     "ch12": {
       "project": "ai-stock-briefing",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/c2cda5b7a94a758a6f97e1aae2947df9873d4352/chapters/ch12/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/5638d287da2141b583f5cfb0fca7d17cce8c35db/chapters/ch12/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "11장에서 만든 같은 두 Worker와 연결 브랜치를 포함한 ai-stock-briefing 완료 상태",
@@ -142,7 +142,7 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "c2cda5b7a94a758a6f97e1aae2947df9873d4352"
+      "fixed_revision": "5638d287da2141b583f5cfb0fca7d17cce8c35db"
     },
     "ch13": {
       "project": "ai-stock-briefing",
