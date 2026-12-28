@@ -502,19 +502,18 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
-    "fixed_revision": "91ca47bd88cb65ac83bb3d6c70e52bd7c8a582ca",
+    "fixed_revision": "c36002e6fb191e542d551de5db0427919c8baee7",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "7df2405679e59f69cd02ce71672fb5efa1689613",
+    "previous_fixed_revision": "91ca47bd88cb65ac83bb3d6c70e52bd7c8a582ca",
     "authorized_delta_chapters": [
-      8,
-      11
+      8
     ],
     "initial_legacy_provenance_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
-    "revision_reason": "Clarify deployment approval and paid CPU measurements."
+    "revision_reason": "Explain shared daily requests and per-request CPU time."
   },
   "part_source_mapping": "part-sources.json"
 }
