@@ -3,7 +3,7 @@ import { fetchFscPage } from "./fsc-api";
 import { formatYyyyMmDd, findLatestTradingDate } from "./trading-date";
 
 const MARKET_INDEX_ENDPOINT =
-  "https://apis.data.go.kr/1160100/GetMarketIndexInfoService_V2/getStockMarketIndex_V2";
+  "https://apis.data.go.kr/1160100/GetMarketIndexInfoService_V3/getStockMarketIndex_V3";
 
 export type MarketIndexItem = {
   basDt: string;

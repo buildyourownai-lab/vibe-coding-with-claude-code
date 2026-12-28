@@ -8,7 +8,7 @@ import {
 import { withCache, CACHE_TTL_SECONDS } from "./api-cache";
 
 const STOCK_PRICE_ENDPOINT =
-  "https://apis.data.go.kr/1160100/GetStockSecuritiesInfoService_V2/getStockPriceInfo_V2";
+  "https://apis.data.go.kr/1160100/GetStockSecuritiesInfoService_V3/getStockPriceInfo_V3";
 
 export type StockPriceItem = {
   basDt: string;

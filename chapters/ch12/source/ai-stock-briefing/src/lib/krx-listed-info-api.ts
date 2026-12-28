@@ -4,7 +4,7 @@ import { formatYyyyMmDd, findLatestTradingDate } from "./trading-date";
 import { withCache, CACHE_TTL_SECONDS } from "./api-cache";
 
 const KRX_LISTED_INFO_ENDPOINT =
-  "https://apis.data.go.kr/1160100/GetKrxListedInfoService_V2/getItemInfo_V2";
+  "https://apis.data.go.kr/1160100/GetKrxListedInfoService_V3/getItemInfo_V3";
 
 type ListedStockItem = {
   basDt: string;
