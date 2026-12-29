@@ -44,15 +44,17 @@ MCP는 공개 자료를 읽습니다. 실제 프로젝트 확인·실행·진도
 ### 장별 Source와 요청문 원본
 
 [장별 학습 안내](https://www.studyailab.com/dev/resources)에서 순서와 입력 위치를 확인하세요.
-[chapters/](chapters/)에는 비교·복구용 완성 Source와 튜터·사이트가 읽는 요청문 원본이 있습니다.
-장별 README에는 Source·검증 자료로 가는 짧은 길잡이를 둡니다.
+현재 작업은 먼저 Git에 보관하세요. 아래 자료는 별도 폴더에 받아 결과를 비교할 때 사용합니다. 저장소의 폴더 번호는 구판 기준이라 13장부터 현재 책의 장 번호와 다릅니다.
 
-| 이름 | 무엇인가 |
-|---|---|
-| prompts.md | 튜터·사이트가 읽는 요청문 원본. 열람·복사는 Development Lab에서 합니다 |
-| source/ | 그 장을 끝낸 상태의 프로젝트 전체 |
+**1~12장 완성 소스**
 
-완성 Source는 정상 실습의 시작점이 아닙니다. 현재 작업을 보존한 뒤 비교·복구가 필요할 때만 해당 장의 `source/`를 확인하세요.
+[1장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch01/source) · [2장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch02/source) · [3장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch03/source) · [4장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch04/source) · [5장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch05/source) · [6장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch06/source) · [7장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/41a346a05922e884073d2d2f37c3011a6a88a6db/chapters/ch07/source) · [8장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/afead308aa70e04b11ce4b984c752a33cda405b8/chapters/ch08/source) · [9장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/e37cb24b7ae987f14f1d658631a5c641e8566c53/chapters/ch09/source) · [10장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/e37cb24b7ae987f14f1d658631a5c641e8566c53/chapters/ch10/source) · [11장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/afead308aa70e04b11ce4b984c752a33cda405b8/chapters/ch11/source) · [12장](https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/5638d287da2141b583f5cfb0fca7d17cce8c35db/chapters/ch12/source)
+
+**13~20장 자료**
+
+- 13~15장은 웹 챗봇 기획·구현과 앱용 서버 준비입니다. [현재 책의 요청문](current/chapters/)과 내 Git 기록으로 이어갑니다.
+- [16장 Android](current/chapters/ch16/)와 [17장 iPhone](current/chapters/ch17/)은 앱 폴더만 비교·복구할 수 있습니다. 내 서버와 웹 프로젝트는 유지하세요.
+- 18~20장은 영상 설계·제작·마무리 요청문을 제공합니다. 기획안과 영상, 자막은 독자가 직접 만들고 보관합니다.
 
 ### 부록 자료
 
