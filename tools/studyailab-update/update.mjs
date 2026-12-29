@@ -40,7 +40,7 @@ export function validate(bytes, publicKey, now, previous) {
   requireValid(verify(null,Buffer.from(payload),publicKey,Buffer.from(signature,'base64')),'목록 서명 오류');
   const list=JSON.parse(payload);
   requireValid(Number.isSafeInteger(list.serial) && list.serial>0 && list.issued<=now+300000 &&
-    list.expires>now && list.expires-list.issued<=100*86400000,'목록 기간 오류');
+    list.schema===2 && !Object.hasOwn(list,'expires') && Number.isSafeInteger(list.issued) && list.issued>0,'목록 기간 오류');
   const id=sha(payload);
   if (previous) requireValid(list.serial>previous.serial ||
     (list.serial===previous.serial && id===previous.id),'이전 목록 또는 판본 충돌');
@@ -90,7 +90,12 @@ function setup(home,book,remove) {
     const files=[['SKILL.md',skill],['update.mjs',fs.readFileSync(fileURLToPath(import.meta.url),'utf8')]];
     for (const [name,content] of files) {
       const p=join(folder,name);
-      requireValid(!fs.existsSync(p)||fs.readFileSync(p,'utf8')===content,'기존 스킬이 다릅니다. 별도 확인이 필요합니다.');
+      if (!fs.existsSync(p)) continue;
+      requireValid(fs.lstatSync(p).isFile(),'스킬 파일 경로를 확인하세요.');
+      const installed=fs.readFileSync(p);
+      // Only replace the unmodified, previously published v1 during an explicit install.
+      const prior=name==='update.mjs' && sha(installed)==='d99cad6f128ea25d23d203fda3234307fdc80fd37b2546360a0016dcc8baeef5';
+      requireValid(prior||installed.toString('utf8')===content,'기존 스킬이 다릅니다. 별도 확인이 필요합니다.');
     }
     for (const [name,content] of files) atomic(join(folder,name),content);
     atomic(join(backup,'book.json'),JSON.stringify(book));
@@ -128,7 +133,7 @@ export async function run([cmd,arg], {home=homedir(), get=download, publicKey=ke
     try { fs.writeFileSync(join(dir,'checked-'+day),'',{flag:'wx'}); }
     catch(e) { if(e.code==='EEXIST') return ''; throw e; }
   }
-  const bytes=await get('catalog-v1.json',65536);
+  const bytes=await get('catalog-v2.json',65536);
   const list=validate(bytes,publicKey,now.getTime(),read(last));
   atomic(last,JSON.stringify({serial:list.serial,id:list.id}));
   const r=list.books[book], out=pathFor(r.sha256);

@@ -20,9 +20,9 @@ function fixture(t) {
     x.calls.push(name);
     if(x.offline) throw Error('offline');
     if(name.endsWith('.zip')) return Buffer.from(x.badZip?'bad':x.body);
-    const issued=x.now.getTime()-(x.expired?2000:0);
+    const issued=x.issued ?? x.now.getTime();
     const r={notes:'변경',sha256:hash(x.body),size:x.body.length};
-    const payload=JSON.stringify({serial:x.serial,issued,expires:issued+1000,books:{develop:r,invest:r}});
+    const payload=JSON.stringify({schema:2,serial:x.serial,issued,books:{develop:r,invest:r}});
     const signature=sign(null,Buffer.from(payload),privateKey).toString('base64');
     return JSON.stringify({payload:x.tamper?payload+' ':payload,signature});
   };
@@ -53,12 +53,12 @@ test('하루 한 번 확인, 승인 전 ZIP 요청 없음, 같은 판본은 조�
   assert.equal(await x.call('daily'),'');
   assert.equal(x.calls.filter(n=>n.endsWith('.zip')).length,1);
 });
-test('서명·기간·일련번호와 승인 대상 검증',async t=>{
+test('서명·발행 시각·일련번호와 승인 대상 검증',async t=>{
   const x=fixture(t); await x.call('install','invest');
   x.serial=3; await x.call('check');
   x.tamper=true; await assert.rejects(x.call('check'),/서명/);
-  x.tamper=false;x.expired=true;await assert.rejects(x.call('check'),/기간/);
-  x.expired=false;x.serial--;await assert.rejects(x.call('check'),/이전/);
+  x.tamper=false;x.issued=x.now.getTime()+600000;await assert.rejects(x.call('check'),/기간/);
+  x.issued=undefined;x.serial--;await assert.rejects(x.call('check'),/이전/);
   x.serial++;x.body='two';await assert.rejects(x.call('check'),/충돌/);
   x.serial++;await assert.rejects(x.call('apply',hash('one')),/승인/);
 });
@@ -94,4 +94,17 @@ test('별칭 경로로 설치한 뒤에도 하위 명령을 실행한다',async 
   const out=execFileSync(process.execPath,[join(alias,'.claude/skills/studyailab-update/update.mjs'),'status'],
     {encoding:'utf8',env:{...process.env,HOME:alias,USERPROFILE:alias}});
   assert.match(out,/아직 받은 자료/);
+});
+
+test('10년 전 서명한 동일 자료를 두 책 모두 다시 받을 수 있다',async t=>{
+  const x=fixture(t);
+  x.issued=x.now.getTime();
+  for(const book of ['develop','invest']){
+    await x.call('install',book);
+    await x.call('check');
+    x.now.setFullYear(x.now.getFullYear()+10);
+    const file=await x.call('apply',hash(x.body));
+    assert.equal(fs.readFileSync(file,'utf8'),x.body);
+    assert(x.calls.includes('catalog-v2.json'));
+  }
 });
