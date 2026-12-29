@@ -1,6 +1,6 @@
 # 19장 자료와 확인 범위
 
-[실습 안내](../../chapters/ch19/README.md) · [요청문 원본](../../chapters/ch19/prompts.md) · [수업 명세](../../tutor/chapters/ch19/chapter.json)
+[실습 안내](../../chapters/ch19/README.md) · [작업 양식](../../chapters/ch19/template.md) · [요청문 원본](../../chapters/ch19/prompts.md) · [수업 명세](../../tutor/chapters/ch19/chapter.json)
 
 장면 원본과 편집한 영상을 따로 보관하세요.
 

@@ -1,6 +1,6 @@
 # 20장 자료와 확인 범위
 
-[실습 안내](../../chapters/ch20/README.md) · [요청문 원본](../../chapters/ch20/prompts.md) · [수업 명세](../../tutor/chapters/ch20/chapter.json)
+[실습 안내](../../chapters/ch20/README.md) · [작업 양식](../../chapters/ch20/template.md) · [요청문 원본](../../chapters/ch20/prompts.md) · [수업 명세](../../tutor/chapters/ch20/chapter.json)
 
 완성본의 음성과 자막을 확인하고 게시 전에 사용할 제목과 설명, 출처를 보관하세요. 영상 게시와 댓글 전송은 실습에 포함되지 않습니다.
 

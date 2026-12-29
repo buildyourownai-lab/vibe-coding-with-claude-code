@@ -1,7 +1,7 @@
 # 15장 자료와 확인 범위
 
-[실습 안내](../../chapters/ch15/README.md) · [요청문 원본](../../chapters/ch15/prompts.md) · [수업 명세](../../tutor/chapters/ch15/chapter.json)
+[실습 안내](../../chapters/ch15/README.md) · [앱 기획 비교본](../../chapters/ch15/mobile-app-plan.md) · [요청문 원본](../../chapters/ch15/prompts.md) · [수업 명세](../../tutor/chapters/ch15/chapter.json)
 
-시장·종목·공시 API가 동작하는 서버를 보관하세요.
+기존 웹 서버와 앱 기획서를 보관하세요. 앱용 API는 16장에서 추가합니다.
 
 2026년 12월 29일 기준으로 공개 요청문과 수업 명세의 연결을 확인했습니다. 이 확인에는 새 컴퓨터에서 전권을 연속으로 실행하는 검사나 실물 휴대전화 검사가 포함되지 않습니다. 이전 판의 장 번호와 진도는 승계하지 않습니다.

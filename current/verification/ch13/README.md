@@ -1,6 +1,6 @@
 # 13장 자료와 확인 범위
 
-[실습 안내](../../chapters/ch13/README.md) · [요청문 원본](../../chapters/ch13/prompts.md) · [수업 명세](../../tutor/chapters/ch13/chapter.json)
+[실습 안내](../../chapters/ch13/README.md) · [챗봇 기획 비교본](../../chapters/ch13/chat-design.md) · [요청문 원본](../../chapters/ch13/prompts.md) · [수업 명세](../../tutor/chapters/ch13/chapter.json)
 
 설계한 질문과 답할 수 있는 범위를 보관하세요.
 
