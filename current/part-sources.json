@@ -8,7 +8,7 @@
       "part": 1,
       "manuscript": "book/part-01.md",
       "title": "PART 1. Claude에게 일을 맡기는 법부터 배웁니다",
-      "manuscript_sha256": "de1f16ee6bb5c92da7a474f9dff68a05db6866c921c7566d0641a5c99718921d",
+      "manuscript_sha256": "b79e65e1506843a4c5a6bd47d151549e455ed2d78e81a3ce1988febbaee50e80",
       "chapters": [
         1,
         2,
@@ -21,7 +21,7 @@
       "part": 2,
       "manuscript": "book/part-02.md",
       "title": "PART 2. AI로 부동산을 분석합니다",
-      "manuscript_sha256": "8d051d3f4febbd59dfe92b30ec3a23e0f9a611efe57ead4f56e5b9f721f0ca68",
+      "manuscript_sha256": "47aa6d094ff24f223d5a380c066202a0409cbc3085cab723f4dcf3054d3948eb",
       "chapters": [
         6,
         7,
@@ -32,7 +32,7 @@
       "part": 3,
       "manuscript": "book/part-03.md",
       "title": "PART 3. 내 주식서비스가 자료를 보여 주고 질문에 답합니다",
-      "manuscript_sha256": "151290470f6b29612ade563dffdb5eef08993d390a6eec263296b0da8c5ae72b",
+      "manuscript_sha256": "8a12bd6e3d18a1d68defc7d0c303894b55d290c6915aca7895159bff04d084d1",
       "chapters": [
         9,
         10,
@@ -57,7 +57,7 @@
       "part": 5,
       "manuscript": "book/part-05.md",
       "title": "PART 5. AI로 기획하고 만드는 YouTube 영상",
-      "manuscript_sha256": "160b50e21192b47d0eb73f8a617679786ed2909adf40e62f55c733e6fa3f40f7",
+      "manuscript_sha256": "15b82ca8c3621aa21a79020e89e0d25184c48dca0aca10696d0463828d032339",
       "chapters": [
         18,
         19,

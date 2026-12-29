@@ -502,16 +502,18 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
-    "fixed_revision": "afead308aa70e04b11ce4b984c752a33cda405b8",
+    "fixed_revision": "6eabba1b4f841b088015f7115f6ba3f81367f578",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",
     "execution_evidence_inherited": false,
     "worktree_dirty_changes_included": false,
-    "previous_fixed_revision": "c36002e6fb191e542d551de5db0427919c8baee7",
+    "previous_fixed_revision": "afead308aa70e04b11ce4b984c752a33cda405b8",
     "authorized_delta_chapters": [
       1,
+      2,
       3,
+      4,
       5,
       6,
       7,
@@ -522,7 +524,7 @@
       12
     ],
     "initial_legacy_provenance_revision": "41a346a05922e884073d2d2f37c3011a6a88a6db",
-    "revision_reason": "Synchronize revised chapters and pin the corrected Cloudflare recovery sources."
+    "revision_reason": "Refresh the manuscript hashes for chapters 1 through 12 after the final editorial review. Reader prompts and recovery sources are unchanged."
   },
   "part_source_mapping": "part-sources.json"
 }
