@@ -5,7 +5,7 @@
   "number": 7,
   "title": "7장. 내 조건에 맞는 아파트를 찾습니다",
   "manuscript": "book/11-chapter-07.md",
-  "manuscript_sha256": "f1f1ffa2f61785b512cb2ce3c9aed1d64085c5275f7dee36275be7a0d2ac58c3",
+  "manuscript_sha256": "e2cede30e3920ece096e176664cbb56d6ffa41c1cdf87b32e0539b70d2d0872a",
   "outcome": "같은 거래의 면적·가격과 주변 거리 조건으로 단지를 검색합니다.",
   "project": "apartment-explorer",
   "start_state": "6장의 두 API 연결과 응답 처리 Test가 있습니다.",

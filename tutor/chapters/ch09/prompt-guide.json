@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 9,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "d70d52fdc79125214fb5f16f4760ccf9aab2d4374f4cf9fdf76de2a048c44179",
+  "manuscript_sha256": "6be78372fbeb5667f5b06a974a0ce6ca3eb282e610ebd4632e7d4ce0b4806164",
   "entries": [
     {
       "id": "P09-01",
@@ -113,7 +113,7 @@
       "id": "P09-08",
       "source": "prompts.md",
       "block_index": 8,
-      "sha256": "5539f19dbfd3b7a40bfdefac1ba874c1f2449ab2cd73ce42d7476ba03e8a3d79",
+      "sha256": "5e58d0617d1ef23662d6147ceee40d6d4a5e467ba7a52a6cd6b85183bd1d2fb9",
       "title": "시장 화면을 만듭니다",
       "target": "coding-assistant",
       "kind": "main",
@@ -174,7 +174,7 @@
       "id": "P09-12",
       "source": "prompts.md",
       "block_index": 12,
-      "sha256": "a399e90368d6d9a740304b8ee919e46ca97247eafd00a9592b74c32225e13559",
+      "sha256": "f9318f66a9f62b667fddc286e524c2c2f5c4c30feb215081a70bd65a4fb2e7a4",
       "title": "종목 하나를 제대로 봅니다",
       "target": "coding-assistant",
       "kind": "main",

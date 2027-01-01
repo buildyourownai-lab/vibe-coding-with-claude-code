@@ -5,7 +5,7 @@
   "number": 10,
   "title": "10장. 이 회사는 최근 무엇을 공시했을까?",
   "manuscript": "book/15-chapter-10.md",
-  "manuscript_sha256": "32f2e9268db14d30bdb7a6dbb6cd795aa6da42e4efcfbb9153add31880cdcd29",
+  "manuscript_sha256": "0138565cb31380cb9b9249c5cbcbcc9c72dd5e1ee10f51de4c9135466be63ae0",
   "outcome": "종목과 공식 공시·원문을 연결합니다.",
   "project": "ai-stock-briefing",
   "start_state": "9장의 시장·검색·종목·차트가 있습니다.",

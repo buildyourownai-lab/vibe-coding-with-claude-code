@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 10,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "32f2e9268db14d30bdb7a6dbb6cd795aa6da42e4efcfbb9153add31880cdcd29",
+  "manuscript_sha256": "0138565cb31380cb9b9249c5cbcbcc9c72dd5e1ee10f51de4c9135466be63ae0",
   "entries": [
     {
       "id": "P10-01",
@@ -97,7 +97,7 @@
       "id": "P10-07",
       "source": "prompts.md",
       "block_index": 7,
-      "sha256": "3f43a97f05d6de9050f13f104a1d8453fe95b713fb95513b687bb5e496259a1a",
+      "sha256": "8503efa1bfac13673db9ab6915fb397bd8104cfedb150017b943d474916addc5",
       "title": "최근 공시부터 보여줍니다",
       "target": "coding-assistant",
       "kind": "main",
@@ -129,7 +129,7 @@
       "id": "P10-09",
       "source": "prompts.md",
       "block_index": 9,
-      "sha256": "7b92399f2685b7d7aefb23a980c9a03d4abaf061ebf14d33ea15d16f03ddaff6",
+      "sha256": "0e85e46db965b5d79dd347ada8a7657d11bf6239e696a14c6c4a8c9b7605b011",
       "title": "공시 유형으로 좁혀 봅니다",
       "target": "coding-assistant",
       "kind": "main",

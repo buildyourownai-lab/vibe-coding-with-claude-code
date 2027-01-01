@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 11,
   "project": "ai-stock-briefing",
-  "manuscript_sha256": "2037a80f3b92fc82230c26d159497db486eebb292593a04cec8cdf674540c399",
+  "manuscript_sha256": "db88c85fcfca85007f6fb78d08664f1c7e4b09f37107968dd91081d6f35ea528",
   "entries": [
     {
       "id": "P11-01",
@@ -66,13 +66,13 @@
       "id": "P11-05",
       "source": "prompts.md",
       "block_index": 5,
-      "sha256": "362e31a22c709ba769bed0e4e6bc2960e1a4cddcff3066745072ba79697a77b9",
+      "sha256": "6922e561f39e03830aede64a1f3bb2313b1ed89b831d1dfbb89492beb82aa404",
       "title": "AI에게 넘기기 전에, 자료부터 정리합니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "AI에 전달할 근거 준비",
       "before": "9~10장 시장·종목·차트·공시가 실제로 작동하는지 확인.",
-      "after": "출처·기준일·계산값이 있는 근거 묶음",
+      "after": "기준일·출처·계산값과 최근 공시의 전체 건수, 대표 공시의 근거를 확인합니다.",
       "objective_ids": [
         "ch11-g02"
       ]
@@ -127,13 +127,13 @@
       "id": "P11-09",
       "source": "prompts.md",
       "block_index": 9,
-      "sha256": "235ccce57ec1e5dc3d6a0247b726e3fd154f0b6346286dcc9928d60e91e7f940",
+      "sha256": "b437eb019d02c31f8d734cccfaa69f0af48b0fb4f09d29c2e74fc3a9a20612b2",
       "title": "AI가 실패해도 주가와 공시는 그대로 봅니다",
       "target": "coding-assistant",
       "kind": "main",
       "when": "AI 실패 격리 구현",
       "before": "기존 시장·검색·차트·공시와 브리핑 경계 확인.",
-      "after": "기존 기능 유지와 이해 가능한 실패 안내",
+      "after": "버튼을 거듭 눌러도 한 번만 요청하는지, 생성 실패 후에도 시세와 공시가 보이는지 확인합니다.",
       "objective_ids": [
         "ch11-g05"
       ]
