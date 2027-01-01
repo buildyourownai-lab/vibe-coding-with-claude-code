@@ -32,6 +32,7 @@ export interface IndexSummary {
 }
 
 export interface MarketOverview {
+  refreshFailed?: boolean;
   stockBaseDate: string;
   indices: IndexSummary[];
   topGainers: RankedStock[];
@@ -111,10 +112,19 @@ async function buildMarketOverview(): Promise<MarketOverview> {
   };
 }
 
+const pending = new Map<string, Promise<MarketOverview>>();
+
 export async function getMarketOverview({ bypassSummary = false } = {}): Promise<MarketOverview> {
   if (bypassSummary || getCacheTransport() !== "rest") return buildMarketOverview();
 
   // Use Seoul date for the cache key while showing the official trading dates in the summary.
   const day = formatYyyyMmDd(new Date());
-  return withCache(`market-summary:v2:${day}`, CACHE_TTL_SECONDS.marketSummary, buildMarketOverview);
+  const current = pending.get(day);
+  if (current) return current;
+  const task = withCache<MarketOverview>(
+    `market-summary:v2:${day}`, CACHE_TTL_SECONDS.marketSummary, buildMarketOverview,
+    previous => ({ ...previous, refreshFailed: true }),
+  ).finally(() => pending.delete(day));
+  pending.set(day, task);
+  return task;
 }

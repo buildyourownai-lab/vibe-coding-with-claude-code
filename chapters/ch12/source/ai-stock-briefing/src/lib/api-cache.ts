@@ -113,22 +113,32 @@ function logCacheWarning(action: string, err: unknown): void {
 export async function withCache<T>(
   key: string,
   ttlSeconds: number,
-  compute: () => Promise<T>
+  compute: () => Promise<T>,
+  webFallback?: (previous: T) => T,
 ): Promise<T> {
   if (getCacheTransport() === "rest") {
     const day = formatYyyyMmDd(new Date());
     const midnight = Date.parse(day.replace(/(....)(..)(..)/, "$1-$2-$3T00:00:00+09:00")) + 86400000;
     const summary = key.startsWith("market-summary:");
-    const url = "https://stock.studyailab.com/__reader/market/" + day;
+    const url = "https://stock.studyailab.com/__reader/market/" + encodeURIComponent(key);
     const edge = summary && typeof caches !== "undefined" ? (caches as CacheStorage & { default?: Cache }).default : undefined;
     const copy = await edge?.match(url).then(r => r?.json() as Promise<{ value: T; until: number }> | undefined).catch(() => undefined);
     if (copy && copy.until > Date.now()) return copy.value;
     const bounds = { until: Math.min(Date.now() + ttlSeconds * 1000, midnight) };
-    const value = await expiry.run(bounds, () => loadCached(key, ttlSeconds, compute));
+    let value: T;
+    try {
+      value = await expiry.run(bounds, () => loadCached(key, ttlSeconds, compute));
+    } catch (error) {
+      const now = Date.now();
+      if (summary && webFallback && copy && now < Math.min(midnight, copy.until + 3600000)) {
+        return webFallback(copy.value);
+      }
+      throw error;
+    }
     limitExpiry(bounds.until);
     if (edge && bounds.until > Date.now()) {
       await edge.put(url, Response.json({ value, until: bounds.until }, { headers: {
-        "Cache-Control": "public, max-age=" + Math.max(1, Math.floor((bounds.until - Date.now()) / 1000)),
+        "Cache-Control": "public, max-age=" + Math.max(1, Math.floor((Math.min(midnight, bounds.until + 3600000) - Date.now()) / 1000)),
       }})).catch(() => console.warn("시장 요약을 지역 저장소에 기록하지 못했습니다."));
     }
     return value;

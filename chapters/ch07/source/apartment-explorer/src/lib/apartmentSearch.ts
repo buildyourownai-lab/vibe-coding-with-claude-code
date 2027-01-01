@@ -89,21 +89,36 @@ export async function searchApartments(
       return { status: "region_ambiguous", message: region.message, candidates: region.candidates };
     }
 
+    now = new Date(now.getTime() + 9 * 3600000);
     const months = lastYearMonths(now);
-    const pages = await Promise.all(
-      months.map((dealYmd) => fetchAptTrades({ lawdCd: region.lawdCd, dealYmd })),
-    );
-    const allTrades = pages.flat();
+    const allTrades: AptTradeRecord[] = [];
+    for (let i = 0; i < months.length; i += 3) {
+      const pages = await Promise.all(months.slice(i,i+3).map(dealYmd =>
+        fetchAptTrades({ lawdCd: region.lawdCd, dealYmd })));
+      allTrades.push(...pages.flat());
+    }
 
     const oneYearAgo = new Date(now);
     oneYearAgo.setUTCFullYear(oneYearAgo.getUTCFullYear() - 1);
     const isoNow = isoDate(now);
     const isoOneYearAgo = isoDate(oneYearAgo);
 
-    const normalTrades = allTrades.filter(
+    const identity = (t: AptTradeRecord) => JSON.stringify([t.legalDong, t.jibun, t.aptName,
+      t.buildingDong, t.floor, t.exclusiveAreaSqm, t.dealDate, t.dealAmountManwon]);
+    const cancelled = new Map<string, number>();
+    for (const t of allTrades) {
+      if (t.isCancelled) cancelled.set(identity(t), (cancelled.get(identity(t)) ?? 0) + 1);
+    }
+    const normalTrades = allTrades.filter(t => {
+      if (t.isCancelled) return false;
+      const key = identity(t);
+      const count = cancelled.get(key) ?? 0;
+      if (!count) return true;
+      cancelled.set(key, count - 1);
+      return false;
+    }).filter(
       (t) =>
         t.legalDong === region.legalDongName &&
-        !t.isCancelled &&
         t.dealDate >= isoOneYearAgo &&
         t.dealDate <= isoNow,
     );
@@ -121,6 +136,12 @@ export async function searchApartments(
 
     const results: ApartmentComplexResult[] = [];
 
+    const addressesByQuery = new Map<string, ReturnType<typeof searchAddress>>();
+    const placesByCoords = new Map<string, ReturnType<typeof searchNearbyByCategory>>();
+    function nearby(key: string, load: () => ReturnType<typeof searchNearbyByCategory>) {
+      if (!placesByCoords.has(key)) placesByCoords.set(key,load());
+      return placesByCoords.get(key)!;
+    }
     for (const trades of groups.values()) {
       const areaTrades = trades.filter(
         (t) => t.exclusiveAreaSqm >= criteria.minAreaSqm && t.exclusiveAreaSqm <= criteria.maxAreaSqm,
@@ -134,13 +155,16 @@ export async function searchApartments(
 
       const sample = areaTrades[0];
       const addressQuery = `${region.sido} ${region.sigungu} ${sample.legalDong} ${sample.jibun}`;
-      const addresses = await searchAddress(addressQuery);
+      if (!addressesByQuery.has(addressQuery)) addressesByQuery.set(addressQuery,searchAddress(addressQuery));
+      const addresses = await addressesByQuery.get(addressQuery)!;
       if (addresses.length === 0) continue;
       const coords = addresses[0].coords;
 
       const [subwayStations, schools] = await Promise.all([
-        searchNearbyByCategory(coords, SUBWAY_CATEGORY_CODE, criteria.maxSubwayDistanceMeters, 1),
-        searchNearbyByKeyword(coords, "초등학교", criteria.maxSchoolDistanceMeters, 1),
+        nearby(`역/${coords.lng}/${coords.lat}/${criteria.maxSubwayDistanceMeters}`,
+          () => searchNearbyByCategory(coords, SUBWAY_CATEGORY_CODE, criteria.maxSubwayDistanceMeters, 1)),
+        nearby(`학교/${coords.lng}/${coords.lat}/${criteria.maxSchoolDistanceMeters}`,
+          () => searchNearbyByKeyword(coords, "초등학교", criteria.maxSchoolDistanceMeters, 1)),
       ]);
       if (subwayStations.length === 0 || schools.length === 0) continue;
 

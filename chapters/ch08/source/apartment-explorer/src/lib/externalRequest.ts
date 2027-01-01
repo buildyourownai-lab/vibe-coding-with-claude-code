@@ -39,8 +39,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /*
   외부 API는 두 가지로 실패한다. 응답 코드로 거절하는 것과 연결 자체가 열리지 않는 것이다.
   뒤쪽은 fetch가 예외로 던지므로 감싸지 않으면 예상하지 못한 오류로 새어 나가고, 사용자는
-  검색 조건이 잘못된 줄 오해한다. 연결 실패는 다시 시도하면 붙는 경우가 많아 HTTP 429와
-  같은 사다리를 태우고, 사다리를 다 쓰면 어느 API가 끊겼는지 밝혀 알린다.
+  검색 조건이 잘못된 줄 오해한다. 연결 실패나 일시적인 서버 오류만 다시 시도한다.
+  인증 오류와 요청 한도 초과는 즉시 알린다.
 
   시간 제한은 시도마다 따로 두지 않고 재시도 전체에 하나만 둔다. 시도마다 두면 응답을
   주지 않는 API에 제한 시간 x 시도 횟수만큼 묶이고, 사용자는 답이 오지 않는 화면을 몇 분씩
@@ -70,7 +70,8 @@ export async function requestWithRetry({
       continue;
     }
     if (response.ok) return response;
-    if (response.status !== 429 || lastAttempt) return response;
+    if (![408,500,502,503,504].includes(response.status) || lastAttempt) return response;
+    await response.body?.cancel().catch(() => {});
   }
   throw fail(`${label} 재시도 한도를 초과했습니다.`);
 }

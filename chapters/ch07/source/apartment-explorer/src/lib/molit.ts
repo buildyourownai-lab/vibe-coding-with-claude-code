@@ -63,6 +63,7 @@ function toRecord(item: Record<string, unknown>): AptTradeRecord {
 interface ParsedAptTradePage {
   records: AptTradeRecord[];
   totalCount: number;
+  pageNo: number;
 }
 
 function parseAptTradePage(xml: string): ParsedAptTradePage {
@@ -80,8 +81,8 @@ function parseAptTradePage(xml: string): ParsedAptTradePage {
 
   const header = parsed?.response?.header;
   // 정상 응답 코드는 "00"과 "000" 두 형태로 관측된다. 2026-08-30 실제 응답은 "000"이었다.
-  if (header && header.resultCode !== "00" && header.resultCode !== "000") {
-    throw new Error(`MOLIT API 오류: ${header.resultCode} ${header.resultMsg ?? ""}`);
+  if (!header || (header.resultCode !== "00" && header.resultCode !== "000")) {
+    throw new Error(`MOLIT API 오류: ${header?.resultCode} ${header?.resultMsg ?? ""}`);
   }
 
   const body = parsed?.response?.body;
@@ -89,7 +90,7 @@ function parseAptTradePage(xml: string): ParsedAptTradePage {
   const list = Array.isArray(items) ? items : items ? [items] : [];
   const records = list.map(toRecord);
 
-  return { records, totalCount: Number(body?.totalCount ?? records.length) };
+  return { records, totalCount: /^\d+$/.test(body?.totalCount) ? Number(body.totalCount) : NaN, pageNo: Number(body?.pageNo) };
 }
 
 /** API 응답 XML 문자열을 파싱해 거래 목록으로 변환한다. 네트워크 호출 없이 단독으로 테스트 가능. */
@@ -98,7 +99,7 @@ export function parseAptTradeXml(xml: string): AptTradeRecord[] {
 }
 
 /** 한 시군구·한 달치 거래를 페이지 전체(totalCount만큼) 가져온다. */
-export async function fetchAptTrades({
+async function collectMonth({
   lawdCd,
   dealYmd,
   numOfRows = 1000,
@@ -110,6 +111,7 @@ export async function fetchAptTrades({
 
   const all: AptTradeRecord[] = [];
   let pageNo = 1;
+  let expected: number | undefined;
 
   while (true) {
     const query = new URLSearchParams({
@@ -121,11 +123,17 @@ export async function fetchAptTrades({
     const requestUrl = `${ENDPOINT}?serviceKey=${serviceKeyValue(serviceKey)}&${query.toString()}`;
 
     const res = await fetch(requestUrl, { cache: "no-store" });
+    if (!res.ok) throw new Error(`국토교통부 HTTP ${res.status}`);
     const xml = await res.text();
     const page = parseAptTradePage(xml);
+    expected ??= page.totalCount;
+    if (!Number.isSafeInteger(expected) || page.totalCount !== expected ||
+        (Number.isFinite(page.pageNo) && page.pageNo !== pageNo) ||
+        page.records.length !== Math.min(numOfRows, expected - all.length)) {
+      throw new Error(`${dealYmd} 실거래 자료가 불완전합니다.`);
+    }
     all.push(...page.records);
-
-    if (page.records.length === 0 || all.length >= page.totalCount) break;
+    if (all.length === expected) break;
     pageNo += 1;
   }
 
@@ -136,4 +144,43 @@ export function formatAptTrade(t: AptTradeRecord): string {
   const price = `${t.dealAmountManwon.toLocaleString("ko-KR")}만원`;
   const cancelNote = t.isCancelled ? ` [거래해제됨, 해제일 ${t.cancelledDate}]` : "";
   return `${t.aptName} (${t.legalDong} ${t.jibun}) · 전용 ${t.exclusiveAreaSqm}㎡ · ${t.floor}층 · ${t.buildYear}년 건축 · 계약일 ${t.dealDate} · ${price}${cancelNote}`;
+}
+
+type Snapshot = { rows: AptTradeRecord[]; count: number; saved: number; ttl: number };
+const local = new Map<string, Snapshot>();
+const pending = new Map<string, Promise<AptTradeRecord[]>>();
+
+export async function fetchAptTrades(params: FetchAptTradesParams): Promise<AptTradeRecord[]> {
+  if (!process.env.MOLIT_SERVICE_KEY) throw new Error("MOLIT_SERVICE_KEY가 설정되어 있지 않습니다.");
+  const { lawdCd, dealYmd } = params;
+  if (!/^\d{5}$/.test(lawdCd) || !/^\d{4}(0[1-9]|1[0-2])$/.test(dealYmd)) throw new Error("시군구와 계약월을 확인해 주세요.");
+  const key = `https://apartment-explorer.invalid/molit/v1/${lawdCd}/${dealYmd}`;
+  const now = Date.now();
+  const seoul = new Date(now + 9 * 3600000);
+  const lastMonth = new Date(Date.UTC(seoul.getUTCFullYear(), seoul.getUTCMonth()-1, 1)).toISOString().slice(0,7).replace("-","");
+  const ttl = (dealYmd >= lastMonth ? 1 : 24) * 3600000;
+  function valid(row: AptTradeRecord) {
+    return row && row.aptName && row.legalDong && Number.isFinite(row.exclusiveAreaSqm) && row.exclusiveAreaSqm > 0 &&
+      Number.isFinite(row.dealAmountManwon) && row.dealAmountManwon > 0 && typeof row.isCancelled === "boolean" &&
+      row.dealDate.slice(0,7).replace("-","") === dealYmd && (!row.raw.sggCd || String(row.raw.sggCd) === lawdCd) &&
+      Number.isFinite(Date.parse(row.dealDate)) && new Date(row.dealDate).toISOString().slice(0,10) === row.dealDate;
+  }
+  async function load() {
+    try {
+      const saved: Snapshot | undefined = local.get(key);
+      if (saved && saved.saved <= now && now - saved.saved < Math.min(ttl,saved.ttl) &&
+          Array.isArray(saved.rows) && saved.count === saved.rows.length && saved.rows.every(valid)) return saved.rows;
+    } catch { /* 읽지 못하면 원본을 다시 확인한다. */ }
+    const rows = await collectMonth(params);
+    if (!rows.every(valid)) throw new Error(`${dealYmd} 거래 내역을 확인할 수 없습니다.`);
+    const value = { rows, count: rows.length, saved: Date.now(), ttl };
+    local.set(key,value);
+    if (local.size > 32) local.delete(local.keys().next().value!);
+    return rows;
+  }
+  const existing = pending.get(key);
+  if (existing) return existing;
+  const task = load().finally(() => pending.delete(key));
+  pending.set(key,task);
+  return task;
 }

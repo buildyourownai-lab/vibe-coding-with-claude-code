@@ -28,9 +28,11 @@ export async function resolveRegion(query: string): Promise<RegionResolution> {
     };
   }
 
-  const regionLookups = await Promise.all(
-    addresses.map((address) => coordToRegionCode(address.coords)),
-  );
+  const unique = [...new Map(addresses.map(({ coords }) => [`${coords.lng}/${coords.lat}`,coords])).values()];
+  const regionLookups: KakaoRegionCode[][] = [];
+  for (let i = 0; i < unique.length; i += 4) {
+    regionLookups.push(...await Promise.all(unique.slice(i,i+4).map(coords => coordToRegionCode(coords))));
+  }
   const legalRegions = regionLookups
     .map((codes) => codes.find((c) => c.regionType === "B"))
     .filter((c): c is KakaoRegionCode => c !== undefined);

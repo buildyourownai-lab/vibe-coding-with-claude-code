@@ -46,6 +46,9 @@ export default async function Home() {
       </header>
 
       <main className={styles.main}>
+        {overview.refreshFailed && (
+          <p role="status">갱신에 실패해 직전에 확인한 {formatBaseDateLabel(overview.stockBaseDate)} 기준 자료를 보여 드립니다.</p>
+        )}
         <form className={styles.searchForm} action="/search" method="get" role="search">
           <label className={styles.visuallyHidden} htmlFor="stock-search">
             종목명 또는 종목코드

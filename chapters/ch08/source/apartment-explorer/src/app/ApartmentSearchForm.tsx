@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, ReactNode, useState } from "react";
+import { FormEvent, ReactNode, useRef, useState } from "react";
 import type { ApartmentComplexResult, ApartmentSearchOutcome } from "@/lib/apartmentSearch";
 
 type SearchInput = {
@@ -200,6 +200,7 @@ export default function SearchForm() {
   const [input, setInput] = useState(defaults);
   const [result, setResult] = useState<SearchResult | null>(null);
   const [error, setError] = useState<{ code: SearchErrorCode; message: string; suggestions?: string[] } | null>(null);
+  const busy = useRef(false);
   const [loading, setLoading] = useState(false);
 
   const setNumber = (key: keyof SearchInput, value: string) =>
@@ -207,6 +208,8 @@ export default function SearchForm() {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (busy.current) return;
+    busy.current = true;
     setLoading(true);
     setError(null);
     setResult(null);
@@ -223,7 +226,7 @@ export default function SearchForm() {
       const response = await fetch(`/api/apartments/search?${params.toString()}`);
       const payload = (await response.json()) as ApartmentSearchOutcome;
       if (payload.status === "ok" || payload.status === "no_match") {
-        const queriedOn = new Date().toISOString().slice(0, 10);
+        const queriedOn = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
         const from = `${Number(queriedOn.slice(0, 4)) - 1}${queriedOn.slice(4)}`;
         const candidates = payload.status === "ok"
           ? payload.results.map(toApartmentResult)
@@ -254,6 +257,7 @@ export default function SearchForm() {
           : "검색 처리 중 예상하지 못한 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.",
       });
     } finally {
+      busy.current = false;
       setLoading(false);
     }
   }

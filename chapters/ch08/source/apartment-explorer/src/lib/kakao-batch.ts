@@ -31,6 +31,10 @@ export function createKakaoBatchFetch(binding: Binding): FetchLike {
           body: JSON.stringify(batch.map(item => item.url)),
           signal: AbortSignal.timeout(25000),
         }));
+        if ([401,403,429].includes(response.status)) {
+          batch.forEach(item => item.resolve(Response.json({}, { status: response.status })));
+          continue;
+        }
         if (!response.ok) throw new Error(`Kakao batch unavailable (${response.status})`);
         const results = await response.json() as { status?: number; body?: string; error?: boolean }[];
         if (!Array.isArray(results) || results.length !== batch.length) throw new Error("Invalid Kakao batch response");
