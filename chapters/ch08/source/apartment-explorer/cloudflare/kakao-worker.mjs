@@ -15,6 +15,7 @@ const worker = {
           ['/v2/local/search/address.json', '/v2/local/search/category.json', '/v2/local/search/keyword.json', '/v2/local/geo/coord2regioncode.json'].includes(url.pathname);
       } catch { return false; }
     })) return new Response(null, { status: 400 });
+    console.info("kakao_api_requests", { count: urls.length });
     const results = [];
     // Stay below both the 50-subrequest and six-open-connection limits. Never
     // follow redirects with credentials; retries remain in the existing client.

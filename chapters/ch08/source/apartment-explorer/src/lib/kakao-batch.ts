@@ -25,6 +25,7 @@ export function createKakaoBatchFetch(binding: Binding): FetchLike {
         if (!authorization || batch.some(item => new Headers(item.init.headers).get("Authorization") !== authorization)) {
           throw new Error("Invalid Kakao batch credentials");
         }
+        console.info("kakao_batch", { count: batch.length });
         const response = await binding.fetch(new Request("https://kakao.internal/batch", {
           method: "POST",
           headers: { Authorization: authorization, "Content-Type": "application/json" },

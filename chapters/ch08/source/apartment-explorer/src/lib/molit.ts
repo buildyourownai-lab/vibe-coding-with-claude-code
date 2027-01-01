@@ -175,7 +175,8 @@ const pending = new Map<string, Promise<AptTradeRecord[]>>();
 
 export async function fetchAptTrades(params: FetchAptTradesParams): Promise<AptTradeRecord[]> {
   if (!process.env.MOLIT_SERVICE_KEY) throw new MolitApiError("MOLIT_SERVICE_KEY가 설정되어 있지 않습니다.");
-  const { lawdCd, dealYmd } = params;
+  const { lawdCd, dealYmd, numOfRows = 1000 } = params;
+  if (!Number.isSafeInteger(numOfRows) || numOfRows <= 0) throw new MolitApiError("한 페이지 거래 건수는 양의 정수여야 합니다.");
   if (!/^\d{5}$/.test(lawdCd) || !/^\d{4}(0[1-9]|1[0-2])$/.test(dealYmd)) throw new MolitApiError("시군구와 계약월을 확인해 주세요.");
   const key = `https://apartment-explorer.invalid/molit/v1/${lawdCd}/${dealYmd}`;
   const store = (globalThis.caches as (CacheStorage & { default?: Cache }) | undefined)?.default;

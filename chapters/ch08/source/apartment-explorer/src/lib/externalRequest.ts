@@ -61,6 +61,7 @@ export async function requestWithRetry({
     const lastAttempt = attempt === retryDelays.length - 1;
     let response: Response;
     try {
+      if (process.env.CLOUDFLARE_KAKAO_BATCH === "1" && label === "MOLIT API") console.info("molit_request");
       response = await fetcher(url, { ...init, signal });
     } catch (error) {
       // 예산을 다 쓴 뒤에는 남은 대기 시간을 더 태우지 않는다.
