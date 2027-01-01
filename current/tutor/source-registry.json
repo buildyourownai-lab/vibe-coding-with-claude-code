@@ -74,7 +74,7 @@
     },
     "ch07": {
       "project": "apartment-explorer",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/6b23601d5e5b0125abf2db7d904ffafb8ad6b10c/chapters/ch07/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/ef1173631a649d2903dd51585adfd59e8610a262/chapters/ch07/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "같은 프로젝트의 앞 장 완료 상태 (장 번호·판본을 확인)",
@@ -82,11 +82,11 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "6b23601d5e5b0125abf2db7d904ffafb8ad6b10c"
+      "fixed_revision": "ef1173631a649d2903dd51585adfd59e8610a262"
     },
     "ch08": {
       "project": "apartment-explorer",
-      "finish_expected_url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/6b23601d5e5b0125abf2db7d904ffafb8ad6b10c/chapters/ch08/source",
+      "finish_expected_url": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code/tree/ef1173631a649d2903dd51585adfd59e8610a262/chapters/ch08/source",
       "finish_local_path": null,
       "start_local_path": null,
       "start_expected": "같은 프로젝트의 앞 장 완료 상태 (장 번호·판본을 확인)",
@@ -94,7 +94,7 @@
       "execution_verified": false,
       "source_hash": null,
       "legacy_evidence_inherited": false,
-      "fixed_revision": "6b23601d5e5b0125abf2db7d904ffafb8ad6b10c"
+      "fixed_revision": "ef1173631a649d2903dd51585adfd59e8610a262"
     },
     "ch09": {
       "project": "ai-stock-briefing",
