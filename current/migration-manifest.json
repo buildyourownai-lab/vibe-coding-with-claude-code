@@ -502,7 +502,7 @@
   "author_private_dependencies": false,
   "unchanged_chapters_01_12": {
     "repository": "https://github.com/buildyourownai-lab/vibe-coding-with-claude-code",
-    "fixed_revision": "6eabba1b4f841b088015f7115f6ba3f81367f578",
+    "fixed_revision": "3e9d8831c1efb3a61de2644d0878677da994c1f9",
     "contract_template": "tutor/chapters/chNN/chapter.json",
     "prompt_guide_template": "tutor/chapters/chNN/prompt-guide.json",
     "prompts_template": "tutor/chapters/chNN/prompts.md",

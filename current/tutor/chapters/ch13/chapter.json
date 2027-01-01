@@ -4,7 +4,7 @@
   "number": 13,
   "title": "13장. 내 주식서비스의 챗봇을 기획합니다",
   "manuscript": "book/18-chapter-13.md",
-  "manuscript_sha256": "583e43870d46a93a87148001922571dede2a82e17649e44d28f3edf84ed4ba12",
+  "manuscript_sha256": "cff46afd2091cc181d86feb56764119813dddfcbd4f62d7543edf13eaa60f12c",
   "project": "ai-stock-briefing",
   "required_services": [],
   "required_accounts_permissions": [],

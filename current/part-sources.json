@@ -7,8 +7,8 @@
     {
       "part": 1,
       "manuscript": "book/part-01.md",
-      "title": "PART 1. Claude에게 일을 맡기는 법부터 배웁니다",
-      "manuscript_sha256": "b79e65e1506843a4c5a6bd47d151549e455ed2d78e81a3ce1988febbaee50e80",
+      "title": "PART 1. Claude에게 영화 흥행 보고서를 맡깁니다",
+      "manuscript_sha256": "a2b0e88436f30c1f0e1b0649cd925f38c552cb73f79afddf95b0c6c6374070ef",
       "chapters": [
         1,
         2,
@@ -20,8 +20,8 @@
     {
       "part": 2,
       "manuscript": "book/part-02.md",
-      "title": "PART 2. AI로 부동산을 분석합니다",
-      "manuscript_sha256": "47aa6d094ff24f223d5a380c066202a0409cbc3085cab723f4dcf3054d3948eb",
+      "title": "PART 2. 내 조건에 맞는 아파트를 찾는 웹사이트를 만듭니다",
+      "manuscript_sha256": "bbc4685bd7cb9ef8c2caddc33bbdc9eb4fbb0ed44e0941aa8a2a0c9d91860233",
       "chapters": [
         6,
         7,
@@ -31,8 +31,8 @@
     {
       "part": 3,
       "manuscript": "book/part-03.md",
-      "title": "PART 3. 내 주식서비스가 자료를 보여 주고 질문에 답합니다",
-      "manuscript_sha256": "8a12bd6e3d18a1d68defc7d0c303894b55d290c6915aca7895159bff04d084d1",
+      "title": "PART 3. 주식 정보를 모으고 질문에 답하는 챗봇을 만듭니다",
+      "manuscript_sha256": "f9896d078e8d37e1d47cd29d6d54b3847a3ecb971e560f50ded4d95903cc5645",
       "chapters": [
         9,
         10,
@@ -45,8 +45,8 @@
     {
       "part": 4,
       "manuscript": "book/part-04.md",
-      "title": "PART 4. 만든 웹서비스를 Android와 iPhone 앱으로 확장합니다",
-      "manuscript_sha256": "11edba502c9f5b5655fb30661efdcddef8ae833631ec57c8214177ba2347e457",
+      "title": "PART 4. 주식 웹서비스를 스마트폰 앱으로 확장합니다",
+      "manuscript_sha256": "7393f097e6a66b0501546068b5db1383d27e088b8c33618f4d025163ee547929",
       "chapters": [
         15,
         16,
@@ -56,8 +56,8 @@
     {
       "part": 5,
       "manuscript": "book/part-05.md",
-      "title": "PART 5. AI로 기획하고 만드는 YouTube 영상",
-      "manuscript_sha256": "15b82ca8c3621aa21a79020e89e0d25184c48dca0aca10696d0463828d032339",
+      "title": "PART 5. 아이디어 하나로 유튜브 쇼츠를 만듭니다",
+      "manuscript_sha256": "5df88e81ee87aef6a4be9ffbb38c8c8b0c6af9e845d42dd6a2fcf4977945ebde",
       "chapters": [
         18,
         19,
