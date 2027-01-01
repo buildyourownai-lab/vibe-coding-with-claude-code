@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { cache } from "react";
 import {
-  getLatestStockPriceByCode,
+  getStockHistorySnapshot,
   getLatestStockPrices,
-  getYearlyDailyPrices,
 } from "@/lib/stock-price-api";
 import { subtractDaysYyyyMmDd } from "@/lib/trading-date";
 import {
@@ -19,16 +19,23 @@ import styles from "./stock.module.css";
 
 export const dynamic = "force-dynamic";
 
+const loadHistory = cache(getStockHistorySnapshot);
+
+export async function generateMetadata({ params }: { params: Promise<{ code: string }> }) {
+  const { code } = await params;
+  const snapshot = await loadHistory(code).catch(() => null);
+  return { title: snapshot ? `${snapshot.item.itmsNm}(${code}) 주가·시세` : "종목 자료 확인" };
+}
+
 export default async function StockDetailPage({
   params,
 }: {
   params: Promise<{ code: string }>;
 }) {
   const { code } = await params;
-  const [stock, market, yearly] = await Promise.all([
-    getLatestStockPriceByCode(code),
+  const [stock, market] = await Promise.all([
+    loadHistory(code),
     getLatestStockPrices(1),
-    getYearlyDailyPrices(code),
   ]);
 
   if (!stock) {
@@ -42,7 +49,7 @@ export default async function StockDetailPage({
     );
   }
 
-  const { basDt, item } = stock;
+  const { basDt, item, yearly } = stock;
   const price = Number(item.clpr);
   const change = Number(item.vs);
   const changeRate = Number(item.fltRt);

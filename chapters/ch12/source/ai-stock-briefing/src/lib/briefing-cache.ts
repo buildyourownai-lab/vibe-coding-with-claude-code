@@ -22,7 +22,7 @@ const BRIEFING_CACHE_TTL_SECONDS = 60 * 60;
 function buildCacheKey(code: string, packet: EvidencePacket): string {
   // generatedAt은 요청 시각이라 매번 달라진다. 근거가 같은 요청의 캐시를
   // 재사용할 수 있도록 키에서는 생성 시각만 제외한다.
-  const identity = `${GEMINI_MODEL_ID}\n${buildPrompt({ ...packet, generatedAt: "" })}`;
+  const identity = `grounded-v1\n${GEMINI_MODEL_ID}\n${buildPrompt({ ...packet, generatedAt: "" })}`;
   const hash = crypto.createHash("sha256").update(identity).digest("hex");
   return `briefing:${code}:${hash}`;
 }

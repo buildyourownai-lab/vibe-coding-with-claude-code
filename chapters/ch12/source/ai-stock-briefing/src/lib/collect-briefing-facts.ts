@@ -1,8 +1,8 @@
 import "server-only";
 
-import { getLatestStockPriceByCode, getYearlyDailyPrices } from "./stock-price-api";
+import { getStockHistorySnapshot } from "./stock-price-api";
 import { getLatestIndexQuote } from "./market-index-api";
-import { DISCLOSURE_TYPES, getDisclosurePageByStockCode, getDisclosureTypeCounts, getRecentDisclosuresByStockCode, type DisclosureTypeCode } from "./dart-disclosure-api";
+import { DISCLOSURE_TYPES, getDisclosurePageByStockCode, getRecentDisclosuresByStockCode, type DisclosureTypeCode } from "./dart-disclosure-api";
 import { formatYyyyMmDd, subtractDaysYyyyMmDd } from "./trading-date";
 import { formatBaseDateLabel } from "./format";
 import {
@@ -13,7 +13,7 @@ import {
 } from "./briefing-facts";
 
 export async function collectBriefingFacts(code: string): Promise<BriefingFacts | null> {
-  const stock = await getLatestStockPriceByCode(code);
+  const stock = await getStockHistorySnapshot(code);
   if (!stock) {
     return null;
   }
@@ -22,15 +22,14 @@ export async function collectBriefingFacts(code: string): Promise<BriefingFacts 
   const beginDate = subtractDaysYyyyMmDd(endDate, 365);
 
   const representativeTypes: DisclosureTypeCode[] = ["A", "B", "I"];
-  const [kospi, kosdaq, yearly, filings] = await Promise.all([
+  const [kospi, kosdaq, filings] = await Promise.all([
     getLatestIndexQuote("코스피"),
     getLatestIndexQuote("코스닥"),
-    getYearlyDailyPrices(code),
     collectBriefingFilings(code, beginDate, endDate, representativeTypes),
   ]);
-  const { disclosurePage, typeCounts, typedPages } = filings;
+  const { disclosurePage, typedPages } = filings;
 
-  const { item, basDt } = stock;
+  const { item, basDt, yearly } = stock;
   const stockFact = {
     name: item.itmsNm,
     code: item.srtnCd,
@@ -47,7 +46,6 @@ export async function collectBriefingFacts(code: string): Promise<BriefingFacts 
     endDate: disclosurePage.endDate,
     totalCount: disclosurePage.totalCount,
     items: disclosurePage.items,
-    typeCounts,
     representative: typedPages.flatMap((page, index) => page.items.map((item) => ({
       ...item,
       disclosureType: representativeTypes[index],
@@ -85,10 +83,6 @@ async function collectBriefingFilings(
   const typedPages = await Promise.all(representativeTypes.map((disclosureType) =>
     getDisclosurePageByStockCode(code, beginDate, endDate, 1, { disclosureType }),
   ));
-  const knownTotals = Object.fromEntries(representativeTypes.map((type, index) => [type, typedPages[index].totalCount]));
-  const [disclosurePage, typeCounts] = await Promise.all([
-    getRecentDisclosuresByStockCode(code, beginDate, endDate),
-    getDisclosureTypeCounts(code, beginDate, endDate, knownTotals),
-  ]);
-  return { disclosurePage, typeCounts, typedPages };
+  const disclosurePage = await getRecentDisclosuresByStockCode(code, beginDate, endDate);
+  return { disclosurePage, typedPages };
 }

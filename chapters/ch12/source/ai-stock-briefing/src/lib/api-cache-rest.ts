@@ -15,9 +15,10 @@ async function request(method: string, params: Record<string, string>, body?: un
     return method === "POST" ? undefined : await response.json();
   } catch { throw new Error("Supabase REST cache request failed"); }
 }
-export async function readRestCache<T>(key: string): Promise<T | undefined> {
-  const rows = await request("GET", { select: "payload", cache_key: `eq.${key}`, expires_at: `gt.${new Date().toISOString()}`, limit: "1" });
+export async function readRestCache<T>(key: string, onExpiry?: (time: number) => void): Promise<T | undefined> {
+  const rows = await request("GET", { select: "payload,expires_at", cache_key: `eq.${key}`, expires_at: `gt.${new Date().toISOString()}`, limit: "1" });
   if (!Array.isArray(rows) || rows.length > 1 || rows.some(row => !row || typeof row !== "object" || !("payload" in row))) throw new Error("Invalid Supabase cache response");
+  if (rows.length) onExpiry?.(Date.parse(rows[0].expires_at));
   return rows[0]?.payload as T | undefined;
 }
 export async function writeRestCache<T>(key: string, value: T, ttlSeconds: number): Promise<void> {

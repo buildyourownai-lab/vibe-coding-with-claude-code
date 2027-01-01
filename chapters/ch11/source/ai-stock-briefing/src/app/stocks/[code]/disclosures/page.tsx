@@ -57,15 +57,14 @@ export default async function Page({
   let counts: Awaited<ReturnType<typeof getDisclosureTypeCounts>> = [];
   let company = code;
   try {
-    const [page, typeCounts, stock] = await Promise.all([
+    const [page, stock] = await Promise.all([
       getDisclosurePageByStockCode(code, beginDate, endDate, pageNo, {
         disclosureType: type,
       }),
-      getDisclosureTypeCounts(code, beginDate, endDate),
       getLatestStockPriceByCode(code),
     ]);
     data = page;
-    counts = typeCounts;
+    counts = await getDisclosureTypeCounts(code, beginDate, endDate, type ? { [type]: page.totalCount } : {});
     company = stock?.item.itmsNm || code;
   } catch (caught) {
     error = caught instanceof Error ? caught.message : String(caught);

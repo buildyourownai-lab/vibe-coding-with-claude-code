@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { cache } from "react";
 import {
-  getLatestStockPriceByCode,
+  getStockHistorySnapshot,
   getLatestStockPrices,
-  getYearlyDailyPrices,
 } from "@/lib/stock-price-api";
 import {
   getRecentDisclosuresByStockCode,
@@ -25,6 +25,14 @@ import styles from "./stock.module.css";
 
 export const dynamic = "force-dynamic";
 
+const loadHistory = cache(getStockHistorySnapshot);
+
+export async function generateMetadata({ params }: { params: Promise<{ code: string }> }) {
+  const { code } = await params;
+  const snapshot = await loadHistory(code).catch(() => null);
+  return { title: snapshot ? `${snapshot.item.itmsNm}(${code}) 주가·시세` : "종목 자료 확인" };
+}
+
 export default async function StockDetailPage({
   params,
 }: {
@@ -33,10 +41,9 @@ export default async function StockDetailPage({
   const { code } = await params;
   const chartEndDate = formatYyyyMmDd(new Date());
   const chartBeginDate = subtractDaysYyyyMmDd(chartEndDate, 365);
-  const [stock, market, yearly, disclosures, chartMarkers] = await Promise.all([
-    getLatestStockPriceByCode(code),
+  const [stock, market, disclosures, chartMarkers] = await Promise.all([
+    loadHistory(code),
     getLatestStockPrices(1),
-    getYearlyDailyPrices(code),
     getRecentDisclosuresByStockCode(code, chartBeginDate, chartEndDate).then(
       (page): { page: DisclosurePage } | { error: string } => ({ page }),
       (err) => ({
@@ -64,7 +71,7 @@ export default async function StockDetailPage({
     );
   }
 
-  const { basDt, item } = stock;
+  const { basDt, item, yearly } = stock;
   const price = Number(item.clpr);
   const change = Number(item.vs);
   const changeRate = Number(item.fltRt);

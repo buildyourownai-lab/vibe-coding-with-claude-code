@@ -2,7 +2,7 @@ import "server-only";
 
 import { getStockHistorySnapshot } from "./stock-price-api";
 import { getLatestIndexQuote } from "./market-index-api";
-import { DISCLOSURE_TYPES, getDisclosurePageByStockCode, getDisclosureTypeCounts, getRecentDisclosuresByStockCode, type DisclosureTypeCode } from "./dart-disclosure-api";
+import { DISCLOSURE_TYPES, getDisclosurePageByStockCode, getRecentDisclosuresByStockCode, type DisclosureTypeCode } from "./dart-disclosure-api";
 import { formatYyyyMmDd, subtractDaysYyyyMmDd } from "./trading-date";
 import { formatBaseDateLabel } from "./format";
 import {
@@ -22,11 +22,10 @@ export async function collectBriefingFacts(code: string): Promise<BriefingFacts 
   const beginDate = subtractDaysYyyyMmDd(endDate, 365);
 
   const representativeTypes: DisclosureTypeCode[] = ["A", "B", "I"];
-  const [kospi, kosdaq, disclosurePage, typeCounts, ...typedPages] = await Promise.all([
+  const [kospi, kosdaq, disclosurePage, ...typedPages] = await Promise.all([
     getLatestIndexQuote("코스피"),
     getLatestIndexQuote("코스닥"),
     getRecentDisclosuresByStockCode(code, beginDate, endDate),
-    getDisclosureTypeCounts(code, beginDate, endDate),
     ...representativeTypes.map((disclosureType) => getDisclosurePageByStockCode(code, beginDate, endDate, 1, { disclosureType })),
   ]);
 
@@ -47,7 +46,6 @@ export async function collectBriefingFacts(code: string): Promise<BriefingFacts 
     endDate: disclosurePage.endDate,
     totalCount: disclosurePage.totalCount,
     items: disclosurePage.items,
-    typeCounts,
     representative: typedPages.flatMap((page, index) => page.items.map((item) => ({
       ...item,
       disclosureType: representativeTypes[index],

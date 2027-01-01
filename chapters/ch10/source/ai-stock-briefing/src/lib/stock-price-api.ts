@@ -98,6 +98,37 @@ export interface YearlyDailyPrices {
   bars: DailyPriceBar[];
 }
 
+export interface StockHistorySnapshot {
+  basDt: string;
+  item: StockPriceItem;
+  yearly: YearlyDailyPrices;
+}
+
+/** 기간 벌크 조회 한 번에서 이 종목의 최신 시세와 최근 1년 흐름을 함께 만든다. */
+export async function getStockHistorySnapshot(code: string): Promise<StockHistorySnapshot | null> {
+  const today = formatYyyyMmDd(new Date());
+  const queryBegin = subtractDaysYyyyMmDd(today, 380);
+  const { items } = await fetchStockPriceInfo(undefined, 400, 1, {
+    likeSrtnCd: code,
+    beginBasDt: queryBegin,
+    endBasDt: subtractDaysYyyyMmDd(today, -1),
+  });
+  const exact = items.filter((item) => item.srtnCd === code).sort((a, b) => a.basDt.localeCompare(b.basDt));
+  const item = exact.at(-1);
+  if (!item) return null;
+  const requestedBeginBasDt = subtractDaysYyyyMmDd(item.basDt, 365);
+  const bars = exact.filter((entry) => entry.basDt >= requestedBeginBasDt).map((entry) => ({
+    basDt: entry.basDt,
+    open: Number(entry.mkp),
+    high: Number(entry.hipr),
+    low: Number(entry.lopr),
+    close: Number(entry.clpr),
+    volume: Number(entry.trqu),
+    tradingValue: Number(entry.trPrc),
+  }));
+  return { basDt: item.basDt, item, yearly: { requestedBeginBasDt, bars } };
+}
+
 // 최근 1년치 일별 시세를 날짜 오름차순으로 돌려준다. basDt 하나가 아니라
 // beginBasDt~endBasDt 기간으로 조회하므로, 앞의 최근 거래일 찾기와는 별개다.
 // requestedBeginBasDt를 같이 돌려주는 이유: 최근 상장 종목처럼 실제 데이터가

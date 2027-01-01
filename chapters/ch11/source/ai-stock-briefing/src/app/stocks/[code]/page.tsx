@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cache } from "react";
 import {
   getStockHistorySnapshot,
   getLatestStockPrices,
@@ -25,6 +26,14 @@ import styles from "./stock.module.css";
 
 export const dynamic = "force-dynamic";
 
+const loadHistory = cache(getStockHistorySnapshot);
+
+export async function generateMetadata({ params }: { params: Promise<{ code: string }> }) {
+  const { code } = await params;
+  const snapshot = await loadHistory(code).catch(() => null);
+  return { title: snapshot ? `${snapshot.item.itmsNm}(${code}) 주가·시세` : "종목 자료 확인" };
+}
+
 export default async function StockDetailPage({
   params,
 }: {
@@ -34,7 +43,7 @@ export default async function StockDetailPage({
   const chartEndDate = formatYyyyMmDd(new Date());
   const chartBeginDate = subtractDaysYyyyMmDd(chartEndDate, 365);
   const [snapshot, market, disclosures, chartMarkers] = await Promise.all([
-    getStockHistorySnapshot(code),
+    loadHistory(code),
     getLatestStockPrices(1),
     getRecentDisclosuresByStockCode(code, chartBeginDate, chartEndDate).then(
       (page): { page: DisclosurePage } | { error: string } => ({ page }),

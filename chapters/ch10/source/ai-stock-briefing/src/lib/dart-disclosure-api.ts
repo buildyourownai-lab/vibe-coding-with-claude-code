@@ -229,26 +229,24 @@ export async function getDisclosurePageByStockCode(
 export async function getDisclosureTypeCounts(
   stockCode: string,
   beginDate: string,
-  endDate: string
+  endDate: string,
+  knownTotals: Partial<Record<DisclosureTypeCode, number>> = {}
 ): Promise<DisclosureTypeCount[]> {
   const corpCode = await findCorpCodeByStockCode(stockCode);
   if (!corpCode) {
     return DISCLOSURE_TYPES.map((t) => ({ ...t, count: 0 }));
   }
 
-  return Promise.all(
-    DISCLOSURE_TYPES.map(async (t) => {
-      const { totalCount } = await fetchDisclosurePage(
-        corpCode,
-        beginDate,
-        endDate,
-        1,
-        1,
-        t.code
-      );
-      return { ...t, count: totalCount };
-    })
-  );
+  const results: DisclosureTypeCount[] = [];
+  for (let start = 0; start < DISCLOSURE_TYPES.length; start += 3) {
+    results.push(...await Promise.all(DISCLOSURE_TYPES.slice(start, start + 3).map(async (type) => ({
+      ...type,
+      count: knownTotals[type.code] ?? (await fetchDisclosurePage(
+        corpCode, beginDate, endDate, 1, 1, type.code
+      )).totalCount,
+    }))));
+  }
+  return results;
 }
 
 // 차트에 표시할 공시유형이다. OpenDART 공식 분류 중 정기공시(A)·주요사항

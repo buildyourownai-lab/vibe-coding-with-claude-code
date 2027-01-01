@@ -2,7 +2,7 @@
   "schema_version": 1,
   "chapter": 8,
   "project": "apartment-explorer",
-  "manuscript_sha256": "da9035f150dfcf55ca0e380a885446ad40df5d503cde215e472d659c979d6a89",
+  "manuscript_sha256": "7f85d20ae0cbf377ed858e283279c4bf1ec9671e2c1e75a881d5b4333b05deb8",
   "entries": [
     {
       "id": "P08-01",
@@ -68,7 +68,7 @@
       "id": "P08-05",
       "source": "prompts.md",
       "block_index": 5,
-      "sha256": "5a6d02d82cf9dd9e77790674ddb44ede54874bd5fb8902ee9ccc7d82b9d6640c",
+      "sha256": "f3178f1294e122bd4667a7c73ce26e378ecea67096f93f04b72852c615abd770",
       "title": "Cloudflare에 배포할 준비를 합니다",
       "target": "coding-assistant",
       "kind": "main",
@@ -99,7 +99,7 @@
       "id": "P08-07",
       "source": "prompts.md",
       "block_index": 7,
-      "sha256": "5fbbe8ac4110bb6f3c71bc8f55d0aa157ea8d54190f775ad21223a75a1c43d78",
+      "sha256": "0e1508fd134b333b00255f1bf18907eadc2f1ac7588303aaca668b39ec7a24f9",
       "title": "GitHub에 올리면 새 버전이 자동으로 배포됩니다",
       "target": "coding-assistant",
       "kind": "main",

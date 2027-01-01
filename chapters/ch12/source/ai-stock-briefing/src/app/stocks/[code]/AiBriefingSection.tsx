@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { generateStockBriefingAction, type BriefingActionResult } from "./briefing-actions";
 import { formatBaseDateLabel, formatDateTimeLabel, formatPrice, formatVolume } from "@/lib/format";
 import styles from "./stock.module.css";
@@ -19,12 +19,15 @@ export function AiBriefingSection({ code }: { code: string }) {
     const timer = setTimeout(() => setNow(Date.now()), remaining + 50);
     return () => clearTimeout(timer);
   }, [blockedUntil]);
+  const loading = useRef(false);
   function requestBriefing() {
+    if (loading.current || isPending || isBlocked) return;
+    loading.current = true;
     setResult(null);
     startTransition(async () => {
       try { setResult(await generateStockBriefingAction(code)); }
       catch { setResult({ error: "브리핑을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.", retryable: true }); }
-      finally { setNow(Date.now()); }
+      finally { loading.current = false; setNow(Date.now()); }
     });
   }
   const ready = result && "facts" in result && "briefing" in result ? result : null;

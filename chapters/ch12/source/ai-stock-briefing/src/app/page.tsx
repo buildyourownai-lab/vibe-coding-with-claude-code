@@ -13,7 +13,8 @@ import styles from "./page.module.css";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const overview = await getMarketOverview();
+  const overview = await getMarketOverview().catch(() => null);
+  if (!overview) return <main className={styles.page}><p role="alert">시장 자료를 조회할 수 없습니다. 잠시 뒤 다시 시도해 주세요.</p></main>;
   const viewedAt = new Date().toLocaleString("ko-KR", {
     dateStyle: "medium",
     timeStyle: "short",

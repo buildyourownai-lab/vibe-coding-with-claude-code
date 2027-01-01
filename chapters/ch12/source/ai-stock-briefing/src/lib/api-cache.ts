@@ -1,5 +1,14 @@
 import { readRestCache, writeRestCache, cleanupExpiredRestCache } from "./api-cache-rest";
 import "server-only";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { formatYyyyMmDd } from "./trading-date";
+
+const expiry = new AsyncLocalStorage<{ until: number }>();
+function limitExpiry(time: number) {
+  const current = expiry.getStore();
+  if (current) current.until = Math.min(current.until, Number.isFinite(time) ? time : Date.now());
+}
+let retryAt = 0;
 import type postgres from "postgres";
 import { getDb, toSafeDbError } from "@/lib/db";
 import { getCacheTransport, isSupabaseDatabaseConfigured } from "@/lib/server-env";
@@ -46,7 +55,7 @@ function getTableReady(): Promise<void> {
 }
 
 async function readCache<T>(key: string): Promise<T | undefined> {
-  if (getCacheTransport() === "rest") return readRestCache<T>(key);
+  if (getCacheTransport() === "rest") return readRestCache<T>(key, limitExpiry);
   const sql = getDb();
   const rows = await sql<{ payload: T }[]>`
     select payload from api_cache
@@ -106,7 +115,30 @@ export async function withCache<T>(
   ttlSeconds: number,
   compute: () => Promise<T>
 ): Promise<T> {
-  if (!isSupabaseDatabaseConfigured()) {
+  if (getCacheTransport() === "rest") {
+    const day = formatYyyyMmDd(new Date());
+    const midnight = Date.parse(day.replace(/(....)(..)(..)/, "$1-$2-$3T00:00:00+09:00")) + 86400000;
+    const summary = key.startsWith("market-summary:");
+    const url = "https://stock.studyailab.com/__reader/market/" + day;
+    const edge = summary && typeof caches !== "undefined" ? (caches as CacheStorage & { default?: Cache }).default : undefined;
+    const copy = await edge?.match(url).then(r => r?.json() as Promise<{ value: T; until: number }> | undefined).catch(() => undefined);
+    if (copy && copy.until > Date.now()) return copy.value;
+    const bounds = { until: Math.min(Date.now() + ttlSeconds * 1000, midnight) };
+    const value = await expiry.run(bounds, () => loadCached(key, ttlSeconds, compute));
+    limitExpiry(bounds.until);
+    if (edge && bounds.until > Date.now()) {
+      await edge.put(url, Response.json({ value, until: bounds.until }, { headers: {
+        "Cache-Control": "public, max-age=" + Math.max(1, Math.floor((bounds.until - Date.now()) / 1000)),
+      }})).catch(() => console.warn("시장 요약을 지역 저장소에 기록하지 못했습니다."));
+    }
+    return value;
+  }
+  return loadCached(key, ttlSeconds, compute);
+}
+
+async function loadCached<T>(key: string, ttlSeconds: number, compute: () => Promise<T>): Promise<T> {
+  const rest = getCacheTransport() === "rest";
+  if (!isSupabaseDatabaseConfigured() || (rest && retryAt > Date.now())) {
     return compute();
   }
 
@@ -118,11 +150,16 @@ export async function withCache<T>(
       return cached;
     }
   } catch (err) {
+    if (rest) retryAt = Date.now() + 60000;
     logCacheWarning("읽기", err);
   }
 
   countBriefingVerification("snapshotNoHits");
   const fresh = await compute();
+  if (rest) {
+    ttlSeconds = Math.min(ttlSeconds, ((expiry.getStore()?.until ?? 0) - Date.now()) / 1000);
+    if (ttlSeconds <= 0 || retryAt > Date.now()) return fresh;
+  }
 
   try {
     await writeCache(key, fresh, ttlSeconds);
@@ -130,6 +167,7 @@ export async function withCache<T>(
       await cleanupExpiredCache();
     }
   } catch (err) {
+    if (rest) retryAt = Date.now() + 60000;
     logCacheWarning("쓰기", err);
   }
 

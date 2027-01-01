@@ -25,3 +25,22 @@ it("keeps default Node DDL/read/write and the 1h/24h TTL contract", async () => 
   expect(sql.mock.calls.find(call => (call[0] as TemplateStringsArray).join("").includes("insert into"))?.slice(1)).toContain(86400);
   random.mockRestore();
 });
+
+it("returns the fresh result after write failure and pauses REST for a minute", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2030-10-01T00:00:00Z"));
+  vi.stubEnv("FSC_SNAPSHOT_TRANSPORT", "rest");
+  vi.stubEnv("SUPABASE_URL", "https://fixture.supabase.co");
+  vi.stubEnv("SUPABASE_SECRET_KEY", "fixture");
+  const request = vi.fn().mockResolvedValueOnce(Response.json([]))
+    .mockResolvedValueOnce(new Response(null, { status: 402 }))
+    .mockResolvedValueOnce(Response.json([{ payload: "fixed", expires_at: "2030-10-01T01:00:00Z" }]));
+  vi.stubGlobal("fetch", request);
+  try {
+    expect(await withCache("price",3600,async () => "fresh")).toBe("fresh");
+    expect(await withCache("price",3600,async () => "next")).toBe("next");
+    expect(request).toHaveBeenCalledTimes(2);
+    vi.advanceTimersByTime(60001);
+    expect(await withCache("price",3600,async () => "no")).toBe("fixed");
+  } finally { vi.useRealTimers(); }
+});
